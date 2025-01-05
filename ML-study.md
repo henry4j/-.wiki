@@ -1,1 +1,3 @@
-* https://cloud.google.com/blog/topics/developers-practitioners/monitor-models-training-serving-skew-vertex-ai
+gcloud ai commands
+
+* For skew, and drift detection, [gcloud ai model-monitoring-jobs create](https://cloud.google.com/sdk/gcloud/reference/ai/model-monitoring-jobs/create)
