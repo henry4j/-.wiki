@@ -1,6 +1,8 @@
 Good reads
 
 * Distributed training https://www.run.ai/guides/gpu-deep-learning/distributed-training
+  * Data parallelism speeds up training – gradients from replicas are averaged and parameters on GPUs or PS.
+  * ~~Model parallelism may speed up training and inference on some types of neural networks with some tweaks.~~
 * Kubeflow basics https://www.run.ai/guides/kubernetes-architecture/kubeflow-pipelines-the-basics-and-a-quick-tutorial
 * [LoRa](https://www.run.ai/guides/generative-ai/lora-fine-tuning) trains two more manageable low-rank matrices for weight adjustments ∆W on top of the original weight matrix W0.
 * RAG, https://cloud.google.com/use-cases/retrieval-augmented-generation
