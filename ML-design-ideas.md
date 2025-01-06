@@ -7,7 +7,7 @@ Practical guides
 * [LoRa](https://www.run.ai/guides/generative-ai/lora-fine-tuning) trains two more manageable low-rank matrices for weight adjustments ∆W on top of the original weight matrix W0.
 * [RAG](https://cloud.google.com/use-cases/retrieval-augmented-generation) leverages powerful search algorithms to query external data such as knowledge bases. This augmented context enables the LLM to generate better responses.
 
-Practical guides / Not Hard Rules
+Practical guides for Defaults / Not Hard Rules
 
 Hyperparameter | Try
 --- | ---
