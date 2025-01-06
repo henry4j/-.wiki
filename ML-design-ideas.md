@@ -22,7 +22,7 @@ Learning rate schedule | Performance scheduling or lcycle.
 
 Hyperparameter | Multilabel binary classification | Multiclass classification
 --- | --- | ---
-# hidden layers | 1 per binary label | 1 per class
+\# hidden layers | 1 per binary label | 1 per class
 Output layer activation | Sigmoid | Softmax
 Loss function | x-entropy | x-entropy
 
