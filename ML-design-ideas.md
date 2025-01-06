@@ -9,6 +9,19 @@ Good reads
 
 ---
 
+Practical guides / not hard rules
+
+Hyperparameter | Try
+--- | ---
+Initializer | He initialization.
+Activation | ReLU if shallow; Swish if deep.
+Normalization | None if shallow; Batch norm if deep.
+Regularization | Early stopping; weight decay if needed.
+Optimizer | AdamW or Nesterov accelerated gradients.
+Learning rate schedule | Performance scheduling or lcycle.
+
+---
+
 Ch 0. Lots of unlabeled data points – semi-supervised (pseudo labels of confident instances, similar instances, and synthetic instances by Gen AI), transfer learning (pretraining), data augmentation, and active learning (most informative data points) – Label propagation is copying some (or all) of the labels from labeled instances to similar unlabeled ones.
 
 Ch 7. Ensemble Learning and Random Forests: bagging, boosting (adaboost, gradient boost, xg-boost), and stacking.
