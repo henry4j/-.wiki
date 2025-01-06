@@ -5,7 +5,7 @@ Good reads
   * ~~Model parallelism may speed up training and inference on some types of neural networks with some tweaks.~~
 * Kubeflow basics https://www.run.ai/guides/kubernetes-architecture/kubeflow-pipelines-the-basics-and-a-quick-tutorial
 * [LoRa](https://www.run.ai/guides/generative-ai/lora-fine-tuning) trains two more manageable low-rank matrices for weight adjustments ∆W on top of the original weight matrix W0.
-* [RAG](https://cloud.google.com/use-cases/retrieval-augmented-generation) leverage powerful search algorithms to query external data, such as web pages, knowledge bases, and databases.
+* [RAG](https://cloud.google.com/use-cases/retrieval-augmented-generation) leverages powerful search algorithms to query external data such as knowledge bases. This augmented context enables the LLM to generate better responses.
 
 ---
 
