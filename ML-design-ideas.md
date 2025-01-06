@@ -4,3 +4,4 @@ Better ensembles for different models (SVMs, d. trees, logistic regressors), and
 Ch 8. LLE (slowest), PCA, Incremental PCA (on less memory), random PCA (faster), random projection (fastest), or t-SNE.  
 * Pros: speed up subsequent training; gain insights from visualization; Cons: model quality loss, added complexity.
 * np.cumsum(PCA(n_components=None).explained_variance_ratio)  # for # PCs for preserving 95% variance.
+Ch 9. K-means uses elbow and silhouette scores to the k-number of clusters.  
