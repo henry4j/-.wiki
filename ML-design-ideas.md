@@ -1,4 +1,4 @@
-Practical guides
+Practical guides, https://www.run.ai/guides
 
 * Distributed training https://www.run.ai/guides/gpu-deep-learning/distributed-training
   * Data parallelism speeds up training – gradients from replicas are averaged and parameters on GPUs or PS.
