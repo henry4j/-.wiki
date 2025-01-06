@@ -18,3 +18,10 @@ non-trainable params, e.g., from a normalization layer.
 Ch 11. Training DNN: Glorot/He initialization, Better activation functions, Better normalization, and Gradient clipping.
 * Glorot/He initialization makes the output SD as close as possible to the input SD, at the beginning of training.
 * ReLU is usually a good default for the hidden layers, as it is fast and yields good results. Its ability to output precisely zero can also be useful in some cases. Moreover, it can sometimes benefit from optimized implementations as well as from hardware acceleration. The leaky ReLU variants of ReLU can improve the model's quality without hindering its speed too much compared to ReLU. The hyperbolic tangent (tanh) can be useful in the output layer if you need to output a number in a fixed range (by default between –1 and 1), but nowadays it is not used much in hidden layers, except in recurrent nets.
+
+Ch 15. RNN, for long-range dependencies, LSTM/GRU, Conv1D(strides=2) for 2x range, WaveNet (dilation rate: 1, 2, 4, 8).
+* D. patterns: sequence-to-sequence, sequence-to-vector (encoder), and optional vector-to-sequence (decoder).
+* Seq-to-seq: time series (weather), machine translation, video captioning, speech to text, and music generation.
+* Seq-to-vec: a music to a genre, a review to a sentiment, a preference to a playlist, a video from a watch history.
+* SARIMA, ARIMA: hyperparams (p, q, d, P, D, D, and s); try [0, 2] for p, q, P and Q. s: main seasonal period, e.g. 7D.
+* To classify a video, take 1 image & 300 audio frames/s, run through Conv2D & Conv1D; get softmax after RNN.
