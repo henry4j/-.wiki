@@ -23,9 +23,19 @@ Learning rate schedule | Performance scheduling or lcycle.
 Hyperparameter | Multilabel binary classification | Multiclass classification
 --- | --- | ---
 \# hidden layers | Typically [1, 5] layers depending on the task | 〃
-Output neurons | 1 per binary label | 1 per class
+\# output neurons | 1 per binary label | 1 per class
 Output layer activation | Sigmoid | Softmax
 Loss function | x-entropy | x-entropy
+
+---
+
+Hyperparameter | Typical values
+--- | ---
+\# hidden layers | [1, 5] layers x [10, 100] neurons per hidden layer
+\# output neurons | 1 per prediction dimension
+Hidden layer activation | ReLU
+Output layer activation | None, ReLU/softplus (if positive outputs), or sigmoid/tanh (if bounded output)
+Loss function | MAE, or MSE/Huber if outliers.
 
 ---
 
