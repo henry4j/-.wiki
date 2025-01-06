@@ -15,7 +15,7 @@ Initializer | He initialization.
 Activation | ReLU if shallow; Swish if deep.
 Normalization | None if shallow; Batch norm if deep.
 Regularization | Early stopping; weight decay if needed.
-Optimizer | AdamW or Nesterov accelerated gradients.
+Optimizer | AdamW (adaptive moment estimation; decoupled weight decay) or Nesterov accelerated gradients.
 Learning rate schedule | Performance scheduling or lcycle.
 
 ---
