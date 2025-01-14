@@ -33,7 +33,7 @@ Hyperparameter | Multilabel binary classification | Multiclass classification
 --- | --- | ---
 \# hidden layers | Typically [1, 5] layers depending on the task | 〃
 \# output neurons | 1 per binary label | 1 per class
-Output layer activation | Sigmoid | Softmax
+Output layer activation | sigmoid | (sampled) softmax
 Loss function | x-entropy | x-entropy
 
 ---
