@@ -12,7 +12,7 @@ Practical guides, https://www.run.ai/guides
 Rules of thumb
 * Redis 1M RPS/node, 500M RPS/cluster [1]
 * Redis p50 <1ms, p99 <10ms
-* RDS and DynamoDB p50 <10ms, p99 <100ms
+* Amazon RDS and DynamoDB p50 <10ms, p99 <100ms
 
 ---
 
