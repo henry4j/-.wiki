@@ -7,6 +7,15 @@ Practical guides, https://www.run.ai/guides
 * [LoRa](https://www.run.ai/guides/generative-ai/lora-fine-tuning) trains two more manageable low-rank matrices for weight adjustments ∆W on top of the original weight matrix W0.
 * [RAG](https://cloud.google.com/use-cases/retrieval-augmented-generation) leverages powerful search algorithms to query external data such as knowledge bases. This augmented context enables the LLM to generate better responses.
 
+---
+
+Rules of thumb
+* Redis 1M RPS/node, 500M RPS/cluster [1]
+* Redis p50 <1ms, p99 <10ms
+* RDS and DynamoDB p50 <10ms, p99 <100ms
+
+---
+
 Practical guides for Defaults / Not Hard Rules
 
 Hyperparameter | Try
