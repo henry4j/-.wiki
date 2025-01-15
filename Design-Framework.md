@@ -28,13 +28,13 @@ Regional partitions
 * europe-west1 (NL)
 * asia-east1 (TW)
 
+Auto-scale & Health checks: from control plane
+* Liveness to restart unhealthy instances.
+* Readiness to direct traffic to healthy ones.
+
 4. Cross-cutting Concerns
 
 * System metrics: Prometheus, Grafana
 * Real-time events: Flink, alerts & monitors
 * Data pipelines
 * ML pipelines
-
-Auto-scale & Health checks: from control plane
-* Liveness to restart unhealthy instances.
-* Readiness to direct traffic to healthy ones.
