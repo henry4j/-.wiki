@@ -35,8 +35,6 @@ Regional partitions
 * Data pipelines
 * ML pipelines
 
----
-
 Auto-scale & Health checks: from control plane
 * Liveness to restart unhealthy instances.
 * Readiness to direct traffic to healthy ones.
