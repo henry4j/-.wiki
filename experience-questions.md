@@ -5,3 +5,5 @@
 * Can you share an example of a system you designed or optimized to handle significant scale? What challenges did you encounter, and how did you overcome them?
 * Tell me about a situation where you collaborated with teams across different functions (e.g., PMs, designers, or other engineering groups). How did you ensure alignment and delivery?
   * CUJ - PRD - TDD - PDD
+* Give an example of how you introduced a new technology, process, or approach to your team. How did you gain buy-in, and what was the outcome?
+  * TF v2 and Keras, ...
