@@ -6,3 +6,7 @@ Experience and behavioral interview questions tailored for principal software en
   * new vs. returning: 5x cheaper and 5x faster. k-pseudonymized (k=1). irreversible mapping long-island id.
 * Walk me through a time when you designed a system that had to handle significant scaling challenges. What were the main considerations and trade-offs?
   * no spindle; minimize the disk reads. extreme makeover.
+* Can you give an example of how you introduced a new technology or methodology to your team or organization? What was the impact?
+* Describe a time when you were given a vague or undefined project. How did you approach scoping and execution?
+* Tell me about a project where you had to collaborate with multiple teams or departments. How did you ensure alignment and successful delivery?
+  * design discussions over usecases, design by prototyping, collect and address as many concerns as possible,
