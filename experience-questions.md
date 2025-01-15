@@ -1,12 +1,5 @@
-Experience and behavioral interview questions tailored for principal software engineer roles. These questions are designed to assess technical expertise, leadership, and problem-solving abilities:
-
-* Can you describe a time when you mentored a junior engineer or a team? How did you ensure their growth while meeting project deadlines?
-* Tell me about a significant technical decision you made in a past project. What options did you evaluate, and how did you arrive at the final decision?
-* Describe a situation where you had a disagreement with a team member or stakeholder about a technical approach. How did you handle it, and what was the outcome?
-  * new vs. returning: 5x cheaper and 5x faster. k-pseudonymized (k=1). irreversible mapping long-island id.
-* Walk me through a time when you designed a system that had to handle significant scaling challenges. What were the main considerations and trade-offs?
-  * no spindle; minimize the disk reads. extreme makeover.
-* Can you give an example of how you introduced a new technology or methodology to your team or organization? What was the impact?
-* Describe a time when you were given a vague or undefined project. How did you approach scoping and execution?
-* Tell me about a project where you had to collaborate with multiple teams or departments. How did you ensure alignment and successful delivery?
-  * design discussions over usecases, design by prototyping, collect and address as many concerns as possible,
+* Tell me about a time you led the architecture of a complex system. How did you ensure the design met both current and future business needs?
+  * APPROX_TOP_SUM, ...
+* Describe a time when you worked on a project with unclear requirements. How did you clarify goals and deliver results?
+  * A critical user journey is a UX tool that maps out the key interactions between users and a product. In other words, it's a process that helps you visualize and drive focus on the most important parts of the customer's journey, which have a direct impact on revenue or retention.
+* 
