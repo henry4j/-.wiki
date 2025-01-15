@@ -11,4 +11,5 @@
   * Distbrief
 * Tell me about a project where you deeply considered customer needs. How did you incorporate feedback, and what impact did it have on the final product?
 * Describe a time when you had a disagreement with a colleague or stakeholder about a technical direction. How did you handle the situation?
-* 
+* Give an example of a project where you had to balance competing priorities or make difficult trade-offs. How did you make decisions, and what was the result?
+* Can you share a time when you influenced the technical direction of a team or organization without having direct authority? How did you achieve this?
