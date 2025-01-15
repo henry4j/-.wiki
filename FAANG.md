@@ -1,17 +1,3 @@
-* paginate listings https://leetcode.com/discuss/interview-question/algorithms/125518/1st-telephone-interview-paginate-listings
-  * Give 12 results per page, max-heap(
-
-  * heap.append((-score, listing_id)
-  * listings[host_id].append((score, listing_id))
-
-```airbnb
-[
-  "host_id,listing_id,score,city",
-  "1,28,300.1,San Francisco",
-  "4,5,209.1,San Francisco",
-]
-```
-
 ## Repo
 Haven't decided if I am going to submit code to it yet
 
