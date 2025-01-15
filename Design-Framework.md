@@ -7,7 +7,7 @@
 * Best-effort (BE): fresh, consistency
 
 Rules of thumb
-* Redis 1M RPS/node, 500M RPS/cluster [1]
+* Redis 1M RPS/node, 500M RPS/cluster
 * Redis p50 <1ms, p99 <10ms
 * RDS and DynamoDB p50 <10ms, p99 <100ms
 
