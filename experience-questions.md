@@ -7,3 +7,6 @@
   * CUJ - PRD - TDD - PDD
 * Give an example of how you introduced a new technology, process, or approach to your team. How did you gain buy-in, and what was the outcome?
   * TF v2 and Keras, ...
+* The company values a growth mindset. Can you share a time when a project or approach failed? How did you respond, and what did you learn?
+  * Distbrief
+* 
