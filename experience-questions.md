@@ -9,4 +9,5 @@
   * TF v2 and Keras, ...
 * The company values a growth mindset. Can you share a time when a project or approach failed? How did you respond, and what did you learn?
   * Distbrief
-* 
+* Tell me about a project where you deeply considered customer needs. How did you incorporate feedback, and what impact did it have on the final product?
+* ...
