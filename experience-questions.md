@@ -3,4 +3,5 @@
 * Describe a time when you worked on a project with unclear requirements. How did you clarify goals and deliver results?
   * A critical user journey is a UX tool that maps out the key interactions between users and a product. In other words, it's a process that helps you visualize and drive focus on the most important parts of the customer's journey, which have a direct impact on revenue or retention.
 * Can you share an example of a system you designed or optimized to handle significant scale? What challenges did you encounter, and how did you overcome them?
-* 
+* Tell me about a situation where you collaborated with teams across different functions (e.g., PMs, designers, or other engineering groups). How did you ensure alignment and delivery?
+  * CUJ - PRD - TDD - PDD
