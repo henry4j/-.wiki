@@ -18,10 +18,9 @@ def riterate(tree):
 ```
 
 ```python
-class BTree:  # seekable binary search tree.
+class BTree:  # Design and implement a seekable binary search tree.
   def __init__(self, data=None, left=None, right=None, key=None):
-    lr = (c if isinstance(c, (BTree, type(None))) else BTree(c) for c in (left, right))
-    self.data, self.left, self.right = data, *lr
+    self.data, self.left, self.right = data, left, right
     self.key = data if key is None else key
     self._size = sum(bool(c) and c._size for c in (self.left, self.right))+1
   #
@@ -37,17 +36,16 @@ class BTree:  # seekable binary search tree.
       return tree
   #
   def __setitem__(self, key, data):
-    tree = (it := peekable(self.bisect(key))).peek()
-    if key == tree.key:
-      tree.data = data
+    if key == (peeked := next(it := self.bisect(key))).key:
+      peeked.data = data
     else:
-      if key < tree.key:
-        tree.left = BTree(data, key=key)
+      if key < peeked.key:
+        peeked.left = BTree(data, key=key)
       else:
-        tree.right = BTree(data, key=key)
-      for tree in it:  # Recalculate tree._size in a bottom-up fashion.
+        peeked.right = BTree(data, key=key)
+      for tree in chain([peeked], it):  # Recalculate _size in a bottom-up fashion.
         tree._size = 1 + sum(c._size for c in (tree.left, tree.right) if c)
-
+  #
   def seek(self, index: int):
     L_size = self.left and self.left._size or 0
     if index < L_size:
