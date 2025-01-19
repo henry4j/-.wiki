@@ -89,3 +89,18 @@ class peekable:  # just like more_itertools.peekable
 
     return cls(iterate())
 ```
+
+```
+# 2, 4, 3, 1 -> 3, 1, 2, 4
+# i           : i where seq[i] smaller than seq[i+i]
+#       j     : j where seq[j] larger  than seq[i]
+# 3     2
+# 3  1  2  4
+def permutate_next(seq):  # returns the next lexicographical permutation, or None.
+  n = len(seq)
+  if (i := next((i for i in range(n-2, -1, -1) if seq[i] < seq[i+1]), -1)) > -1:
+    j = next(j for j in range(n-1, i, -1) if seq[j] > seq[i])
+    seq[i], seq[j] = seq[j], seq[i]
+    seq[i+1:] = seq[i+1:][::-1]  # reverses the descending sequence.
+    return seq
+```
