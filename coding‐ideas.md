@@ -90,7 +90,7 @@ class peekable:  # just like more_itertools.peekable
     return cls(iterate())
 ```
 
-```
+```python
 # 2, 4, 3, 1 -> 3, 1, 2, 4
 # i           : i where seq[i] smaller than seq[i+i]
 #       j     : j where seq[j] larger  than seq[i]
