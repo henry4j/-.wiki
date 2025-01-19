@@ -17,33 +17,43 @@ def riterate(tree):
       tree = tree.left
 ```
 
-```
-class BTree:
-  def __init__(self, data, left, right, key):
-    self.data, self.left, self.right = 
-    self.key = ...
-    self._size = ...
-
-  def bisect(tree, key):
-    ...
-    if key < tree.key:
-      yield from ...
-    if key > tree.key:
-      yield from ...
-    yield tree
-
-  def __getitem__(tree, key):
-    ...
-
-  def __setitem__(tree, key, value):
-    ...
-  
-  def seek(tree, index):
-    L_size = (L := self.left) and L._size or 0
-    if index > L_size:
-      return seek(tree.right, index -L_size -1) if self.right else None
-    elif index < L_size:
-      return seek(tree.left if tree.left else None
-    else:
+```python
+class BTree:  # seekable binary search tree.
+  def __init__(self, data=None, left=None, right=None, key=None):
+    lr = (c if isinstance(c, (BTree, type(None))) else BTree(c) for c in (left, right))
+    self.data, self.left, self.right = data, *lr
+    self.key = data if key is None else key
+    self._size = sum(bool(c) and c._size for c in (self.left, self.right))+1
+  #
+  def bisect(self, key):
+    if key < self.key and self.left:
+      yield from self.left.bisect(key)
+    elif key > self.key and self.right:
+      yield from self.right.bisect(key)
+    yield self
+  #
+  def __getitem__(self, key):
+    if key == (tree := next(self.bisect(key))).key:
       return tree
+  #
+  def __setitem__(self, key, data):
+    tree = (it := peekable(self.bisect(key))).peek()
+    if key == tree.key:
+      tree.data = data
+    else:
+      if key < tree.key:
+        tree.left = BTree(data, key=key)
+      else:
+        tree.right = BTree(data, key=key)
+      for tree in it:  # Recalculate tree._size in a bottom-up fashion.
+        tree._size = 1 + sum(c._size for c in (tree.left, tree.right) if c)
+
+  def seek(self, index: int):
+    L_size = self.left and self.left._size or 0
+    if index < L_size:
+      return self.left.seek(index) if self.left else None
+    elif index > L_size:
+      return self.right.seek(index -L_size -1) if self.right else None  # yapf:disable
+    else:
+      return self
 ```
