@@ -62,8 +62,6 @@ class BTree:  # seekable binary search tree.
 class peekable:  # just like more_itertools.peekable
   def __init__(self, iterable, peeked=None):
     self.iterator, self.peeked = iter(iterable), peeked
-  def __iter__(self):
-    return self
   def __next__(self):
     if self.peeked is None:
       return next(self.iterator)
@@ -76,6 +74,7 @@ class peekable:  # just like more_itertools.peekable
       except StopIteration:
         return default
     return self.peeked
+  # def __iter__(self): return self
 
   @classmethod
   def flatten(cls, iterable):
