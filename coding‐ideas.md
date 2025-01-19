@@ -57,3 +57,39 @@ class BTree:  # seekable binary search tree.
     else:
       return self
 ```
+
+```python
+class peekable:  # just like more_itertools.peekable
+  def __init__(self, iterable, peek=None):
+    self.iterator, self.peeked = iter(iterable), peek
+  def __iter__(self):
+    return self
+  def __next__(self):
+    if self.peeked is not None:
+      peek_, self.peeked = self.peeked, None
+      return peek_
+    else:
+      return next(self.iterator)
+  def peek(self, default=None):
+    if self.peeked is None:
+      try:
+        self.peeked = next(self.iterator)
+      except StopIteration:
+        return default
+    return self.peeked
+
+  @classmethod
+  def flatten(cls, iterable):
+    def iterate():
+      s = [iter(iterable)]
+      while s:
+        it = s.pop()
+        while (e := next(it, None)) is not None:
+          if isinstance(e, (list, tuple)):
+            s.append(it)
+            it = iter(e)
+          else:
+            yield e
+
+    return cls(iterate())
+```
