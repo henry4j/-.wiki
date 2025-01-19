@@ -39,5 +39,11 @@ class BTree:
     ...
   
   def seek(tree, index):
-    ...
+    L_size = (L := self.left) and L._size or 0
+    if index > L_size:
+      return seek(tree.right, index -L_size -1) if self.right else None
+    elif index < L_size:
+      return seek(tree.left if tree.left else None
+    else:
+      return tree
 ```
