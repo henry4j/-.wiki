@@ -128,7 +128,11 @@ def alien(vocabs):
     ...
 
 def to_graph(vocabs):  # edge(b, a): alien alphabet b has a higher rank than a.
-  edges = ((b, a) for v, w in pairwise(vocabs) for a, b in zip(v, w) if a != b)
+  pairs = ((v, w) for (i, v), (j, w) in product(enumerate(vocabs), repeat=2) if i < j)
+  edges = ((b, a)
+           for v, w in pairs
+           for i, (a, b) in enumerate(zip(v, w))
+           if v[:i] == w[:i] and a != b)
   return reduce(lambda G, kv: G[kv[0]].add(kv[1]) or G, edges, defaultdict(set))
 
 ENTER, CROSS, EXIT = range(1, 4)
