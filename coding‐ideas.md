@@ -135,7 +135,7 @@ def to_graph(vocabs):
              for w, v in w_edges
              for i, (b, a) in enumerate(zip(w, v))
              if w[:i] == v[:i] and b != a)
-  return reduce(lambda G, ab: G[ab[0]].add(ab[1]) or G, c_edges, defaultdict(set))
+  return reduce(lambda G, ba: G[ba[0]].add(ba[1]) or G, c_edges, defaultdict(set))
 
 ENTER, CROSS, EXIT = range(1, 4)
 assert "wertf" == alien(["wrt", "wrf", "er", "ett", "rftt"])
