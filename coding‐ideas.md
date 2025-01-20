@@ -179,7 +179,7 @@ def evaluate_postfix(q):  # consumes a rpn Q: reverse polish notation.
 ```
 
 ```python
-def rematch(t, p):  # LC 10: Match a regular expression; P: pattern with "." and "*".
+def rematch(t, p):  # LC 10: Match a regular expression with "." and "*".
   if not p:  # base cases
     return not t
   if len(p)>1 and p[1] == "*":  # recursive cases
@@ -188,7 +188,7 @@ def rematch(t, p):  # LC 10: Match a regular expression; P: pattern with "." and
     return any(cases)
   return t and match1(t, p, ".") and rematch(t[1:], p[1:])
 
-def fnmatch(t, p):  # LC 44: Match a wildcard patter, P: pattern with "?", and "*".
+def fnmatch(t, p):  # LC 44: Match a wildcard pattern with "?", and "*".
   if not p:  # base cases
     return not t
   if p[0] == "*":  # recursive cases
