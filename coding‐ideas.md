@@ -3,7 +3,7 @@
 * peekable
 * permutate_next
 * topological_sort
-* evaluate "11*2+3+(1+2*3)"
+* evaluate "11\*2+3+(1+2\*3)"
 
 ```python
 def riterate(tree):
