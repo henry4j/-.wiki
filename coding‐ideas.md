@@ -141,3 +141,34 @@ ENTER, CROSS, EXIT = range(1, 4)
 assert "wertf" == alien(["wrt", "wrf", "er", "ett", "rftt"])
 assert alien(["w", "x", "w"]) is None
 ```
+
+```python
+op_prec = {"*": 1, "/": 1, "+": 2, "-": 2, "(": 3}  # precedence
+
+def produce_postfix(infix):  # produces a postfix, rpn, reverse polish notation.
+  Q, stack = [], []
+  for e in infix:
+    match e:
+      case "(":
+        stack.append(e)
+      case ")":
+        while (popped := stack.pop()) != "(":
+          Q.append(popped)
+      case _ if e not in op_prec:  # e: not an operator.
+        Q.append(e)
+      case _:
+        while stack and op_prec[stack[-1]] <= op_prec[e]:
+          Q.append(stack.pop())
+        stack.append(e)
+  while stack:
+    Q.append(stack.pop())
+  return Q
+
+def evaluate_postfix(Q):  # consumes a rpn Q: reverse polish notation.
+  stack = []
+  for e in Q:
+    if e in op_prec:
+      e = eval(f"{stack.pop()}{e}{stack.pop()}")
+    stack.append(e)
+  return stack.pop()
+```
