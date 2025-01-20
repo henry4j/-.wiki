@@ -1,9 +1,9 @@
 * riterate
 * seekable
 * peekable
-* rpn
 * permutate_next
 * topological_sort
+* evaluate "11*2+3+(1+2*3)"
 
 ```python
 def riterate(tree):
@@ -146,14 +146,13 @@ assert alien(["w", "x", "w"]) is None
 op_prec = {"*": 1, "/": 1, "+": 2, "-": 2, "(": 3}  # precedence
 
 def produce_postfix(infix):  # produces a postfix, rpn, reverse polish notation.
-  q, op_stack, digits = [], [], []
+  q, op_stack, digits = [], [], deque()
+  flush = lambda d: (n := len(d)) and q.append("".join(d.popleft() for _ in range(n)))
   for e in infix:
     if e.isdigit():
       digits.append(e)
     else:
-      if digits:
-        q.append("".join(digits))
-        digits = []
+      flush(digits)
       match e:
         case "(":
           op_stack.append(e)
@@ -164,8 +163,7 @@ def produce_postfix(infix):  # produces a postfix, rpn, reverse polish notation.
           while op_stack and op_prec[op_stack[-1]] <= op_prec[e]:
             q.append(op_stack.pop())
           op_stack.append(e)
-  if digits:
-    q.append("".join(digits))
+  flush(digits)
   while op_stack:
     q.append(op_stack.pop())
   return q
