@@ -106,32 +106,32 @@ def permutate_next(seq):  # returns the next lexicographical permutation, or Non
 ```
 
 ```python
-def dfs(graph, v0, entered, exited):  # v0: initial_edge, also called start_edge.
+def dfs(graph, v0, entered=None, exited=None):  # initial_edge, also called start_edge.
   if v0 not in entered:
     entered.add(v0)
     for v in graph.get(v0, {}):
       yield from dfs(graph, v, entered, exited)
-    yield EXIT, v0
     exited.add(v0)
+    yield EXIT, v0
   elif v0 not in exited:
-    raise RuntimeError(f"Found a cycle at {v0}")
+    raise RuntimeError(f"Cycle detected at {v0}")
 
 def topological_sort(graph):
   entered, exited = set(), set()
-  for v0 in graph:
-    yield from (w for op, w in dfs(graph, v0, entered, exited) if op == EXIT)
+  for v in graph:
+    yield from (w for op, w in dfs(graph, v, entered, exited) if op == EXIT)
 
-def alien(dictionary):
+def alien(vocabs):
   try:
-    return "".join(topological_sort(to_graph(dictionary)))
+    return "".join(topological_sort(to_graph(vocabs)))
   except RuntimeError:
-    return ""
+    ...
 
-def to_graph(dictionary):  # v -> u, as the topo. sort (stack) has v at the top.
-  edges = ((v, u) for a, b in pairwise(dictionary) for u, v in zip(a, b) if u != v)
+def to_graph(vocabs):  # edge(b, a): alien alphabet b has a higher rank than a.
+  edges = ((b, a) for v, w in pairwise(vocabs) for a, b in zip(v, w) if a != b)
   return reduce(lambda G, kv: G[kv[0]].add(kv[1]) or G, edges, defaultdict(set))
 
 ENTER, CROSS, EXIT = range(1, 4)
 assert "wertf" == alien(["wrt", "wrf", "er", "ett", "rftt"])
-assert "" == alien(["w", "x", "w"])
+assert alien(["w", "x", "w"]) is None
 ```
