@@ -146,29 +146,36 @@ assert alien(["w", "x", "w"]) is None
 op_prec = {"*": 1, "/": 1, "+": 2, "-": 2, "(": 3}  # precedence
 
 def produce_postfix(infix):  # produces a postfix, rpn, reverse polish notation.
-  Q, stack = [], []
+  q, op_stack, digits = [], [], []
   for e in infix:
-    match e:
-      case "(":
-        stack.append(e)
-      case ")":
-        while (popped := stack.pop()) != "(":
-          Q.append(popped)
-      case _ if e not in op_prec:  # e: not an operator.
-        Q.append(e)
-      case _:
-        while stack and op_prec[stack[-1]] <= op_prec[e]:
-          Q.append(stack.pop())
-        stack.append(e)
-  while stack:
-    Q.append(stack.pop())
-  return Q
+    if e.isdigit():
+      digits.append(e)
+    else:
+      if digits:
+        q.append("".join(digits))
+        digits = []
+      match e:
+        case "(":
+          op_stack.append(e)
+        case ")":
+          while (op := op_stack.pop()) != "(":
+            q.append(op)
+        case _ if e in op_prec:
+          while op_stack and op_prec[op_stack[-1]] <= op_prec[e]:
+            q.append(op_stack.pop())
+          op_stack.append(e)
+  if digits:
+    q.append("".join(digits))
+  while op_stack:
+    q.append(op_stack.pop())
+  return q
 
-def evaluate_postfix(Q):  # consumes a rpn Q: reverse polish notation.
-  stack = []
-  for e in Q:
+def evaluate_postfix(q):  # consumes a rpn Q: reverse polish notation.
+  op_stack = []
+  for e in q:
     if e in op_prec:
-      e = eval(f"{stack.pop()}{e}{stack.pop()}")
-    stack.append(e)
-  return stack.pop()
+      lhs, rhs = op_stack.pop(), op_stack.pop()
+      e = eval(f"{lhs}{e}{rhs}")
+    op_stack.append(e)
+  return op_stack.pop()
 ```
