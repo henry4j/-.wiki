@@ -1,3 +1,5 @@
+[meta](https://leetcode.com/problem-list/7p59281/), [msft](https://leetcode.com/problem-list/55vr69d7/)
+
 * riterate
 * deserialize binary tree from bfs data
 * seekable
