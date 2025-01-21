@@ -1,4 +1,5 @@
 * riterate
+* deserialize binary tree from bfs data
 * seekable
 * peekable
 * permutate_next
@@ -15,6 +16,20 @@ def riterate(tree):
     else:
       yield (tree := stack.pop())
       tree = tree.left
+```
+
+```python
+def btree_from_bfs_data(iterable, fill_data=-1):
+  q = deque([tree_out := BTree(next(it := iter(iterable), fill_data))])
+  for i, d in enumerate(it, 1):
+    if (tree := BTree(d) if d != fill_data else None):
+      q.append(tree)
+    if i%2:
+      q[0].left = tree
+    else:
+      q[0].right = tree
+      q.popleft()
+  return tree_out
 ```
 
 ```python
