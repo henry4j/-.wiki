@@ -7,6 +7,7 @@
 * permutate_next
 * topological_sort
 * evaluate "11\*2+3+(1+2\*3)"
+* match1, fnmatch, rematch for wildcard, regular expressions
 
 ```python
 def riterate(tree):
