@@ -8,6 +8,7 @@
 * topological_sort
 * evaluate "11\*2+3+(1+2\*3)"
 * match1, fnmatch, rematch for wildcard, regular expressions
+* reverse nodes in size-n batches
 
 ```python
 def riterate(tree):
@@ -221,30 +222,15 @@ assert all(fnmatch("xyz", p) for p in ("x*", "x*z", "*z"))
 ```
 def quickfind_median(lhs, rhs):
   if (n := len(lhs) + len(rhs)) % 2:
-    return quickfind_k(lhs, rhs, n//2)
+    return quickfind_n(lhs, rhs, n//2+1)
   else:
-    le = quickfind_k(lhs, rhs, n//2-1)
-    ge = quickfind_k(lhs, rhs, n//2))
-    return (le + ge) / 2
-
-def quickfind_k(lhs, rhs, k):  # find the k-th smallest given sorted sequences.
-  if len(lhs) > len(rhs):
-    return quickfind_k(rhs, lhs, k)
-  if not lhs:
-    return rhs[k]
-  if k==0:
-    return min(lhs[0], rhs[0])
-  n = k+1  # n: 1-based, k: 0-based.
-  l_slice = min(len(lhs), n//2)
-  r_slice = n - l_slice
-  if lhs[l_slice-1] <= rhs[r_slice-1]:
-    return quickfind_k(lhs[l_slice:], rhs, r_slice-1)
-  else:
-    return quickfind_k(lhs, rhs[r_slice:], l_slice-1)
+    le = quickfind_n(lhs, rhs, n//2)  # less than or equal to the median.
+    ge = quickfind_n(lhs, rhs, n//2+1)  # greater than or equal to the median.
+    return (le+ge) / 2
 
 def quickfind_n(lhs, rhs, n):  # find the n-th smallest given sorted sequences.
   if len(lhs) > len(rhs):
-    return quickfind_k(rhs, lhs, n)
+    return quickfind_n(rhs, lhs, n)
   if not lhs:
     return rhs[n-1]
   if n==1:
@@ -259,4 +245,19 @@ def quickfind_n(lhs, rhs, n):  # find the n-th smallest given sorted sequences.
 assert 3.5 == quickfind_median([1, 2, 3], [4, 5, 6])
 assert 4.5 == quickfind_median([1, 2, 3], [4, 5, 6, 7, 8])
 assert 2.0 == quickfind_median([1, 2], [2, 2])
+```
+
+```python
+def reverse_in_n_batch(node, n=2):  # LC 25: Reverse nodes in size-n batches.
+  head = tail = None
+  while node:
+    tail_save, prev, count = node, None, n
+    while node and count>0:
+      node.next, prev, node, count = prev, node, node.next, count-1
+    if tail:
+      tail.next = prev
+    else:
+      head = prev
+    tail = tail_save
+  return head
 ```
