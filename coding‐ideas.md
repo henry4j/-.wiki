@@ -234,7 +234,7 @@ def quickfind_k(lhs, rhs, k):  # find the k-th smallest given sorted sequences.
     return rhs[k]
   if k==0:
     return min(lhs[0], rhs[0])
-  n = k+1
+  n = k+1  # n: 1-based, k: 0-based.
   l_slice = min(len(lhs), n//2)
   r_slice = n - l_slice
   if lhs[l_slice-1] <= rhs[r_slice-1]:
