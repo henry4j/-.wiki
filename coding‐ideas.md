@@ -219,7 +219,7 @@ assert rematch("bccdwxpyqqz", "a*b*c*dw.*x.*y.*z")
 assert all(fnmatch("xyz", p) for p in ("x*", "x*z", "*z"))
 ```
 
-```
+```python
 def quickfind_median(lhs, rhs):
   if (n := len(lhs) + len(rhs)) % 2:
     return quickfind_n(lhs, rhs, n//2+1)
