@@ -285,18 +285,18 @@ def reverse_in_n_batch(node, n=2):  # LC 25: Reverse nodes in size-n batches.
 
 ```python
 def slice_shortest_superset_subarray(L, subset):  # *smallest superset window*
-  def prog():
+  def proc():
     demand = Counter(subset)
     supply = Counter({k: 0 for k in demand})
     start = 0
     for stop, i in enumerate(L, 1):  # i: in, o: out of a window.
       if i in supply:
         supply[i] += i in supply
-        if supply >= demand:
+        if supply >= demand:  # supplied enough?
           while supply.get(o := L[start], 1) > demand[o]:  # over-supplied.
             supply[o] -= o in supply
             start += 1
           yield slice(start, stop)
 
-  return L[min(prog(), key=lambda e: e.stop - e.start)]
+  return L[min(proc(), key=lambda e: e.stop - e.start)]
 ```
