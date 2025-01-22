@@ -11,6 +11,26 @@
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
 
+```
+def dijkstra(G, src, dst, k=1):
+  seen = set()
+  costs = {(src, -1): 0}
+  heap = [(cost := 0, u := src, stops := -1)]  # at city u with 0 stops at cost 0
+  while heap:
+    cost0, v0, stops = heappop(heap)
+    if (v0, stops) in seen:
+      continue
+    seen.add((v0, stops))
+    if u == dst:
+      return cost
+    if (stops := stops+1) <= k:
+      for v, c in G[u].items():
+        if (cost := cost0 + c) < costs.get((v, stops), INF):
+          costs[(v, stops)] = cost
+          heappush(pq, (cost, v, stops))
+  return -1
+```
+
 ```python
 def riterate(tree):
   stack = []
