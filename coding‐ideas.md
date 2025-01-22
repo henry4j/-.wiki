@@ -15,7 +15,7 @@
 def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
   seen = set()
   costs = {(source, -1): 0}
-  heap = [(0, source, -1)]  # at city u with 0 stops at cost 0
+  heap = [(0, source, -1)]  # at the source with cost(0) at stop count(-1).
   while heap:
     cost0, v0, n_stops = heappop(heap)
     if (v0, n_stops) not in seen:
