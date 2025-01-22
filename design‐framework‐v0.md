@@ -1,3 +1,4 @@
+```
 Rate Limiter Service Design
 
 1a) Core features and non-functional requirements
@@ -34,3 +35,4 @@ Rate Limiter Service Design
 * Data store with redundancy, primary, and replicas: us-central1, europe-west4 (NL), asia-east1 (TW).
   * Weak, eventual consistency sounds good; Asynchronous replication sounds good.
 * Prometheus (logs, metrics), Grafana (visualize), OpenTelemetry (profiling), Monitor, Alerts, PagerDuty.
+```
