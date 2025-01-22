@@ -10,6 +10,7 @@
 * evaluate "11\*2+3+(1+2\*3)"
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
+* smallest_superset_window
 
 ```python
 def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
@@ -280,4 +281,22 @@ def reverse_in_n_batch(node, n=2):  # LC 25: Reverse nodes in size-n batches.
       head = prev
     tail = tail_save
   return head
+```
+
+```python
+def slice_shortest_superset_subarray(L, subset):  # *smallest superset window*
+  def prog():
+    demand = Counter(subset)
+    supply = Counter({k: 0 for k in demand})
+    start = 0
+    for stop, i in enumerate(L, 1):  # i: in, o: out of a window.
+      if i in supply:
+        supply[i] += i in supply
+        if supply >= demand:
+          while supply.get(o := L[start], 1) > demand[o]:  # over-supplied.
+            supply[o] -= o in supply
+            start += 1
+          yield slice(start, stop)
+
+  return L[min(prog(), key=lambda e: e.stop - e.start)]
 ```
