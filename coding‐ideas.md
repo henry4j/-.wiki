@@ -11,7 +11,7 @@
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
 
-```
+```python
 def dijkstra(G, source, sink, k=1):
   seen = set()
   costs = {(source, -1): 0}
