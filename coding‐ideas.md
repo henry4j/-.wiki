@@ -12,7 +12,7 @@
 * reverse nodes in size-n batches
 
 ```python
-def dijkstra(G, source, sink, k=1):
+def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
   seen = set()
   costs = {(source, -1): 0}
   heap = [(0, source, -1)]  # at city u with 0 stops at cost 0
@@ -22,7 +22,7 @@ def dijkstra(G, source, sink, k=1):
       seen.add((v0, n_stops))
       if v0 == sink:
         return cost0
-      if (n_stops := n_stops+1) <= k:
+      if (n_stops := n_stops+1) <= n:
         for v, c in G[v0].items():
           if (cost := cost0 + c) < costs.get((v0, n_stops), INF):
             heappush(heap, (cost, v, n_stops))
