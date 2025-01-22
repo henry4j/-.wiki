@@ -1,5 +1,6 @@
 [meta](https://leetcode.com/problem-list/7p59281/), [msft](https://leetcode.com/problem-list/55vr69d7/)
 
+* dijkstra for cheapest k-stop flights
 * riterate
 * deserialize binary tree from bfs data
 * seekable
