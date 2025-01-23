@@ -79,10 +79,10 @@ Ch 15. RNN, for long-range dependencies, LSTM/GRU, Conv1D(strides=2) for 2x rang
 * D. patterns: sequence-to-sequence, sequence-to-vector (encoder), and optional vector-to-sequence (decoder).
 * Seq-to-seq: time series (weather), machine translation, video captioning, speech to text, and music generation.
 * Seq-to-vec: a music to a genre, a review to a sentiment, a preference to a playlist, a video from a watch history.
-* SARIMA, ARIMA: hyperparams (p, q, d, P, D, D, and s); try [0, 2] for p, q, P and Q. s: main seasonal period, e.g. 7D.
+* SARIMA, ARIMA: hyperparams (p, q, d, P, Q, D, and s); try [0, 2] for p, q, P and Q. s: main seasonal period, e.g. 7D.
 * To classify a video, take 1 image & 300 audio frames/s, run through Conv2D & Conv1D; get softmax after RNN.
 
-Ch 17. autoencoder: dimensionality reduction (dense representations), unsupervised pre-training, and anomaly detection.
+Ch 17. **autoencoder**: dimensionality reduction (dense representations), unsupervised pre-training, and anomaly detection.
 * Train an autoencoder w/ reconstruction loss; train a classifier w/ lower layers transferred w/ scarce, labeled data.
 * GAN (generative, adversarial network) has generator & discriminator parts. Diffusion: better in quality & diversity.
 
