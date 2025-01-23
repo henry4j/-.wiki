@@ -113,3 +113,32 @@ tf.config.set_soft_device_placement(False)
 * Model parallelism may speed up training and inference on some types of neural networks with some tweaks. 
 * Data parallelism speeds up training – gradients from replicas are averaged and parameters on GPUs or PS.
 * tf.distribute.MultiWorkerMirroredStrategy(), vs. MirroredStrategy(), or CentralStorageStrategy()
+
+---
+
+Ch 16. NLP / attention
+
+* In practice, researchers focus on specific tasks: text summarization, question answering, classification, translation – Alan Turing chose to devise a chatbot capable of fooling humans into thinking that it was a human.
+* Char-RNN (2016)
+  * 0 (padding), 1 (unknown)
+  * inputs and targets: "to be or not to b" and "o be not to be".
+  * optimizer = nadam?
+  * temperature, nucleus sampling, beam search vs. deep and wide GRU layers
+  * rescale_logits(logits, temperature=(0, inf))  # as low as 0 (freezing) or argmax.
+* Sentiment analysis (classification)
+  * mask_zero=True
+* NMT (neural machine translation)
+  * tf.nn.sampled_softmax_loss()
+* NMT enc-dec with added attention mechanism
+  * encoder's hidden state, and the output at the previous step (or the target at the previous step).
+  * all encoder outputs – to be aggregated by a weighted sum, a[t, i] has the weight for encoder i at step t.
+
+Ch 18. Reinforcement learning.
+
+* Unlike in supervised learning, the agent is not explicitly given the "right" answer. It does learn by trial and error.
+* Unlike in unsupervised learning, it takes a form of supervision, through rewards – when making progress or failing.
+* In some cases a replay buffer (memory) is used to ensure that the training algorithm gets fairly independent observations.
+* An off-policy RL algorithm learns the value of the optimal policy (i.e., the sum of discounted rewards that can be expected for each state if the agent acts optimally) while the agent follows a different policy. Q-Learning is a good example of such an algorithm. In contrast, an on-policy algorithm learns the value of the policy that the agent actually executes, including both exploration and exploitation.
+
+---
+
