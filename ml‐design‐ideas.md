@@ -67,8 +67,7 @@ Ch 7. Ensemble Learning and Random Forests: bagging, boosting (adaboost, gradien
 Ch 10. MLP w/ output layer activation: sigmoid, softmax, tanh, ReLU/softplus; loss function: x-entropy, MSE, MAE, Huber.
 
 * Logistic regressor can be made of a few neurons with sigmoid/softmax activation and x-entropy cost function.
-* sparse_categorical_crossentropy, categorical_crossentropy.
-* tf.keras.utils.to_categorical, keras.ops.categorical_crossentropy, or np.argmax(output, axis=1)
+* sparse_categorical_crossentropy, categorical_crossentropy, tf.keras.utils.to_categorical, or np.argmax(output, axis=1).
 * non-trainable params, e.g., from a normalization layer.
 
 Ch 11. Training DNN: Glorot/He initialization, Better activation functions, Better normalization, and Gradient clipping.
