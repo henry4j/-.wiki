@@ -10,8 +10,8 @@ Practical guides, https://www.run.ai/guides
 ---
 
 What can cause prediction bias:
-* Bias in training data, e.g., biased sampling, outliers, noises
-* Insufficient features and training examples.
+* Quantity and quality issues in dataset
+  * Biased dataset, outliers & noises, insufficient features, and small, imbalanced dataset.
 * Under-fitting and over-fitting models -- too simple, too complex, overly sensitive to examples.
 * Bugs in the model training pipeline.
 
