@@ -19,7 +19,7 @@ What can cause prediction bias:
 
 Traditional finetuning vs. RL fine tuning
 
-* Takes a gradient descent to minimize loss against labels (e.g., cross-entropy) – maximum likelihood estimation.
+* Takes a gradient descent to minimize loss (e.g., cross-entropy) with labeled datasets – maximum likelihood estimation.
 * Adjust(?) a policy (from states to actions) to maximize cumulative reward from the environment – Sparse reward(?)
 
 RL-HF on shopping recs.
