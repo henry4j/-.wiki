@@ -28,6 +28,15 @@ RL-HF on shopping recs.
 * Actions: related items, top picks, top categories, a discount offer, and etc.
 * Rewards: clicks, add to carts, purchases, ignored, hide, and not interested.
 
+RL-HF on ads recs.
+
+* choose the best subsets of ads for a user.
+* revenue, user experience, and ROI for advertisers.
+* state(s): user demos, historical data, profile (passions, intents), ...
+* action(a): selecting a slate of ads from a pool of eligible candidates.
+* reward: revenue, ux (engagement such as time spent & rating, not interested), ROI.
+* policy DNN, reward DNN (feedback, preference), ...
+
 ---
 
 Rules of thumb
