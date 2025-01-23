@@ -9,6 +9,27 @@ Practical guides, https://www.run.ai/guides
 
 ---
 
+Prediction bias can be caused by:
+* Biases or noise in the data, including biased sampling for the training set.
+* Too-strong regularization, meaning that the model was oversimplified and lost some necessary complexity.
+* Bugs in the model training pipeline.
+* Feature sets provided to the model are insufficient for the task.
+
+---
+
+Traditional finetuning vs. RL fine tuning
+
+* Takes a gradient descent to minimize loss (cross-entropy) and labeled data –  Maximum Likelihood Estimation.
+* Adjust(?) a policy (from states to actions) to maximize cumulative reward from the environment – Sparse reward(?)
+
+RL-HF on shopping recs.
+
+* State: views, purchases, shopping carts, and lists, demos, time of day, and day of week.
+* Actions: related items, top picks, top categories, a discount offer, and etc.
+* Rewards: clicks, add to carts, purchases, ignored, hide, and not interested.
+
+---
+
 Rules of thumb
 * Redis 1M RPS/node, 500M RPS/cluster.
 * Redis p50 <1ms, p99 <10ms.
