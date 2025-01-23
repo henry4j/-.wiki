@@ -59,6 +59,8 @@ Ch 9. K-means uses **elbow** and **silhouette** scores to the k-number of cluste
 
 Ch 5. Kernel trick makes it possible to train a nonlinear SVM model. This trick uses a special function to directly calculate the distances between the data points, as if they were in a higher-dimensional space.
 
+* Support vectors are critical data points close to decision boundaries and on and outside the epsilon tube. SVM algorithms fits the model according to support vectors.
+
 Ch 7. Ensemble Learning and Random Forests: bagging, boosting (adaboost, gradient boost, xg-boost), and stacking.
 * Better ensembles for different models (SVMs, d. trees, logistic regressors), and different instances (bagging).
 
