@@ -66,7 +66,7 @@ Hyperparameter | Typical values
 \# output neurons | 1 per prediction dimension
 Hidden layer activation | ReLU
 Output layer activation | None, ReLU/softplus (if positive outputs), or sigmoid/tanh (if bounded output)
-Loss function | MAE, or MSE/Huber if outliers.
+Loss function | MAE, MSE, and Huber if outliers.
 
 ---
 
