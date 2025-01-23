@@ -9,6 +9,11 @@ Practical guides, https://www.run.ai/guides
 
 ---
 
+Hackathon?
+* every 3 months, fix-it week, ...
+
+---
+
 Prediction bias can be caused by:
 * Biases or noise in the data, including biased sampling for the training set.
 * Too-strong regularization, meaning that the model was oversimplified and lost some necessary complexity.
