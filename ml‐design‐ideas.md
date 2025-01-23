@@ -82,6 +82,22 @@ Ch 15. RNN, for long-range dependencies, LSTM/GRU, Conv1D(strides=2) for 2x rang
 * SARIMA, ARIMA: hyperparams (p, q, d, P, Q, D, and s); try [0, 2] for p, q, P and Q. s: main seasonal period, e.g. 7D.
 * To classify a video, take 1 image & 300 audio frames/s, run through Conv2D & Conv1D; get softmax after RNN.
 
+```python
+seq2vec_1d = tf.keras.Sequential([  # multivariate(5)
+  tf.keras.layers.LSTM(32, input_shape=[None, 5]),
+  tf.keras.layers.Dense(1)
+])
+seq2vec_14d = tf.keras.Sequential([
+  tf.keras.layers.LSTM(32, input_shape=[None, 5]),
+  tf.keras.layers.Dense(14)
+])
+seq2seq_14d = tf.keras.Sequential([
+  tf.keras.layers.GRU(32, return_sequences=True, input_shape=[None, 5]),
+  tf.keras.layers.Lambda(lambda x: x[:, -14:]),
+  tf.keras.layers.Dense(14)
+])
+```
+
 Ch 17. **autoencoder**: dimensionality reduction (dense representations), unsupervised pre-training, and anomaly detection.
 * Train an autoencoder w/ reconstruction loss; train a classifier w/ lower layers transferred w/ scarce, labeled data.
 * GAN (generative, adversarial network) has generator & discriminator parts. Diffusion: better in quality & diversity.
