@@ -10,10 +10,10 @@ Practical guides, https://www.run.ai/guides
 ---
 
 Prediction bias can be caused by:
-* Biases or noise in the data, including biased sampling for the training set.
-* Too-strong regularization, meaning that the model was oversimplified and lost some necessary complexity.
+* Bias in training data, e.g., biased sampling, outliers, noises
+* Insufficient features and training examples.
+* Under-fitting and over-fitting models -- too simple, too complex, overly sensitive to examples.
 * Bugs in the model training pipeline.
-* Feature sets provided to the model are insufficient for the task.
 
 ---
 
