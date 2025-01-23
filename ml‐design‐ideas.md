@@ -70,10 +70,10 @@ Ch 10. MLP w/ output layer activation: sigmoid, softmax, tanh, ReLU/softplus; lo
 * sparse_categorical_crossentropy, categorical_crossentropy, tf.keras.utils.to_categorical, or np.argmax(output, axis=1).
 * non-trainable params, e.g., from a normalization layer.
 
-Ch 11. Training DNN: Glorot/He initialization, Better activation functions, Better normalization, and Gradient clipping.
+Ch 11. Training DNN: Glorot/He initialization, ReLU activation, Better normalization, & Gradient clipping for exploding/vanishing gradients, and dying neurons.
 
 * Glorot/He initialization makes the output SD as close as possible to the input SD, at the beginning of training.
-* ReLU is usually a good default for the hidden layers, as it is fast and yields good results. Its ability to output precisely zero can also be useful in some cases. Moreover, it can sometimes benefit from optimized implementations as well as from hardware acceleration. The leaky ReLU variants of ReLU can improve the model's quality without hindering its speed too much compared to ReLU. The hyperbolic tangent (tanh) can be useful in the output layer if you need to output a number in a fixed range (by default between –1 and 1), but nowadays it is not used much in hidden layers, except in recurrent nets -- exploding/vanishing gradients, and dying neurons -- proper weight initialization, activation functions like ReLU, gradient clipping, and batch normalization.
+* ReLU is usually a good default for the hidden layers, as it is fast and yields good results. Its ability to output precisely zero can also be useful in some cases. Moreover, it can sometimes benefit from optimized implementations as well as from hardware acceleration. The leaky ReLU variants of ReLU can improve the model's quality without hindering its speed too much compared to ReLU. The hyperbolic tangent (tanh) can be useful in the output layer if you need to output a number in a fixed range (by default between –1 and 1), but nowadays it is not used much in hidden layers, except in recurrent nets.
 
 Ch 15. RNN, for long-range dependencies, LSTM/GRU, Conv1D(strides=2) for 2x range, WaveNet (dilation rate: 1, 2, 4, 8).
 * D. patterns: sequence-to-sequence, sequence-to-vector (encoder), and optional vector-to-sequence (decoder).
