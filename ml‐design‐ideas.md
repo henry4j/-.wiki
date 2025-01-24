@@ -1,5 +1,6 @@
 Focus: 
-* Data Science from Scratch -- Assessing your proficiency in ML model development and understanding of statistical principles.
+* https://www.scribbr.com/statistics/hypothesis-testing/
+  * Hypothesis, Type 1, 2 errors
 * Ch 16. NLP / attention
 * Ch 17. autoencoder
 
