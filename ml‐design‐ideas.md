@@ -1,3 +1,9 @@
+Focus: 
+* Assessing your proficiency in ML model development and understanding of statistical principles.
+* 
+
+---
+
 Practical guides, https://www.run.ai/guides
 
 * Distributed training https://www.run.ai/guides/gpu-deep-learning/distributed-training
@@ -169,6 +175,3 @@ Ch 18. Reinforcement learning.
 * Unlike in unsupervised learning, it takes a form of supervision, through rewards – when making progress or failing.
 * In some cases a replay buffer (memory) is used to ensure that the training algorithm gets fairly independent observations.
 * An off-policy RL algorithm learns the value of the optimal policy (i.e., the sum of discounted rewards that can be expected for each state if the agent acts optimally) while the agent follows a different policy. Q-Learning is a good example of such an algorithm. In contrast, an on-policy algorithm learns the value of the policy that the agent actually executes, including both exploration and exploitation.
-
----
-
