@@ -1,6 +1,7 @@
 Focus: 
 * Assessing your proficiency in ML model development and understanding of statistical principles.
-* 
+* Ch 16. NLP / attention
+* Ch 17. 
 
 ---
 
