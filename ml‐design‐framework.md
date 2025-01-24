@@ -1,5 +1,4 @@
-https://towardsdatascience.com/how-to-answer-any-machine-learning-system-design-interview-question-a98656bb7ff0
-https://bytebytego.com/courses/machine-learning-system-design-interview/visual-search-system
+[How to answer ML system design](https://towardsdatascience.com/how-to-answer-any-machine-learning-system-design-interview-question-a98656bb7ff0), [Visual search](https://bytebytego.com/courses/machine-learning-system-design-interview/visual-search-system)
 
 ---
 
