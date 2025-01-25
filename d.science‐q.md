@@ -10,7 +10,7 @@
   * In short: Bagging = parallel training, reduces variance. Boosting = sequential training, reduces bias.
 * k-fold cross validation (reliable model quality estimate on unseen data): train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
 * Given imbalanced data, I use resampling (over-, under-sampling), class weights, SMOTE (sythestic data), augmentation, metrics such as F1, PR, and [AUC (area under ROC)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc).
-* Use adaptive learning rates: For faster, more stable convergence, use **AdamW (adaptive moment estimation with decoupled weight decay)**. This method leverages gradient descent to adjust model weights in a direction that minimizes the loss function effectively.
+* Gradient descent with adaptive learning rates: For faster, more stable convergence, use **AdamW (adaptive moment estimation with decoupled weight decay)**. This method leverages gradient descent to adjust model weights in a direction that minimizes the loss function effectively.
 * Model optimization ideas
   * Pruning -- Remove least important weights (connections).
   * Low-rank decomposition: Approximate a weight matrix with smaller matrices.
