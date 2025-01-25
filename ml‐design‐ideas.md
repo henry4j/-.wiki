@@ -91,7 +91,7 @@ Ch 8. LLE (slowest), PCA, Incremental PCA (on less memory), random PCA (faster),
 * Pros: speed up subsequent training; gain insights from visualization; Cons: model quality loss, added complexity.
 * np.cumsum(PCA(n_components=None).explained_variance_ratio)  # for # PCs for preserving 95% variance.
 
-Ch 9. K-means uses **elbow** and **silhouette** scores to the k-number of clusters.
+Ch 9. K-means use **silhouette** scores to evaluate the quality of a k-number of clusters; silhouette := (b - a)/max(a, b) where cohesion(a) is mean in-cluster distance and separation(b) is mean closes-cluster distance; 
 
 Ch 5. Kernel trick makes it possible to train a nonlinear SVM model. This trick uses a special function to directly calculate the distances between the data points, as if they were in a higher-dimensional space.
 
