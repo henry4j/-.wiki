@@ -5,7 +5,7 @@
 * Common distributions: normal (contiguous height, or weight), binomial (counting events, coin tosses, or defects in a produce batch), poisson (counting events over time, e.g, visitor's arrivals at a store, or a website).
 * Type 1 error (false positive) implies acting on a false effect. Type 2 error (false negative) implies missing a real effect.
 * bias-variance tradeoff -- finding the right balance between too complex and too simple models (overfitting, underfitting) -- more examples, more regularization, dropout, or more features.
-  * L1 regularization creates a model where some weights become zero, leading to sparsity. L2 regularization shrinks weights to small values. 
+  * L1 regularization creates a sparse model where some weights become zero. L2 regularization shrinks weights to small values. 
 * Bagging reduces overfitting (high variance) by averaging predictions from multiple models trained on different data subsets. Boosting reduces underfitting (high bias) by sequentially training models that focus on correcting the errors of previous models.
 * k-fold cross validation (reliable model quality estimate on unseen data): train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
 * Given imbalanced data, I use resampling (over-, under-sampling), class weights, SMOTE (sythestic data), augmentation, metrics such as F1, PR, and [AUC (area under ROC)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc).
