@@ -1,6 +1,7 @@
 [Data Scientist Interview Guide](https://datalemur.com/blog/microsoft-data-science-interview), [100 Qs](https://k21academy.com/microsoft-azure/dp-100/data-science-interview-questions/) for Frequentist and Bayesian
 
-* CLT: distribution of sample means of a population will approach a normal distribution as the sample size increases -- this allows you to make inferences about the population given samples. This allows confidence intervals, and hypothesis tests, when making decisions. descritive statistics (parameters, population mean, and SD) vs. inferential statistics (sample mean and SD).
+* You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
+* CLT: distribution of sample means of a population will approach a normal distribution as the sample size increases -- this allows you to make inferences about the population given samples. This allows confidence intervals, and hypothesis tests, when making decisions. descriptive statistics (parameters, population mean, and SD) vs. inferential statistics (sample mean and SD).
   * Non-parametric models, such as K-nearest neighbors (K-NN), decision trees, and kernel density estimation (KDE), do not rely on predefined distribution parameters.
 * p-value of 5% -- there is a 5% probability of observing data as extreme or more extreme than the current results, assuming the null hypothesis (the default assumption) is true.
 * Common distributions: normal (contiguous height, or weight), binomial (counting events, coin tosses, or defects in a produce batch), poisson (counting events over time, e.g, visitor's arrivals at a store, or a website).
