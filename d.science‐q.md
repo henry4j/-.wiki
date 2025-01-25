@@ -16,9 +16,9 @@
   * Pruning -- Remove least important weights (connections).
   * Low-rank decomposition: Approximate a weight matrix with smaller matrices.
   * Knowledge distillation: Train a smaller student model to mimic a larger teacher model.
-  * Quantization: Converts weights and activations to 8-bit integers.
+  * Quantization: Converts weights and activation to 8-bit integers.
 * data cleaning tasks: typos, dates, currency, dedupe, rescale, handling (outliers, missing values). Some algorithms (XGBoost) handle missing values in a way that optimizes the objective function (=loss function + regularization term).
-* CART finds splits that reduce uncertainty the most aiming to maximize the information gain, minimizing the entropy (0: perfect impurity).
+* CART finds splits that maximizes the information gain, minimizing the entropy (0: perfect purity; all data points in 1 class).
 * [Star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema): a mature modeling approach for data that classifies a table as either a dimension or a fact
   * dimensions (dd_channel), facts (agg_lifetime_activity_date_bits, s_agg_daily_channel_rention_cohort_pii).
 * PCA selects the top k principal components (eigenvectors), that capture a significant portion of the total variance (e.g., 90% or 95%).
