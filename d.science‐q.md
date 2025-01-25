@@ -1,1 +1,23 @@
-a
+[Data Scientist Interview Guide](https://datalemur.com/blog/microsoft-data-science-interview), [100 Qs](https://k21academy.com/microsoft-azure/dp-100/data-science-interview-questions/) for Frequentist and Bayesian
+
+* CLT: distribution of sample means of a population will approach a normal distribution as the sample size increases -- this allows you to make inferences about the population given samples. This allows confidence intervals, and hypothesis tests, when making decisions. descritive statistics (parameters, population mean, and SD) vs. inferential statistics (sample mean and SD).
+* p-value of 5% -- there is a 5% probability of observing data as extreme or more extreme than the current results, assuming the null hypothesis (the default assumption) is true.
+* Common distributions: normal (contiguous height, or weight), binomial (counting events, coin tosses, or defects in a produce batch), poisson (counting events over time, e.g, visitor's arrivals at a store, or a website).
+* Type 1 error (false positive) implies acting on a false effect. Type 2 error (false negative) implies missing a real effect.
+* bias-variance tradeoff -- finding the right balance between too complext and too simple models (overfitting, underfitting) -- more examples, more regularization, dropout, or more features.
+* Bagging reduces overfitting (high variance) by averaging predictions from multiple models trained on different data subsets. Boosting reduces underfitting (high bias) by sequentially training models that focus on correcting the errors of previous models.
+* Given imbalanced data, I use resampling (over-, under-sampling), class weights, SMOTE (sythestic data), augmentation, metrics such as F1, PR, and [AUC (area under ROC)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc).
+* Use adaptive learning rates: For faster, more stable convergence, use **AdamW (adaptive moment estimation with decoupled weight decay)**. This method leverages gradient descent to adjust model weights in a direction that minimizes the loss function effectively.
+* Model optimization ideas
+  * Pruning -- Remove least important weights (connections).
+  * Low-rank decomposition: Approximate a weight matrix with smaller matrices.
+  * Knowledge distillation: Train a smaller student model to mimic a larger teacher model.
+  * Quantization: Converts weights and activations to 8-bit integers.
+* data cleaning tasks: typos, dates, currency, dedupe, rescale, handling (outliers, missing values).
+* CART finds splits that reduce uncertainty the most aiming to maximize the information gain, minimizing the entropy.
+* k-fold cross validation: train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
+* [Star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema): a mature modeling approach for data that classifies a table as either a dimension or a fact
+  * dimensions (dd_channel), facts (agg_lifetime_activity_date_bits, s_agg_daily_channel_rention_cohort_pii).
+* PCA selects the top k principal components (eigenvectors), that capture a significant portion of the total variance (e.g., 90% or 95%).
+* Success, engagement, SAT, dSAT metrics (product usage logs, and surveys): DAU/MAU, new and returning users, session duration, feature usages.
+* Naive Bayes: a family of probabilistic classifiers, fast, effective on high-dimensional data (e.g., a text with 100,000 unique words or features), and surprisingly robust to its **"naive" independence assumption**, particularly with large datasets.
