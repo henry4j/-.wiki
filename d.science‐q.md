@@ -1,5 +1,25 @@
 [Data Scientist Interview Guide](https://datalemur.com/blog/microsoft-data-science-interview), [100 Qs](https://k21academy.com/microsoft-azure/dp-100/data-science-interview-questions/) for Frequentist and Bayesian
 
+How would you design a system to detect anomalies in network traffic?
+
+How do you handle concept drift in a machine learning model?
+
+Explain the concept of causal inference.
+
+What is your approach to debugging a machine learning model?
+
+How do you handle feature selection in a high-dimensional dataset?
+
+What is the difference between a generative and discriminative model?
+
+How do you handle categorical variables in a dataset?
+
+What is the difference between a bag of words and TF-IDF?
+
+What is the difference between a word embedding and a one-hot encoding?
+
+---
+
 * You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
 * CLT: distribution of sample means of a population will approach a normal distribution as the sample size increases -- this allows you to make inferences about the population given samples. This allows confidence intervals, and hypothesis tests, when making decisions. descriptive statistics (parameters, population mean, and SD) vs. inferential statistics (sample mean and SD).
