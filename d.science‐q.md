@@ -8,7 +8,7 @@
   * L1 regularization creates a sparse model where some weights become zero. L2 regularization shrinks weights to small values. 
 * Bagging (bootstrap aggregating) reduces overfitting (high variance) by averaging predictions from multiple models trained on different data subsets. Boosting reduces underfitting (high bias) by sequentially training models that focus on correcting the errors of previous models.
   * In short: Bagging = parallel training, reduces variance. Boosting = sequential training, reduces bias.
-  * a random forest trains decision trees, each tree using a subset of examples and a subset of features.
+  * Random forest (a kind of bagging) trains decision trees, each tree using a subset of examples and a subset of features.
 * k-fold cross validation (reliable model quality estimate on unseen data): train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
 * Given imbalanced data, I use resampling (over-, under-sampling), class weights, SMOTE (sythestic data), augmentation, metrics such as F1, PR, and [AUC (area under ROC)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc).
 * GD (non-adaptive gradient descent), or **AdamW (adaptive moment estimation with decoupled weight decay, exponentially weighted moving average)** for faster, more stable convergence. This method leverages gradient descent to adjust model weights in a direction that minimizes the loss function effectively.
