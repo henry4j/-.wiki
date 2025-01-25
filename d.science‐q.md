@@ -17,6 +17,7 @@
   * Knowledge distillation: Train a smaller student model to mimic a larger teacher model.
   * Quantization: Converts weights and activations to 8-bit integers.
 * data cleaning tasks: typos, dates, currency, dedupe, rescale, handling (outliers, missing values).
+  * reasonable default, removing column, or rows, impute mean, median, or mode, estimate (knn, decision trees).
 * CART finds splits that reduce uncertainty the most aiming to maximize the information gain, minimizing the entropy.
 * [Star schema](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema): a mature modeling approach for data that classifies a table as either a dimension or a fact
   * dimensions (dd_channel), facts (agg_lifetime_activity_date_bits, s_agg_daily_channel_rention_cohort_pii).
