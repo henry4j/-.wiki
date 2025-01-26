@@ -15,7 +15,7 @@ What is the difference between a generative and discriminative model?
 * p-value of 5% -- there is a 5% probability of observing data as extreme or more extreme than the current results, assuming the null hypothesis (the default assumption) is true.
 * Common distributions: normal (contiguous height, or weight), binomial (counting events, coin tosses, or defects in a produce batch), poisson (counting events over time, e.g, visitor's arrivals at a store, or a website).
 * Type 1 error (false positive) implies acting on a false effect. Type 2 error (false negative) implies missing a real effect.
-* bias-variance tradeoff -- balance between too simple models (under-fitting, high bias, low variance) and, too complex models (overfitting) -- get more examples, regularize further, dropouts, or get more relevant features.
+* You need to balance bias-variance (two common sources of errors) between overfitting complex models (high variance, low bias) and under-fitting simple models -- get more examples, regularize further, dropouts in nn, or get more relevant features (moderate bias and variance).
   * L1 regularization creates a sparse model where some weights become zero. L2 regularization shrinks weights to small values. 
 * Bagging (bootstrap aggregating) reduces overfitting (high variance) by averaging predictions from multiple models trained on different data subsets. Boosting reduces underfitting (high bias) by sequentially training models that focus on correcting the errors of previous models.
   * In short: Bagging = parallel training, reduces variance. Boosting = sequential training, reduces bias.
