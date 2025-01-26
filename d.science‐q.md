@@ -21,10 +21,7 @@ df = reduce(lambda df, d: df.update(set(d)) or df, corpus, Counter())
 idf = {term: log(len(corpus) / count) for term, count in df.items()}
 ```
 
-* rule of thumb: 4th root of unique categories, embedding size(4) given 256 countries.
-
----
-
+* rule of thumb: a vocabulary of 2**32 videos requires an embedding of 256 floats (=4th root of 2**32).
 * You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
 * CLT: distribution of sample means of a population will approach a normal distribution as the sample size increases -- this allows you to make inferences about the population given samples. This allows confidence intervals, and hypothesis tests, when making decisions. descriptive statistics (parameters, population mean, and SD) vs. inferential statistics (sample mean and SD).
