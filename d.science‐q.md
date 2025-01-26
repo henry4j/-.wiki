@@ -29,7 +29,7 @@ confidence_interval = (sample_mean - em, sample_mean + em)
 * Bagging (bootstrap aggregating) reduces overfitting (high variance) by averaging predictions from multiple models trained on different data subsets. Boosting reduces underfitting (high bias) by sequentially training models that focus on correcting the errors of previous models.
   * In short: Bagging = parallel training, reduces variance. Boosting = sequential training, reduces bias.
   * Random forest (a kind of bagging) trains decision trees, each tree using a subset of examples and a subset of features.
-* k-fold cross validation (reliable model quality estimate on unseen data): train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
+* cross validation (k-fold, leave-one-out, reliable model quality estimate on unseen data): train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
 * XGBoost uses gradient-based optimization to learn residuals from previous models, that CART produces.
   * CART finds splits that minimize the entropy (0: perfect purity; all data points in one class).
 * Given imbalanced data, I use resampling (over-, under-sampling), class weights, SMOTE (sythestic data), augmentation, metrics such as F1, PR, and [AUC (area under ROC)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc).
