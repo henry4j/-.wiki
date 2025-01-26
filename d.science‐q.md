@@ -8,8 +8,8 @@ Explain the concept of causal inference.
 
 What is the difference between a generative and discriminative model?
 
-* Model debugging: missing values, outliers, scaling, encoding, embedding, feature importance, learning curve, cross-validation, wins & losses.
-* Feature selection: PCA, t-SNE, feature importance, [partial dependency](https://scikit-learn.org/stable/modules/partial_dependence.html), L1/L2 regularization.
+* Model debugging process? missing values, outliers, scaling, encoding, embedding, feature importance, learning curve, cross-validation, wins & losses.
+* Feature selection process? PCA, t-SNE, [partial dependency](https://scikit-learn.org/stable/modules/partial_dependence.html), L1/L2 regularization, XGBoost (feature importance; insensitive to scale; less sensitive to multicollinearity).
 * rule of thumb: a vocabulary of 2**32 videos requires an embedding of 256 floats (=`4th root of 2**32`).
 * You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
