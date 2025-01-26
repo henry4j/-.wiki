@@ -1,4 +1,4 @@
-[Data Scientist Interview Guide](https://datalemur.com/blog/microsoft-data-science-interview), [100 Qs](https://k21academy.com/microsoft-azure/dp-100/data-science-interview-questions/) for Frequentist and Bayesian
+[Data Scientist Interview Guide](https://datalemur.com/blog/microsoft-data-science-interview), [100 Qs](https://g.co/gemini/share/21cc11aef09b) for Frequentist and Bayesian
 
 How would you design a system to detect anomalies in network traffic?
 
