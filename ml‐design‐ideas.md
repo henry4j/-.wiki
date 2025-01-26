@@ -116,6 +116,7 @@ Ch 15. RNN, for long-range dependencies, LSTM/GRU, Conv1D(strides=2) for 2x rang
 * Seq-to-seq: time series (weather), machine translation, video captioning, speech to text, and music generation.
 * Seq-to-vec: a music to a genre, a review to a sentiment, a preference to a playlist, a video from a watch history.
 * SARIMA, ARIMA: hyperparams (p, q, d, P, Q, D, and s); try [0, 2] for p, q, P and Q. s: main seasonal period, e.g. 7D.
+  * ARIMA combines AR past values, I differencing, MA past errors to forecast future values; SARIMA extends ARIMA to model seasonal timeseries.
 * To classify a video, take 1 image & 300 audio frames/s, run through Conv2D & Conv1D; get softmax after RNN.
 
 ```python
