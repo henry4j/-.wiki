@@ -10,7 +10,7 @@ What is the difference between a generative and discriminative model?
 * You design an experiment to go beyond correlation, and establish causation, i.e., conclude that >0.05 p value suggests a higher engagement - 
   * Casual inference process determines cause-and-effect relationship between variables beyond mere correlation.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
-* CLT states that the distribution of sample means approximates a normal distribution as sample size increases. This theorem enables parametric tests (e.g., t-tests, ANOVA) and inferential statistics (confidence intervals, sample means). 📊
+* CLT states that the distribution of sample means approximates a normal distribution as the sample size increases. This theorem enables parametric tests (t-tests, ANOVA, linear regression) and inferential statistics (confidence intervals, sample means).
   * Non-parametric models, such as K-nearest neighbors (K-NN), decision trees, and kernel density estimation (KDE), do not rely on predefined distribution parameters.
 * p-value of 5% -- there is a 5% probability of observing data as extreme or more extreme than the current results, assuming the null hypothesis (the default assumption) is true.
 * Common distributions: normal (contiguous height, or weight), binomial (counting events, coin tosses, or defects in a produce batch), poisson (counting events over time, e.g, visitor's arrivals at a store, or a website).
