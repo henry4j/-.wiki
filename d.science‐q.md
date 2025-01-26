@@ -16,7 +16,12 @@ How do you handle categorical variables in a dataset?
 
 What is the difference between a bag of words and TF-IDF?
 
-What is the difference between a word embedding and a one-hot encoding?
+```python
+df = reduce(lambda df, d: df.update(set(d)) or df, corpus, Counter())
+idf = {term: log(len(corpus) / count) for term, count in df.items()}
+```
+
+* rule of thumb: 4th root of unique categories, embedding size(4) given 256 countries.
 
 ---
 
