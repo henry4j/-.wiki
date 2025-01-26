@@ -12,7 +12,7 @@ What is the difference between a generative and discriminative model?
   * Casual inference process determines cause-and-effect relationship between variables beyond mere correlation.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
 * CLT states that the distribution of sample means approximates a normal distribution as the sample size increases. This theorem enables parametric tests (t-tests, ANOVA, linear regression) and inferential statistics (confidence intervals, sample means).
-  * Write a Python program of Chi-squared test, see if age (18-25, 26-40, 41+) influences brand preference.
+  * Write a program of Chi-squared test (predictor & outcome both categorical), see if age (18-25, 26-40, 41+) influences brand preference.
   * Non-parametric models, such as K-nearest neighbors (K-NN), decision trees, and kernel density estimation (KDE), do not rely on predefined distribution parameters.
 
 ```python
