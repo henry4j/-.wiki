@@ -11,7 +11,8 @@ What is the difference between a generative and discriminative model?
 * Model debugging process? missing values, outliers, scaling, encoding, embedding, feature importance, learning curve, cross-validation, wins & losses.
 * Feature selection process? PCA, t-SNE, [partial dependency](https://scikit-learn.org/stable/modules/partial_dependence.html), L1/L2 regularization, XGBoost (feature importance; insensitive to scale; less sensitive to multicollinearity).
 * rule of thumb: a vocabulary of 2**32 videos requires an embedding of 256 floats (=`4th root of 2**32`).
-* You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
+* You design an experiment to go beyond correlation, and establish causation, i.e., conclude that >0.05 p value suggests a higher engagement - 
+  * Casual inference process determines cause-and-effect relationship between variables beyond mere correlation.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
 * CLT: distribution of sample means of a population will approach a normal distribution as the sample size increases -- this allows you to make inferences about the population given samples. This allows confidence intervals, and hypothesis tests, when making decisions. descriptive statistics (parameters, population mean, and SD) vs. inferential statistics (sample mean and SD).
   * Non-parametric models, such as K-nearest neighbors (K-NN), decision trees, and kernel density estimation (KDE), do not rely on predefined distribution parameters.
