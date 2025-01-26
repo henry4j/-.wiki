@@ -47,6 +47,7 @@ confidence_interval = (sample_mean - em, sample_mean + em)
   * dimensions (dd_channel), facts (agg_lifetime_activity_date_bits, s_agg_daily_channel_rention_cohort_pii).
 * PCA selects the top k principal components (eigenvectors), that capture a significant portion of the total variance (e.g., 90% or 95%).
   * PCA tries to give you a map of a continent, showing the relative positions of countries. t-SNE tries to show you the layout of cities within each country, but the relative positions of the countries on the continent might be completely distorted.
+  * LDA finds a way to project data into a lower-dimensional space, that maximizes the ratio of separation between classes to spread within each class.
 * Success, engagement, SAT, dSAT metrics (product usage logs, and surveys): DAU/MAU, new and returning users, session duration, feature usages.
 * Naive Bayes: a family of probabilistic classifiers, fast, effective on high-dimensional data (e.g., a text with 100,000 unique words or features), and surprisingly robust to its **"naive" independence assumption**, particularly with large datasets.
 * TF-IDF usecases: information retrieval, text classification, keyword extraction, document similarity, summarization.
