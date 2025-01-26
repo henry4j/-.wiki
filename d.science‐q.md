@@ -13,6 +13,14 @@ What is the difference between a generative and discriminative model?
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
 * CLT states that the distribution of sample means approximates a normal distribution as the sample size increases. This theorem enables parametric tests (t-tests, ANOVA, linear regression) and inferential statistics (confidence intervals, sample means).
   * Non-parametric models, such as K-nearest neighbors (K-NN), decision trees, and kernel density estimation (KDE), do not rely on predefined distribution parameters.
+
+```python
+standard_error = sample_std / sqrt(n)
+critical_value = t_value if n < 30 else z_value
+em = error_margin = critical_value * standard_error
+confidence_interval = (sample_mean - em, sample_mean + em)
+```
+
 * p-value of 5% -- there is a 5% probability of observing data as extreme or more extreme than the current results, assuming the null hypothesis (the default assumption) is true.
 * Common distributions: normal (contiguous height, or weight), binomial (counting events, coin tosses, or defects in a produce batch), poisson (counting events over time, e.g, visitor's arrivals at a store, or a website).
 * Type 1 error (false positive) implies acting on a false effect. Type 2 error (false negative) implies missing a real effect.
