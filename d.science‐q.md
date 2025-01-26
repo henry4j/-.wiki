@@ -2,8 +2,6 @@
 
 How would you design a system to detect anomalies in network traffic?
 
-How do you handle concept drift in a machine learning model?
-
 What is the difference between a generative and discriminative model?
 
 * Model debugging process? missing values, outliers, scaling, encoding, embedding, feature importance, learning curve, cross-validation, wins & losses.
