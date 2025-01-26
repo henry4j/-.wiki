@@ -12,10 +12,7 @@ How do you handle feature selection in a high-dimensional dataset?
 
 What is the difference between a generative and discriminative model?
 
-How do you handle categorical variables in a dataset?
-
-
-
+* PCA, t-SNE, feature importance, partial dependency, 
 * rule of thumb: a vocabulary of 2**32 videos requires an embedding of 256 floats (=`4th root of 2**32`).
 * You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
   * For stable learning and improved interpretability, you can combine features with multicollinearity; try weighted mean, sum, ratio, or PCA.
