@@ -112,6 +112,7 @@ Ch 11. Training DNN: Glorot/He initialization, ReLU activation, Better normaliza
 * ReLU is usually a good default for the hidden layers, as it is fast and yields good results. Its ability to output precisely zero can also be useful in some cases. Moreover, it can sometimes benefit from optimized implementations as well as from hardware acceleration. The leaky ReLU variants of ReLU can improve the model's quality without hindering its speed too much compared to ReLU. The hyperbolic tangent (tanh) can be useful in the output layer if you need to output a number in a fixed range (by default between –1 and 1), but nowadays it is not used much in hidden layers, except in recurrent nets.
 
 Ch 15. RNN, for long-range dependencies, LSTM/GRU, Conv1D(strides=2) for 2x range, WaveNet (dilation rate: 1, 2, 4, 8).
+* LSTM has 4 sets of weights (input, forget, output, candidate memory); parameters: 4 x100 x(100 +10 +1) =44,400 parameters, given 10 input x 100 units.
 * D. patterns: sequence-to-sequence, sequence-to-vector (encoder), and optional vector-to-sequence (decoder).
 * Seq-to-seq: time series (weather), machine translation, video captioning, speech to text, and music generation.
 * Seq-to-vec: a music to a genre, a review to a sentiment, a preference to a playlist, a video from a watch history.
