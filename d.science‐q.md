@@ -14,12 +14,7 @@ What is the difference between a generative and discriminative model?
 
 How do you handle categorical variables in a dataset?
 
-What is the difference between a bag of words and TF-IDF?
 
-```python
-df = reduce(lambda df, d: df.update(set(d)) or df, corpus, Counter())
-idf = {term: log(len(corpus) / count) for term, count in df.items()}
-```
 
 * rule of thumb: a vocabulary of 2**32 videos requires an embedding of 256 floats (=4th root of 2**32).
 * You design an experiment to go beyond correlation, and establish causation (cause-and-effect relationship), i.e., conclude that >0.05 p value suggests a higher engagement.
@@ -52,3 +47,9 @@ idf = {term: log(len(corpus) / count) for term, count in df.items()}
   * PCA tries to give you a map of a continent, showing the relative positions of countries. t-SNE tries to show you the layout of cities within each country, but the relative positions of the countries on the continent might be completely distorted.
 * Success, engagement, SAT, dSAT metrics (product usage logs, and surveys): DAU/MAU, new and returning users, session duration, feature usages.
 * Naive Bayes: a family of probabilistic classifiers, fast, effective on high-dimensional data (e.g., a text with 100,000 unique words or features), and surprisingly robust to its **"naive" independence assumption**, particularly with large datasets.
+* TF-IDF usecases: text classification, keyword extraction, document similarity, summarization.
+
+```python
+df = reduce(lambda df, d: df.update(set(d)) or df, corpus, Counter())
+idf = {term: log(len(corpus) / count) for term, count in df.items()}
+```
