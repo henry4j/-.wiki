@@ -14,3 +14,49 @@ dense_layer_num_units=512,
 learning_rate=0.036,
 batch_size=64,
 ```
+
+---
+
+```
+hyperparameters = {
+    # Architecture
+    "attention_num_layers": 2,
+    "attention_num_heads": 2,
+    "attention_key_dim": 8,
+    "attention_inner_dim": 256,
+    "num_dense_hidden_layers": 2,
+    "dense_layer_num_units": 512,
+    "input_dim": 128,  # Embedding dimension
+    "output_dim": 10,  # For classification
+    "max_seq_length": 512,  # Maximum input sequence length
+
+    # Positional Encoding
+    "positional_encoding_type": "sinusoidal",  # or "learned"
+    "positional_encoding_dim": 128,  # Same as input_dim
+
+    # Regularization
+    "dropout_rate": 0.1,
+    "use_layer_norm": True,
+
+    # Activation
+    "feed_forward_activation": "gelu",
+    "output_activation": "softmax",  # For classification
+
+    # Optimizer
+    "optimizer": "AdamW",
+    "learning_rate": 1e-4,
+    "weight_decay": 0.01,
+    "warmup_steps": 1000,
+
+    # Training
+    "batch_size": 32,
+    "epochs": 10,
+    "gradient_clip_value": 1.0,
+
+    # Loss
+    "loss_function": "sparse_categorical_crossentropy",  # For classification
+
+    # Evaluation
+    "eval_metrics": ["accuracy"],
+}
+```
