@@ -1,12 +1,11 @@
 Ch 16. NLP / attention
 
 * In practice, researchers focus on specific tasks: text summarization, question answering, classification, translation – Alan Turing chose to devise a chatbot capable of fooling humans into thinking that it was a human.
-* Char-RNN (2016)
-  * 0 (padding), 1 (unknown)
-  * inputs and targets: "to be or not to b" and "o be not to be".
-  * optimizer = nadam, nesterov-accelerated adam. 
-  * temperature, nucleus sampling, beam search vs. deep and wide GRU layers
-  * rescale_logits(logits, temperature=(0, inf))  # 0: argmax; 1: no rescaling.
+
+* Char-RNN (2016) following [Word2Vec (2013)](https://israelg99.github.io/2017-03-23-Word2Vec-Explained/)
+  * inputs and targets: "to be or not to b" and "o be not to be", 0 (padding), 1 (unknown).
+  * temperature, nucleus sampling, beam search vs. deep and wide GRU layers.
+  * `rescale_logits(logits, temperature=(0, inf))`  # 0: argmax; 1: no rescaling.
 * Sentiment analysis (classification)
   * mask_zero=True
 * NMT (neural machine translation)
