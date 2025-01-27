@@ -2,10 +2,6 @@ BERT, GPT, ...
 
 ---
 
-* TF cluster: a chief (TensorBoard logs, checkpoints), workers, a parameter server, and an evaluator.
-
----
-
 Ch 16. NLP / attention
 
 * In practice, researchers focus on specific tasks: text summarization, question answering, classification, translation – Alan Turing chose to devise a chatbot capable of fooling humans into thinking that it was a human.
@@ -163,6 +159,7 @@ seq2seq_14d = tf.keras.Sequential([
 ```
 
 Ch 19. Training and Deploying TF models at Scale
+* TF cluster: a chief (TensorBoard logs, checkpoints), workers, a parameter server, and an evaluator.
 * model.save(Path(model_name) / model_version, save_format="tf")
 * AIP even has a matching engine service that lets you retrieve the approx. nearest neighbors.
 * model = Model.upload(..., serving_container_image_uri=...)
