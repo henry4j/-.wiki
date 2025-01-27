@@ -1,6 +1,9 @@
 Focus: 
 * Ch 16. NLP / attention
-* Ch 17. autoencoder
+
+Ch 17. **autoencoder**: dimensionality reduction (dense representations), unsupervised pre-training, and anomaly detection.
+* Train an autoencoder w/ reconstruction loss; train a classifier w/ lower layers transferred w/ scarce, labeled data.
+* GAN (generative, adversarial network) has generator & discriminator parts. Diffusion: better in quality & diversity.
 
 ---
 
@@ -135,10 +138,6 @@ seq2seq_14d = tf.keras.Sequential([
   tf.keras.layers.Dense(14)
 ])
 ```
-
-Ch 17. **autoencoder**: dimensionality reduction (dense representations), unsupervised pre-training, and anomaly detection.
-* Train an autoencoder w/ reconstruction loss; train a classifier w/ lower layers transferred w/ scarce, labeled data.
-* GAN (generative, adversarial network) has generator & discriminator parts. Diffusion: better in quality & diversity.
 
 Ch 19. Training and Deploying TF models at Scale
 * model.save(Path(model_name) / model_version, save_format="tf")
