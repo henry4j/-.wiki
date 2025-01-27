@@ -33,7 +33,7 @@ confidence_interval = (sample_mean - em, sample_mean + em)
   * Random forest (a kind of bagging) trains decision trees, each tree using a subset of examples and a subset of features.
 * Cross validation (k-fold, leave-one-out, reliable model quality estimate on unseen data): train a model using k-1 parts out of k equal parts and test against the remaining part, and then average k results for a more reliable model quality estimate.
 * XGBoost uses gradient-based optimization to learn residuals from previous models, that CART produces -- CART finds splits that minimize the entropy (0: perfect purity; all data points in one class).
-  * eXtreme: optimizations (performance, scalability, DFS with aggressive pruning), and enhancement (filling missing to the best direction, L1/L2 regularization).
+  * eXtreme: optimizations (aggressive pruning with DFS), and enhancements (filling a missing value to the best direction).
 * Given imbalanced data, I use resampling (over-, under-sampling), class weights, SMOTE (sythestic data), augmentation, metrics such as F1, PR, and [AUC (area under ROC)](https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc).
 * GD (non-adaptive gradient descent), or **AdamW (adaptive moment estimation with decoupled weight decay, exponentially weighted moving average)** for faster, more stable convergence. This method leverages gradient descent to adjust model weights in a direction that minimizes the loss function effectively.
   * x-entropy (0: perfect alignment between true & predicted distributions), not entropy (0: perfect purity; all data points in 1 class).
