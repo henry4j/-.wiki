@@ -1,5 +1,21 @@
-Focus: 
-* Ch 16. NLP / attention
+Ch 16. NLP / attention
+
+* In practice, researchers focus on specific tasks: text summarization, question answering, classification, translation – Alan Turing chose to devise a chatbot capable of fooling humans into thinking that it was a human.
+* Char-RNN (2016)
+  * 0 (padding), 1 (unknown)
+  * inputs and targets: "to be or not to b" and "o be not to be".
+  * optimizer = nadam?
+  * temperature, nucleus sampling, beam search vs. deep and wide GRU layers
+  * rescale_logits(logits, temperature=(0, inf))  # as low as 0 (freezing) or argmax.
+* Sentiment analysis (classification)
+  * mask_zero=True
+* NMT (neural machine translation)
+  * tf.nn.sampled_softmax_loss()
+* NMT enc-dec with added attention mechanism
+  * encoder's hidden state, and the output at the previous step (or the target at the previous step).
+  * all encoder outputs – to be aggregated by a weighted sum, a[t, i] has the weight for encoder i at step t.
+
+---
 
 Ch 17. **autoencoder**: dimensionality reduction (dense representations), unsupervised pre-training, and anomaly detection.
 * Train an autoencoder w/ reconstruction loss; train a classifier w/ lower layers transferred w/ scarce, labeled data.
@@ -152,23 +168,6 @@ tf.config.set_soft_device_placement(False)
 * tf.distribute.MultiWorkerMirroredStrategy(), vs. MirroredStrategy(), or CentralStorageStrategy()
 
 ---
-
-Ch 16. NLP / attention
-
-* In practice, researchers focus on specific tasks: text summarization, question answering, classification, translation – Alan Turing chose to devise a chatbot capable of fooling humans into thinking that it was a human.
-* Char-RNN (2016)
-  * 0 (padding), 1 (unknown)
-  * inputs and targets: "to be or not to b" and "o be not to be".
-  * optimizer = nadam?
-  * temperature, nucleus sampling, beam search vs. deep and wide GRU layers
-  * rescale_logits(logits, temperature=(0, inf))  # as low as 0 (freezing) or argmax.
-* Sentiment analysis (classification)
-  * mask_zero=True
-* NMT (neural machine translation)
-  * tf.nn.sampled_softmax_loss()
-* NMT enc-dec with added attention mechanism
-  * encoder's hidden state, and the output at the previous step (or the target at the previous step).
-  * all encoder outputs – to be aggregated by a weighted sum, a[t, i] has the weight for encoder i at step t.
 
 Ch 18. Reinforcement learning.
 
