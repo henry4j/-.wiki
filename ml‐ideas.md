@@ -4,9 +4,9 @@ Ch 16. NLP / attention
 * Char-RNN (2016)
   * 0 (padding), 1 (unknown)
   * inputs and targets: "to be or not to b" and "o be not to be".
-  * optimizer = nadam?
+  * optimizer = nadam, nesterov-accelerated adam. 
   * temperature, nucleus sampling, beam search vs. deep and wide GRU layers
-  * rescale_logits(logits, temperature=(0, inf))  # as low as 0 (freezing) or argmax.
+  * rescale_logits(logits, temperature=(0, inf))  # 0: argmax; 1: no rescaling.
 * Sentiment analysis (classification)
   * mask_zero=True
 * NMT (neural machine translation)
