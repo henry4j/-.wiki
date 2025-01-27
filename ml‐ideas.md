@@ -2,6 +2,10 @@ BERT, GPT, ...
 
 ---
 
+* TF cluster: a chief (TensorBoard logs, checkpoints), workers, a parameter server, and an evaluator.
+
+---
+
 Ch 16. NLP / attention
 
 * In practice, researchers focus on specific tasks: text summarization, question answering, classification, translation – Alan Turing chose to devise a chatbot capable of fooling humans into thinking that it was a human.
