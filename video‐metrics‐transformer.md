@@ -1,6 +1,7 @@
 * https://cameronrwolfe.substack.com/p/decoder-only-transformers-the-workhorse
 
 ```python
+learning_rate=0.036,
 attention_num_layers=2,
 attention_num_heads=2,
 attention_key_dim=8,
