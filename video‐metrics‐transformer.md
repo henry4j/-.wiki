@@ -1,6 +1,6 @@
 * https://cameronrwolfe.substack.com/p/decoder-only-transformers-the-workhorse
 
-> give a transformer architecture diagram of ML model architecture that predicts a video's view count given 60 previous video's view counts. it uses a decoding with 1 time step for the newly uploaded video.
+> give a transformer architecture diagram of ML model architecture that predicts a video's view count given 60 previous video's view counts. it uses a decoding with 1 time step for the newly uploaded video. do not give a 3D diagram. it must be 2D diagram.
 
 ```python
 attention_num_layers=2,
