@@ -5,7 +5,7 @@ How would you design a system to detect anomalies in network traffic?
 What is the difference between a generative and discriminative model?
 
 * Model debugging process? missing values, outliers, scaling, encoding, embedding, feature importance, learning curve, cross-validation, wins & losses.
-  * Missing values: delete rows/columns, impute (machine-learn, statistical measure), add presence flags. 
+  * Missing values: reasonable default, delete rows/columns, impute (statistical, machine-learned measure), add presence flags. 
 * Feature selection process? PCA, t-SNE, [partial dependency](https://scikit-learn.org/stable/modules/partial_dependence.html), L1/L2 regularization, XGBoost (feature importance; insensitive to scale; less sensitive to multicollinearity).
 * rule of thumb: a vocabulary of 2**32 videos requires an embedding of 256 floats (=`min(8, 4th root of 2**32)`).
 * You design an experiment to go beyond correlation, and establish causation, i.e., conclude that >0.05 p value suggests a higher engagement - 
