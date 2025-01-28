@@ -1,3 +1,7 @@
+* https://www.tensorflow.org/text/tutorials/transformer
+
+---
+
 * https://is.gd/HujJ69
 * https://cameronrwolfe.substack.com/p/decoder-only-transformers-the-workhorse
 
