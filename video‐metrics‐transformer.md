@@ -60,3 +60,20 @@ hyperparameters = {
     "eval_metrics": ["accuracy"],
 }
 ```
+
+---
+
+```python
+def translate(sentence_en):
+  translation = ""
+  for word_idx in range(max_length):
+    X = np.array([sentence_en]) # encoder input
+    X_dec = np.array(["startofseq " + translation])  # decoder input
+    y_proba = model.predict((X, X_dec))[0, word_idx]  # last token's probas
+    predicted_word_id = np.argmax(y_proba)
+    predicted_word = text_vec_layer_es.get_vocabulary()[predicted_word_id]
+    if predicted_word == "endofseq":
+      break
+    translation += " " + predicted_word
+  return translation.strip()
+```
