@@ -300,3 +300,18 @@ def slice_shortest_superset_subarray(L, subset):  # *smallest superset window*
 
   return L[min(proc(), key=lambda e: e.stop - e.start)]
 ```
+
+```python
+class Deck:
+  def __init__(self, n):
+    self.n_cards = n
+    self.swapped = {}
+  def cards(self):
+    while self.n_cards>0:
+      r = random.randrange(self.n_cards)
+      yield self.swapped.get(r, r)
+      self.swapped[r] = self.swapped.pop(self.n_cards-1, self.n_cards-1)
+      self.n_cards -= 1
+
+cards = sorted(Deck(9).cards())
+```
