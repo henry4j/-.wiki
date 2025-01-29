@@ -79,7 +79,7 @@ Initializer | He initialization.
 Activation | ReLU if shallow; Swish if deep.
 Normalization | None if shallow; Batch norm if deep.
 Regularization | Early stopping; weight decay if needed.
-Optimizer | AdamW (adaptive moment estimation; weight decay decoupled) or Nesterov accelerated gradients.
+Optimizer | AdamW (adaptive moment estimation; weight decay decoupled) or Nadam. rules of thumb: learning rate: 1/300, 1/30_000 (FT), delay 1/100(S), 1/1_000(M), 1/10_000(L).
 Learning rate schedule | Performance scheduling or lcycle.
 
 ---
