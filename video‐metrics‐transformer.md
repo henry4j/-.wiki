@@ -1,3 +1,17 @@
+Help me design a transformer model -- I need to predict the view count of a newly uploaded video into a channel. This channel has previous video uploads, e..g, [10, 20, 20, 30, 40, 50 views]. I consider 50 views the next video's view count. [10, 20, 30, 40] are view counts for previous videos.
+
+I will have an encoder (transformer) takes [10, 20, 30, 40] as input.
+
+Design options for decoder.
+
+a. a vector of [50] without a decoder  
+b. the decoder is fed [50], and this decoder has cross attention to the encoder.  
+c. the decoder is fed [SOS, 20, 30, 40, 50]. SOS: start of sequence.  
+
+Which design options are better. Put together a table of pros and cons.
+
+----
+
 * https://www.tensorflow.org/text/tutorials/transformer
 
 ---
