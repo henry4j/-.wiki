@@ -27,7 +27,7 @@ class SimpleRetrievalLoss:
         loss = tf.reduce_mean(
             tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
         for metric in self.metrics:
-            metric.update_state(labels, logits)
+            metric.update_state(labels, probabilities := tf.nn.softmax(logits))
         return loss
 
 class SimpleEmbedding(tf.keras.Model):
