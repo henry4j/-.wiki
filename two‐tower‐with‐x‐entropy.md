@@ -33,4 +33,7 @@ class SimpleEmbedding(tf.keras.Model):
     ])
   def call(self, id):
     return self.embedding(id)
+
+model = SimpleRetrieval()
+model.compile(optimizer=tf.keras.optimizers.AdamW(1/300, 1/1000))  # LR (PT=1/300, FT=1/30,000), decay (S=1/100, M=1/1000, L=1/10000)
 ```
