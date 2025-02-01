@@ -10,9 +10,7 @@ class SimpleRetrieval(tf.keras.Model):
     movie_embeddings = self.movie_model(features[0])
     user_embeddings = self.user_model(features[1])
     return self.loss(movie_embeddings, user_embeddings)
-```
 
-```python
 class SimpleRetrievalLoss:
   def __init__(self, metrics=None):
     self.metrics = metrics or []
@@ -25,9 +23,7 @@ class SimpleRetrievalLoss:
     for metric in self.metrics:
       metric.update_state(labels, logits)
     return loss
-```
 
-```python
 class SimpleEmbedding(tf.keras.Model):
   def __init__(self, vocabulary):
     super().__init__()
