@@ -18,5 +18,5 @@ Evaluating Generative Models:
 
 ---
 
-Preference-tuning / Alignment / RLHF
-
+* Human feedback, preference-driven alignment
+* Reward?
