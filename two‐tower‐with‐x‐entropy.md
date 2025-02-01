@@ -12,9 +12,7 @@ d_ = tf.data.Dataset.from_tensor_slices({
     "user_id": df.user_id.values,
 })
 ds = d_.batch(32).cache()
-```
 
-```python
 class SimpleEmbedding(tf.keras.Model):
   def __init__(self, vocabulary, out_dim=32):
     super().__init__()
@@ -25,13 +23,6 @@ class SimpleEmbedding(tf.keras.Model):
   def call(self, id):
     return self.embedding(id)
 
-movie_ids = [f"movie{i}" for i in range(100_000)]
-movie_model = SimpleEmbedding(movie_ids)
-movie_model.call(tf.constant(movie_ids[:3]))
-
-user_ids = [f"user{i}" for i in range(3_000)]
-user_model = SimpleEmbedding(user_ids)
-user_model.call(tf.constant(user_ids[:3]))
-
-ratings = [4, 5, 3, 2, 4]
+movie_model = SimpleEmbedding(df.movie_id.unique())
+movie_model.call(tf.constant(df.movie_id[:1]))
 ```
