@@ -17,7 +17,7 @@ class SimpleRetrieval:
 
 ```python
 class SimpleEmbedding(tf.keras.Model):
-  def __init__(self):
+  def __init__(self, vocabulary):
     super().__init__()
     self.embedding = tf.keras.Sequential([
         tf.keras.layers.StringLookup(vocabulary=vocabulary, mask_token=None),
