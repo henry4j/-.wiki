@@ -11,4 +11,5 @@ class SimpleRetrievalTask:
         tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
     for metric in self.metrics:
       metric.update_state(labels, logits)
-    return loss```
+    return loss
+```
