@@ -15,7 +15,7 @@ class SimpleRetrieval:
     return loss
 ```
 
-```
+```python
 class SimpleEmbedding(tf.keras.Model):
   def __init__(self):
     super().__init__()
