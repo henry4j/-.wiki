@@ -1,7 +1,19 @@
+```python
+class SimpleRetrieval(tf.keras.Model):
+  def __init__(self, movie_ids, user_ids):
+        super().__init__()
+        self.movie_model = SimpleEmbedding(movie_ids)
+        self.user_model = SimpleEmbedding(user_ids)
+        self.loss = SimpleRetrievalLoss()
 
+  def compute_loss(self, features, training=False):
+    movie_embeddings = self.movie_model(features[0])
+    user_embeddings = self.user_model(features[1])
+    return self.loss(movie_embeddings, user_embeddings)
+```
 
 ```python
-class SimpleRetrieval:
+class SimpleRetrievalLoss:
   def __init__(self, metrics=None):
     self.metrics = metrics or []
   def __call__(self, user_embeddings, candidate_embeddings):
