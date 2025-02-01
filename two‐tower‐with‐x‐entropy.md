@@ -1,5 +1,7 @@
 https://www.tensorflow.org/recommenders/examples/basic_retrieval
 
+* Accuracy, BinaryAccuracy, BinaryCrossentropy, CategoricalAccuracy, CategoricalCrossentropy
+
 ```python
 import pandas as pd
 import random
