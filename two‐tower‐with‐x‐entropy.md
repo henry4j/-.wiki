@@ -1,8 +1,9 @@
+
+
 ```python
-class SimpleRetrievalTask:
+class SimpleRetrieval:
   def __init__(self, metrics=None):
     self.metrics = metrics or []
-
   def __call__(self, user_embeddings, candidate_embeddings):
     normalize = partial(tf.math.l2_normalize, axis=1)  # from functools import partial
     labels = tf.eye(batch_size := tf.shape(query_embeddings)[0])
@@ -12,4 +13,16 @@ class SimpleRetrievalTask:
     for metric in self.metrics:
       metric.update_state(labels, logits)
     return loss
+```
+
+```
+class SimpleEmbedding(tf.keras.Model):
+  def __init__(self):
+    super().__init__()
+    self.embedding = tf.keras.Sequential([
+        tf.keras.layers.StringLookup(vocabulary=vocabulary, mask_token=None),
+        tf.keras.layers.Embedding(input_dim=len(vocabulary)+1, output_dim=32)
+    ])
+  def call(self, id):
+    return self.embedding(id)
 ```
