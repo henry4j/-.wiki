@@ -1,11 +1,10 @@
 ```python
 class SimpleRetrieval(tf.keras.Model):
   def __init__(self, movie_ids, user_ids):
-        super().__init__()
-        self.movie_model = SimpleEmbedding(movie_ids)
-        self.user_model = SimpleEmbedding(user_ids)
-        self.loss = SimpleRetrievalLoss()
-
+    super().__init__()
+    self.movie_model = SimpleEmbedding(movie_ids)
+    self.user_model = SimpleEmbedding(user_ids)
+    self.loss = SimpleRetrievalLoss()
   def compute_loss(self, features, training=False):
     movie_embeddings = self.movie_model(features[0])
     user_embeddings = self.user_model(features[1])
@@ -17,7 +16,8 @@ class SimpleRetrievalLoss:
   def __call__(self, user_embeddings, candidate_embeddings):
     normalize = partial(tf.math.l2_normalize, axis=1)  # from functools import partial
     labels = tf.eye(batch_size := tf.shape(query_embeddings)[0])
-    logits = tf.matmul(normalize(user_embeddings), normalize(candidate_embeddings), transpose_b=True)
+    logits = tf.matmul(
+        normalize(user_embeddings), normalize(candidate_embeddings), transpose_b=True)
     loss = tf.reduce_mean(
         tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
     for metric in self.metrics:
