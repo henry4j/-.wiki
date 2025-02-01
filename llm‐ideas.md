@@ -20,3 +20,4 @@ Evaluating Generative Models:
 
 * Human feedback, preference-driven alignment
 * Reward?
+* https://g.co/gemini/share/ad0bfb1d3fbd
