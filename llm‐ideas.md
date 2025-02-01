@@ -2,11 +2,15 @@
 
 ---
 
-
-
-
 ---
 
 * 2024-10: Build a Large Language Model (From Scratch)
 * 2024-10: LLM Engineer's Handbook: Master the art of engineering large language models from concept to production
 * 2024-05: Building LLMs for Production: Enhancing LLM Abilities and Reliability with Prompting, Fine-Tuning, and RAG
+
+---
+
+Benchmark:
+* HumanEval for evaluating code on 164 programming problems.
+
+---
