@@ -12,4 +12,8 @@ class SimpleEmbedding(tf.keras.Model):
 movie_ids = [f"movie{i}" for i in range(100_000)]
 movie_model = SimpleEmbedding(movie_ids)
 movie_model.call(tf.constant(movie_ids[:3]))
+
+user_ids = [f"user{i}" for i in range(100_000)]
+user_model = SimpleEmbedding(user_ids)
+user_model.call(tf.constant(user_ids[:3]))
 ```
