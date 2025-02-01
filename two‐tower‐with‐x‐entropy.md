@@ -24,5 +24,6 @@ class SimpleEmbedding(tf.keras.Model):
     return self.embedding(id)
 
 movie_model = SimpleEmbedding(df.movie_id.unique())
-movie_model.call(tf.constant(df.movie_id[:1]))
+user_model = SimpleEmbedding(df.user_id.unique())
+user_model.call(tf.constant(df.user_id[:1]))
 ```
