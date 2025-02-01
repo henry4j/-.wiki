@@ -29,20 +29,22 @@ class SimpleEmbedding(tf.keras.Model):
 movie_model = SimpleEmbedding(df.movie_id.unique())
 user_model = SimpleEmbedding(df.user_id.unique())
 
-class SimpleRetrievalLoss:
-  def __init__(self, metrics=None):
-    self.metrics = metrics or []
-  def __call__(self, user_embeddings, candidate_embeddings):
-    normalize = partial(tf.math.l2_normalize, axis=1)
-    embeddings = (normalize(e) for e in (user_embeddings, candidate_embeddings))
-    batch_size = tf.shape(user_embeddings)[0]
-    labels = tf.eye(batch_size)  # TODO: better negative examples.
-    logits = tf.matmul(*embeddings, transpose_b=True)
-    loss = tf.reduce_mean(
-        tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
-    for metric in self.metrics:
-      metric.update_state(labels, probabilities := tf.nn.softmax(logits))
-    return loss
+class SimpleRetrieval(tf.keras.Model):
+    def __init__(self, movie_ids, user_ids):
+        super().__init__()
+        self.movie_model = SimpleEmbedding(movie_ids)
+        self.user_model = SimpleEmbedding(user_ids)
+        self.loss = SimpleRetrievalLoss()
+
+    def call(self, features): # The crucial call method!
+        movie_embeddings = self.movie_model(features["movie_id"])
+        user_embeddings = self.user_model(features["user_id"])
+        print(f'{movie_embeddings.shape=}-----')
+        return movie_embeddings, user_embeddings # Or return a combined tensor if needed
+
+    def compute_loss(self, features, *args, **kwargs):
+        movie_embeddings, user_embeddings = self(features) # Use the call method here
+        return self.loss(movie_embeddings, user_embeddings)
 
 loss = SimpleRetrievalLoss()
 u16 = user_model.call(df.user_id[:16])
