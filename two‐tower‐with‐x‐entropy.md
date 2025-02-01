@@ -49,10 +49,10 @@ user_ids_data = ["user1", "user2", "user1", "user2"]
 labels = [0, 1, 0, 1]
 
 # LR (PT=1/300, FT=1/30,000), decay (S=1/100, M=1/1000, L=1/10000)
-metrics = [tf.keras.metrics.CategoricalAccuracy()]
 model = SimpleRetrieval(movie_ids, user_ids)
-adamw = tf.keras.optimizers.AdamW(learning_rate=1/300, weight_decay=1/1000), metrics=metrics)
-model.compile(optimizer=adamw)
+adamw = tf.keras.optimizers.AdamW(learning_rate=1/300, weight_decay=1/1000)
+metrics = [tf.keras.metrics.CategoricalAccuracy()]
+model.compile(optimizer=adamw, metrics=metrics)
 train_dataset = tf.data.Dataset.from_tensor_slices(
   {"movie_id": movie_ids_data, "user_id": user_ids_data}, labels)
 train_dataset = train_dataset.batch(32) # Batch size should be defined
