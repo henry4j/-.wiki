@@ -46,7 +46,7 @@ movie_ids = ["movie1", "movie2", "movie3"]
 user_ids = ["user1", "user2", "user3"]
 movie_ids_data = ["movie1", "movie2", "movie3", "movie1"]
 user_ids_data = ["user1", "user2", "user1", "user2"]
-labels = [0, 1, 0, 1]
+labels = tf.keras.utils.to_categorical([0, 1, 0, 1], num_classes=2)
 
 # LR (PT=1/300, FT=1/30,000), decay (S=1/100, M=1/1000, L=1/10000)
 model = SimpleRetrieval(movie_ids, user_ids)
