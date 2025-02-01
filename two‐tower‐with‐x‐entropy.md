@@ -15,7 +15,7 @@ class SimpleRetrievalLoss:
     self.metrics = metrics or []
   def __call__(self, user_embeddings, candidate_embeddings):
     normalize = partial(tf.math.l2_normalize, axis=1)  # from functools import partial
-    labels = tf.eye(batch_size := tf.shape(query_embeddings)[0])
+    labels = tf.eye(batch_size := tf.shape(user_embeddings)[0])
     logits = tf.matmul(
         normalize(user_embeddings), normalize(candidate_embeddings), transpose_b=True)
     loss = tf.reduce_mean(
