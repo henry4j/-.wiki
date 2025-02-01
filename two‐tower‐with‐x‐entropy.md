@@ -23,8 +23,8 @@ class SimpleEmbedding(tf.keras.Model):
   def call(self, id):
     return self.embedding(id)
 
-movie_model = SimpleEmbedding(df.movie_id.unique().to_list())
-user_model = SimpleEmbedding(df.user_id.unique().to_list())
+movie_model = SimpleEmbedding(df.movie_id.unique())
+user_model = SimpleEmbedding(df.user_id.unique())
 
 class SimpleRetrievalLoss:
   def __init__(self, metrics=None):
@@ -43,5 +43,6 @@ class SimpleRetrievalLoss:
 loss = SimpleRetrievalLoss()
 u16 = user_model.call(df.user_id[:16])
 m16 = movie_model.call(df.movie_id[:16])
+assert u16.shape[0] == m16.shape[0]
 loss(u16, m16)
 ```
