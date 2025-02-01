@@ -26,4 +26,23 @@ class SimpleEmbedding(tf.keras.Model):
 movie_model = SimpleEmbedding(df.movie_id.unique())
 user_model = SimpleEmbedding(df.user_id.unique())
 user_model.call(tf.constant(df.user_id[:1]))
+
+class SimpleRetrievalLoss:
+  def __init__(self, metrics=None):
+    self.metrics = metrics or []
+  def __call__(self, user_embeddings, candidate_embeddings):
+    normalize = partial(tf.math.l2_normalize, axis=1)
+    embeddings = (normalize(e) for e in (user_embeddings, candidate_embeddings))
+    labels = tf.eye(tf.shape(user_embeddings)[0])
+    logits = tf.matmul(*embeddings, transpose_b=True)
+    loss = tf.reduce_mean(
+        tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
+    for metric in self.metrics:
+      metric.update_state(labels, probabilities := tf.nn.softmax(logits))
+    return loss
+
+loss = SimpleRetrievalLoss()
+u16 = user_model.call(df.user_id[:16])
+m16 = movie_model.call(df.movie_id[:16])
+loss(u16, m16)
 ```
