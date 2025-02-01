@@ -35,6 +35,7 @@ class SimpleEmbedding(tf.keras.Model):
     return self.embedding(id)
 
 model = SimpleRetrieval()
-model.compile(optimizer=tf.keras.optimizers.AdamW(1/300, 1/1000))  # LR (PT=1/300, FT=1/30,000), decay (S=1/100, M=1/1000, L=1/10000)
+# LR (PT=1/300, FT=1/30,000), decay (S=1/100, M=1/1000, L=1/10000)
+model.compile(optimizer=tf.keras.optimizers.AdamW(1/300, 1/1000))  
 model.fit(train_dataset, epochs=3)
 ```
