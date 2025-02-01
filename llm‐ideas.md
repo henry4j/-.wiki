@@ -1,6 +1,9 @@
-* 2024-10: Hands-On Large Language Models: Language Understanding and Generation
+* https://g.co/gemini/share/ad0bfb1d3fbd
+* https://g.co/gemini/share/42d366a0c736
 
 ---
+
+* 2024-10: Hands-On Large Language Models: Language Understanding and Generation
 
 ---
 
@@ -20,4 +23,3 @@ Evaluating Generative Models:
 
 * Human feedback, preference-driven alignment
 * Reward?
-* https://g.co/gemini/share/ad0bfb1d3fbd
