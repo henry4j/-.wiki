@@ -17,3 +17,6 @@ Evaluating Generative Models:
 * Human evaluation, e.g., Chatbot arena on crowdsourced votes. But most importantly, we believe that you are the best evaluator.
 
 ---
+
+Preference-tuning / Alignment / RLHF
+
