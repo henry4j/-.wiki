@@ -10,9 +10,10 @@
 
 ---
 
-Benchmark:
-* HumanEval for evaluating code on 164 programming problems.\
-* Automated evaluation: LLM-as-a-judge asked to evaluate the quality of the text from another LLM. A third LLM is asked for a pairwise comparison of two other LLMs.
-* 
+Evaluating Generative Models:
+* Word-level metrics: perplexity, ROUGE, BLEU, ...
+* Benchmarks: GLUE (general language understanding evaluation), **HumanEval** (for evaluating code on 164 programming problems).
+* Automated evaluation: **LLM-as-a-judge** asked to evaluate the quality of the text from another LLM. A third LLM is asked for a pairwise comparison of two other LLMs.
+* Human evaluation, e.g., Chatbot arena on crowdsourced votes 
 
 ---
