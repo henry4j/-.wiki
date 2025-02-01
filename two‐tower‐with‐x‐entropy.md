@@ -35,7 +35,8 @@ class SimpleRetrievalLoss:
   def __call__(self, user_embeddings, candidate_embeddings):
     normalize = partial(tf.math.l2_normalize, axis=1)
     embeddings = (normalize(e) for e in (user_embeddings, candidate_embeddings))
-    labels = tf.eye(tf.shape(user_embeddings)[0])
+    batch_size = tf.shape(user_embeddings)[0]
+    labels = tf.eye(batch_size)  # TODO: better negative examples.
     logits = tf.matmul(*embeddings, transpose_b=True)
     loss = tf.reduce_mean(
         tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
