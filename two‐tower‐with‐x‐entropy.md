@@ -9,7 +9,6 @@ import random
 m, u, n = 10_000, 1_000, 3_000  # m movies, u users, n examples
 movies = [f"movie{random.randrange(m)}" for _ in range(n)]
 users = [f"user{random.randrange(u)}" for _ in range(n)]
-labels = [random.randrange(2) for _ in range(n)]
 df = pd.DataFrame({"movie_id": movies, "user_id": users})
 d_ = tf.data.Dataset.from_tensor_slices({
     "movie_id": df.movie_id.values,
