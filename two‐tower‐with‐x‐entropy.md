@@ -41,7 +41,7 @@ class SimpleRetrieval(tf.keras.Model):
   def call(self, features):  # The crucial call method!
     movie_embeddings = self.movie_model(features["movie_id"])
     user_embeddings = self.user_model(features["user_id"])
-    return movie_embeddings, user_embeddings  # Or return a combined tensor if needed
+    return movie_embeddings, user_embeddings
   def compute_loss(self, features, *args, **kwargs):
     movie_embeddings, user_embeddings = self(features)  # Use the call method here
     return self.loss(movie_embeddings, user_embeddings)
