@@ -35,7 +35,11 @@ class SimpleEmbedding(tf.keras.Model):
     return self.embedding(id)
 
 # LR (PT=1/300, FT=1/30,000), decay (S=1/100, M=1/1000, L=1/10000)
-model = SimpleRetrieval()
-model.compile(optimizer=tf.keras.optimizers.AdamW(1/300, 1/1000))  
+model = SimpleRetrieval(movie_ids, user_ids)
+model.compile(optimizer=tf.keras.optimizers.AdamW(1/300, 1/1000))
+
+train_dataset = tf.data.Dataset.from_tensor_slices(
+  ({"movie_id": movie_ids_data, "user_id": user_ids_data}, labels))
+train_dataset = train_dataset.batch(32)
 model.fit(train_dataset, epochs=3)
 ```
