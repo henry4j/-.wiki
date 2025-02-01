@@ -11,6 +11,8 @@
 ---
 
 Benchmark:
-* HumanEval for evaluating code on 164 programming problems.
+* HumanEval for evaluating code on 164 programming problems.\
+* Automated evaluation: LLM-as-a-judge asked to evaluate the quality of the text from another LLM. A third LLM is asked for a pairwise comparison of two other LLMs.
+* 
 
 ---
