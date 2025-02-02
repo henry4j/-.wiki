@@ -4,6 +4,7 @@
 * https://cloud.google.com/blog/products/ai-machine-learning/improve-gen-ai-search-with-vertex-ai-embeddings-and-task-types
 * https://cloud.google.com/vertex-ai/generative-ai/docs/models/tune-text-models-supervised
 * https://cloud.google.com/blog/products/ai-machine-learning/to-tune-or-not-to-tune-a-guide-to-leveraging-your-data-with-llms
+* https://cloud.google.com/blog/products/ai-machine-learning/supervised-fine-tuning-for-gemini-llm
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
