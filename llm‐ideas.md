@@ -1,3 +1,19 @@
+* contrastive learning
+* DPO
+* PPO
+
+Q: Direct Preference Optimization (DPO) and Proximal Policy Optimization (PPO) 
+
+Model | Parameter Size | Model Size (float32)
+--- | --- | ---
+text-embedding-3-large (OpenAI) | 500m | 2Gi
+text-embedding-002 (Google) | 150m | 600Mi
+text-embedding-3-small (OpenAI) | 100m | 400Mi
+MPNet (Microsoft) | 110M | 440Mi
+MiniLM (Microsoft) | 33M | 120Mi
+
+---
+
 * Fine-tuning LLMs for Utility and Safety https://g.co/gemini/share/ad0bfb1d3fbd
 * DPO Training Explained https://g.co/gemini/share/42d366a0c736
 * https://github.com/mlabonne/llm-course
