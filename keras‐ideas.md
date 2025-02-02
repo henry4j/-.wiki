@@ -73,7 +73,7 @@ d_ = tf.data.Dataset.from_tensor_slices(
 ds = d_.batch(32).cache()
 
 model = SimpleRetrieval(df.movie_id.unique(), df.user_id.unique())
-adamw = tf.keras.optimizers.AdamW(learning_rate=1 / 300, weight_decay=1 / 1000)
+adamw = keras.optimizers.AdamW(learning_rate=1 / 300, weight_decay=1 / 1000)
 model.compile(optimizer=adamw, metrics=[[], []])
 model.fit(ds, epochs=3)
 ```
