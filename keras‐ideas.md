@@ -1,4 +1,8 @@
-https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture
+* https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture
+* https://cloud.google.com/blog/products/ai-machine-learning/combine-text-image-power-with-vertex-ai
+* https://cloud.google.com/blog/products/ai-machine-learning/master-gemini-sft
+* https://cloud.google.com/blog/products/ai-machine-learning/improve-gen-ai-search-with-vertex-ai-embeddings-and-task-types
+* https://cloud.google.com/vertex-ai/generative-ai/docs/models/tune-text-models-supervised
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
