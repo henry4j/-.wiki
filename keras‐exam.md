@@ -1,8 +1,4 @@
-* https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture
-
-  * [Spotify MPD 2 tower on github](https://github.com/jswortz/spotify_mpd_two_tower)
-* [metrics/factorized_top_k.py](https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/metrics/factorized_top_k.py)
-* [tasks/retrieval.py](https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/tasks/retrieval.py)
+* [Deep Retrieval on Spotify](https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture) | [Spotify MPD 2 tower on github](https://github.com/jswortz/spotify_mpd_two_tower) | [metrics/factorized_top_k.py](https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/metrics/factorized_top_k.py) | [tasks/retrieval.py](https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/tasks/retrieval.py)
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
