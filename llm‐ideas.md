@@ -1,8 +1,4 @@
-* contrastive learning
-* DPO
-* PPO
-
-Q: Proximal Policy Optimization (PPO), Direct Preference Optimization (DPO)
+Q: Proximal Policy Optimization (PPO, RL-HF), Direct Preference Optimization (DPO)
 
 Model | Parameter Size | Model Size (float32)
 --- | --- | ---
