@@ -1,7 +1,7 @@
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
-* layers.TextVectorization, layers.StringLookup, layers.IntegerLookup, layers.Normalization, layers.Discretization
+* layers.TextVectorization, layers.Normalization, layers.Discretization
   * layers.StringLookup(vocabulary=vocabulary)
   * layers.StringLookup(output_mode="one_hot")(gender)
   * layers.CategoryEncoding(num_tokens=32, output_mode="multi_hot")(hasher(zip_code))
