@@ -1,8 +1,8 @@
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
-* tf.keras.layers.CategoryEncoding, tf.keras.layers.StringLookup, tf.keras.layers.IntegerLookup
-* 
+* layers.TextVectorization, layers.StringLookup, layers.IntegerLookup, layers.Normalization
+* layers.
 
 https://www.tensorflow.org/guide/keras/functional_api#manipulate_complex_graph_topologies
 
