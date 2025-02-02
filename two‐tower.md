@@ -18,7 +18,8 @@ model_2_classes_sigmoid.compile(loss="binary_crossentropy", metrics=["accuracy"]
 
 https://www.tensorflow.org/recommenders/examples/basic_retrieval
 
-* Accuracy, BinaryAccuracy, BinaryCrossentropy, CategoricalAccuracy, CategoricalCrossentropy
+* BinaryCrossentropy, CategoricalCrossentropy (y_true: one-hot), SparseCategoricalCrossentropy (y_true: integer)
+* Accuracy, BinaryAccuracy, CategoricalAccuracy
 
 ```python
 import tensorflow as tf
