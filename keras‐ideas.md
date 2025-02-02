@@ -1,4 +1,5 @@
 * https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture
+* https://github.com/tensorflow/recommenders/blob/main/tensorflow_recommenders/metrics/factorized_top_k.py
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
