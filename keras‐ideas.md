@@ -4,6 +4,7 @@ https://www.tensorflow.org/guide/keras/preprocessing_layers
 * layers.TextVectorization, layers.Normalization, layers.Discretization
 * layers.StringLookup(vocabulary=vocabulary)
 * layers.StringLookup(output_mode="one_hot")(gender)
+* layers.IntegerLookup(output_mode="one_hot")(children_count)
 * layers.CategoryEncoding(num_tokens=32, output_mode="multi_hot")(hasher(zip_code))
 * layers.LSTM(32)(layers.Embedding(input_dim=text_vectorizer.vocabulary_size(), output_dim=32)(description))
 * keras.utils.to_categorical
