@@ -38,9 +38,12 @@ https://www.tensorflow.org/recommenders/examples/basic_retrieval
 * Accuracy, BinaryAccuracy, CategoricalAccuracy
 
 ```python
-import tensorflow as tf
+import keras
+import numpy as np
 import pandas as pd
 import random
+import tensorflow as tf
+from keras import layers
 
 def custom_loss_fn(y_true, y_pred):
   movie_embeddings, user_embeddings = tf.unstack(y_pred, axis=1)
@@ -55,9 +58,9 @@ def embedding_layer(vocabulary, out_dim=32):
       layers.UnitNormalization(),
   ])
 
-m, u, n = 10_000, 1_000, 3_000  # m movies, u users, n examples
-movies = [f"movie{random.randrange(m)}" for _ in range(n)]
-users = [f"user{random.randrange(u)}" for _ in range(n)]
+EXAMPLES = 10_000
+movies = [f"movie{i}" for i in np.random.randint(10_000, size=EXAMPLES)]
+users = [f"user{j}" for j in np.random.randint(3_000, size=EXAMPLES)]
 df = pd.DataFrame({"movie_id": movies, "user_id": users})
 ds = tf.data.Dataset.from_tensor_slices(
     (df.movie_id.values.tolist(), df.user_id.values.tolist())).batch(7).cache()
@@ -68,14 +71,13 @@ movie_input = keras.Input(shape=(), dtype=tf.string)
 user_input = keras.Input(shape=(), dtype=tf.string)
 movie_embeddings = movie_model(movie_input)
 user_embeddings = user_model(user_input)
-
-stacked = tf.keras.layers.Concatenate(axis=-2)([
+stacked = layers.Concatenate(axis=-2)([
     layers.Reshape((1, 32))(movie_embeddings),
     layers.Reshape((1, 32))(user_embeddings)
 ])
 model = keras.Model(inputs=[movie_input, user_input], outputs=[stacked])
 
-adamw = tf.keras.optimizers.AdamW(learning_rate=1 / 300, weight_decay=1 / 1000)
+adamw = keras.optimizers.AdamW(learning_rate=1/300, weight_decay=1/1000)
 model.compile(optimizer=adamw, loss=custom_loss_fn)
-model.fit(ds.map(lambda x, y: ((x, y), 0.0)), epochs=3)
+model.fit(ds.map(lambda x, y: ((x, y), np.nan)), epochs=3)
 ```
