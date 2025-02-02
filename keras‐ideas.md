@@ -7,7 +7,7 @@ https://www.tensorflow.org/guide/keras/preprocessing_layers
 * layers.IntegerLookup(output_mode="one_hot")(children_count)
 * layers.CategoryEncoding(num_tokens=32, output_mode="multi_hot")(hasher(zip_code))
 * layers.LSTM(32)(layers.Embedding(input_dim=text_vectorizer.vocabulary_size(), output_dim=32)(description))
-* keras.utils.to_categorical
+* keras.utils.to_categorical to one-hot encode your target labels for multi-class classification.
 
 https://www.tensorflow.org/guide/keras/functional_api#manipulate_complex_graph_topologies
 
