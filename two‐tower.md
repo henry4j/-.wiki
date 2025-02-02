@@ -1,3 +1,4 @@
+https://www.tensorflow.org/guide/keras/functional_api#manipulate_complex_graph_topologies
 
 ```python
 model_10_classes = keras.Sequential([
