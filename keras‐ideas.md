@@ -37,7 +37,7 @@ import tensorflow as tf
 import pandas as pd
 import random
 
-class SimpleRetrieval(tf.keras.Model):
+class SimpleRetrieval(keras.Model):
   def __init__(self, movie_ids, user_ids):
     super().__init__()
     self.movie_model = SimpleEmbedding(movie_ids)
@@ -54,12 +54,12 @@ class SimpleRetrieval(tf.keras.Model):
     self.add_loss(loss)
     return movie_embeddings, user_embeddings
 
-class SimpleEmbedding(tf.keras.Model):
+class SimpleEmbedding(keras.Model):
   def __init__(self, vocabulary, out_dim=32):
     super().__init__()
-    self.embedding = tf.keras.Sequential([
-        tf.keras.layers.StringLookup(vocabulary=vocabulary, mask_token=None),
-        tf.keras.layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim)
+    self.embedding = keras.Sequential([
+        layers.StringLookup(vocabulary=vocabulary, mask_token=None),
+        layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim)
     ])
   def call(self, id):
     return self.embedding(id)
