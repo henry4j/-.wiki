@@ -2,7 +2,7 @@
 * DPO
 * PPO
 
-Q: Direct Preference Optimization (DPO) and Proximal Policy Optimization (PPO) 
+Q: Proximal Policy Optimization (PPO), Direct Preference Optimization (DPO)
 
 Model | Parameter Size | Model Size (float32)
 --- | --- | ---
