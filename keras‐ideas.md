@@ -45,8 +45,11 @@ import random
 class SimpleRetrieval(keras.Model):
   def __init__(self, movie_ids, user_ids):
     super().__init__()
-    self.movie_model = SimpleEmbedding(movie_ids)
-    self.user_model = SimpleEmbedding(user_ids)
+    self.movie_model = embedding_layer(movie_ids)
+    self.user_model = embedding_layer(user_ids)
+    self.loss_fn = keras.losses.CategoricalCrossentropy(from_logits=True)
+    self.loss_fn = lambda labels, logits: tf.reduce_mean(
+        tf.nn.softmax_cross_entropy_with_logits(labels, logits))
   def call(self, features):
     movie_embeddings = self.movie_model(features[0])
     user_embeddings = self.user_model(features[1])
@@ -54,20 +57,14 @@ class SimpleRetrieval(keras.Model):
     user_embeddings = tf.math.l2_normalize(user_embeddings, axis=-1)
     logits = tf.matmul(user_embeddings, movie_embeddings, transpose_b=True)
     labels = tf.eye(batch_size := tf.shape(user_embeddings)[0])
-    loss = tf.reduce_mean(
-        tf.nn.softmax_cross_entropy_with_logits(labels=labels, logits=logits))
-    self.add_loss(loss)
+    self.add_loss(self.loss_fn(labels, logits))
     return movie_embeddings, user_embeddings
 
-class SimpleEmbedding(keras.Model):
-  def __init__(self, vocabulary, out_dim=32):
-    super().__init__()
-    self.embedding = keras.Sequential([
-        layers.StringLookup(vocabulary=vocabulary, mask_token=None),
-        layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim)
-    ])
-  def call(self, id):
-    return self.embedding(id)
+def embedding_layer(vocabulary, out_dim=32):
+  return keras.Sequential([
+      layers.StringLookup(vocabulary=vocabulary),
+      layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim)
+  ])
 
 m, u, n = 10_000, 1_000, 3_000  # m movies, u users, n examples
 movies = [f"movie{random.randrange(m)}" for _ in range(n)]
