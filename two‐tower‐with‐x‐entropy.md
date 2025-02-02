@@ -8,15 +8,19 @@ import pandas as pd
 import random
 from functools import partial
 
-class SimpleEmbedding(tf.keras.Model):
-  def __init__(self, vocabulary, out_dim=32):
+class SimpleRetrieval(tf.keras.Model):
+  def __init__(self, movie_ids, user_ids):
     super().__init__()
-    self.embedding = tf.keras.Sequential([
-        tf.keras.layers.StringLookup(vocabulary=vocabulary, mask_token=None),
-        tf.keras.layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim)
-    ])
-  def call(self, id):
-    return self.embedding(id)
+    self.movie_model = SimpleEmbedding(movie_ids)
+    self.user_model = SimpleEmbedding(user_ids)
+    self.loss = SimpleRetrievalLoss()
+  def call(self, features):  # The crucial call method!
+    movie_embeddings = self.movie_model(features["movie_id"])
+    user_embeddings = self.user_model(features["user_id"])
+    return movie_embeddings, user_embeddings
+  def compute_loss(self, features, *args, **kwargs):
+    movie_embeddings, user_embeddings = self(features)  # Use the call method here
+    return self.loss(movie_embeddings, user_embeddings)
 
 class SimpleRetrievalLoss:
   def __init__(self, metrics=None):
@@ -32,19 +36,15 @@ class SimpleRetrievalLoss:
       metric.update_state(labels, probabilities := tf.nn.softmax(logits))
     return loss
 
-class SimpleRetrieval(tf.keras.Model):
-  def __init__(self, movie_ids, user_ids):
+class SimpleEmbedding(tf.keras.Model):
+  def __init__(self, vocabulary, out_dim=32):
     super().__init__()
-    self.movie_model = SimpleEmbedding(movie_ids)
-    self.user_model = SimpleEmbedding(user_ids)
-    self.loss = SimpleRetrievalLoss()
-  def call(self, features):  # The crucial call method!
-    movie_embeddings = self.movie_model(features["movie_id"])
-    user_embeddings = self.user_model(features["user_id"])
-    return movie_embeddings, user_embeddings
-  def compute_loss(self, features, *args, **kwargs):
-    movie_embeddings, user_embeddings = self(features)  # Use the call method here
-    return self.loss(movie_embeddings, user_embeddings)
+    self.embedding = tf.keras.Sequential([
+        tf.keras.layers.StringLookup(vocabulary=vocabulary, mask_token=None),
+        tf.keras.layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim)
+    ])
+  def call(self, id):
+    return self.embedding(id)
 
 m, u, n = 10_000, 1_000, 3_000  # m movies, u users, n examples
 movies = [f"movie{random.randrange(m)}" for _ in range(n)]
