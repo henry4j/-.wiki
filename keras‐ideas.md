@@ -1,3 +1,4 @@
+https://cloud.google.com/blog/products/ai-machine-learning/scaling-deep-retrieval-tensorflow-two-towers-architecture
 
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
