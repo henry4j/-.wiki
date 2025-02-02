@@ -2,6 +2,7 @@
 https://www.tensorflow.org/guide/keras/preprocessing_layers
 
 * layers.TextVectorization, layers.StringLookup, layers.IntegerLookup, layers.Normalization, layers.Discretization
+  * layers.StringLookup(output_mode="one_hot")
 * layers.
 
 https://www.tensorflow.org/guide/keras/functional_api#manipulate_complex_graph_topologies
