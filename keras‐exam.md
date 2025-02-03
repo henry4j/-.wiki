@@ -24,7 +24,7 @@ def embedding_layer(vocabulary, out_dim):
       layers.UnitNormalization(),
   ])
 
-def feedforward(layer_dims, x):
+def feedforward(x, *layer_dims):
   for d in layer_dims[:-1]:
     x = layers.Dense(d, activation="relu")(x)
   return layers.Dense(layer_dims[-1])(x)
@@ -72,13 +72,13 @@ m_title = layers.Embedding(
         title_input)
 m_title = layers.GlobalAveragePooling1D()(m_title)
 m_model = movie_id(movie_input)
-m_model = feedforward([48, 24, MODEL_DIM], layers.Concatenate()([m_model, m_title]))
+m_model = feedforward(layers.Concatenate()([m_model, m_title]), 48, 24, MODEL_DIM)
 
 m_gender = gender_id(gender_input)
 m_age = age_bucket(age_input)
 m_user = user_id(user_input)
 m_user = layers.Concatenate()([m_user, m_gender, layers.Reshape([1])(m_age)])
-m_user = feedforward([48, 24, MODEL_DIM], m_user)
+m_user = feedforward(m_user, 48, 24, MODEL_DIM)
 stacked = layers.Concatenate(axis=-2)(
     [layers.Reshape([1, MODEL_DIM])(m_model),
      layers.Reshape([1, MODEL_DIM])(m_user)])
