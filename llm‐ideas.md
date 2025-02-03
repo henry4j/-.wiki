@@ -5,7 +5,6 @@
 * https://cloud.google.com/blog/products/ai-machine-learning/to-tune-or-not-to-tune-a-guide-to-leveraging-your-data-with-llms
 * https://cloud.google.com/blog/products/ai-machine-learning/supervised-fine-tuning-for-gemini-llm
 
-
 Q: Proximal Policy Optimization (PPO, RL-HF), Direct Preference Optimization (DPO)
 
 Model | Parameter Size | Model Size (float32)
