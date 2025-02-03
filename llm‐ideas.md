@@ -41,3 +41,7 @@ Evaluating Generative Models:
 
 * Human feedback, preference-driven alignment
 * Reward?
+
+---
+
+* Vertex AI uses contrastive learning with document-query pairs to fine-tune embeddings. This approach is more aligned with instruction tuning (using conservative pairs) rather than preference tuning (like PPO or DPO). This method is efficient and effective for improving the quality of embeddings in tasks like retrieval, clustering, or semantic search.
