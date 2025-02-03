@@ -104,6 +104,8 @@ https://www.tensorflow.org/guide/keras/preprocessing_layers
 
 ---
 
+* Precision(threshold=0.95), PrecisionAtRecall(recall=0.95)
+
 ```python
 model_10_classes = keras.Sequential([
   base_model, layers.Dense(10, activation="softmax")
