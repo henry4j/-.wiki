@@ -57,7 +57,7 @@ movie_id = embedding_layer(movie_ids := df.movie_id.unique(), MODEL_DIM)
 user_id = embedding_layer(user_ids := df.user_id.unique(), MODEL_DIM)
 text_vectorizer = layers.TextVectorization(output_mode="int")
 text_vectorizer.adapt(text_split)
-gender_id = layers.IntegerLookup(output_mode="one_hot", num_oov_indices=0)
+gender_id = layers.IntegerLookup(num_oov_indices=0)
 gender_id.adapt(genders)
 age_bucket = layers.Discretization(bin_boundaries=[0, 20, 40, 55])
 
