@@ -75,7 +75,6 @@ m_model = movie_id(movie_input)
 m_model = feedforward([48, 24, MODEL_DIM], layers.Concatenate()([m_model, m_title]))
 
 m_gender = gender_id(gender_input)
-print(f"{m_gender.shape=}")
 m_age = age_bucket(age_input)
 m_user = user_id(user_input)
 m_user = layers.Concatenate()([m_user, m_gender, layers.Reshape([1])(m_age)])
