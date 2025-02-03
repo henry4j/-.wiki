@@ -67,10 +67,9 @@ gender_input = keras.Input(shape=(), dtype=tf.int16)
 age_input = keras.Input(shape=(), dtype=tf.int16)
 title_input = keras.Input(shape=(None,), dtype=tf.int64)
 
-m_title = layers.Embedding(
-    input_dim=text_vectorizer.vocabulary_size(), output_dim=7)(
-        title_input)
-m_title = layers.GlobalAveragePooling1D()(m_title)
+vocab_size = text_vectorizer.vocabulary_size()
+m_title = layers.Embedding(input_dim=vocab_size, output_dim=7)(title_input)
+m_title = layers.GlobalAveragePooling1D()(m_title)  # layers.Dense(1)(layers.GRU(7)(x))?
 m_model = movie_id(movie_input)
 m_model = feedforward(layers.Concatenate()([m_model, m_title]), 48, 24, MODEL_DIM)
 
