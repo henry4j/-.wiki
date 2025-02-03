@@ -39,7 +39,7 @@ text_vectorizer = layers.TextVectorization(output_mode="int")
 text_vectorizer.adapt(text_split)
 gender_id = layers.IntegerLookup(output_mode="one_hot", num_oov_indices=0)
 gender_id.adapt(genders)
-age_bucket = layers.Discretization(bin_boundaries=[0, 20, 40, 55])
+age_bucket = layers.Discretization(bin_boundaries=[0, 18, 31, 53])
 
 item_input = keras.Input(shape=(), dtype=tf.string)
 user_input = keras.Input(shape=(), dtype=tf.string)
