@@ -57,7 +57,7 @@ movie_id = embedding_layer(movie_ids := df.movie_id.unique(), MODEL_DIM)
 user_id = embedding_layer(user_ids := df.user_id.unique(), MODEL_DIM)
 text_vectorizer = layers.TextVectorization(output_mode="int")
 text_vectorizer.adapt(text_split)
-gender_id = layers.IntegerLookup(output_mode="one_hot")
+gender_id = layers.IntegerLookup(output_mode="one_hot", num_oov_indices=0)
 gender_id.adapt(genders)
 age_bucket = layers.Discretization(bin_boundaries=[0, 20, 40, 55])
 
@@ -70,18 +70,19 @@ title_input = keras.Input(shape=(None,), dtype=tf.int64)
 m_title = layers.Embedding(
     input_dim=text_vectorizer.vocabulary_size(), output_dim=7)(
         title_input)
-m_title = layers.Dense(5, activation="relu")(layers.GRU(8)(m_title))
+m_title = layers.GlobalAveragePooling1D()(m_title)
 m_model = movie_id(movie_input)
 m_model = feedforward([48, 24, MODEL_DIM], layers.Concatenate()([m_model, m_title]))
 
 m_gender = gender_id(gender_input)
+print(f"{m_gender.shape=}")
 m_age = age_bucket(age_input)
 m_user = user_id(user_input)
-m_user = layers.Concatenate()([m_user, m_gender, layers.Reshape((1,))(m_age)])
+m_user = layers.Concatenate()([m_user, m_gender, layers.Reshape([1])(m_age)])
 m_user = feedforward([48, 24, MODEL_DIM], m_user)
 stacked = layers.Concatenate(axis=-2)(
-    [layers.Reshape((1, MODEL_DIM))(m_model),
-     layers.Reshape((1, MODEL_DIM))(m_user)])
+    [layers.Reshape([1, MODEL_DIM])(m_model),
+     layers.Reshape([1, MODEL_DIM])(m_user)])
 model = keras.Model(
     inputs=[movie_input, user_input, gender_input, age_input, title_input],
     outputs=[stacked])
