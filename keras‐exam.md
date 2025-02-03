@@ -17,35 +17,78 @@ def custom_loss_fn(y_true, y_pred):
   labels = tf.eye(batch_size := tf.shape(user_embeddings)[0])
   return tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(labels, logits))
 
-def embedding_layer(vocabulary, out_dim=32):
+def embedding_layer(vocabulary, out_dim):
   return tf.keras.Sequential([
       layers.StringLookup(vocabulary=vocabulary),
       layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim),
       layers.UnitNormalization(),
   ])
 
+def feedforward(layer_dims, x):  # Renamed for clarity
+  for d in layer_dims[:-1]:
+    x = layers.Dense(d, activation="relu")(x)
+  return layers.Dense(layer_dims[-1])(x)
+
+MODEL_DIM = 11
 EXAMPLES = 10_000
 movies = [f"movie{i}" for i in np.random.randint(10_000, size=EXAMPLES)]
 users = [f"user{j}" for j in np.random.randint(3_000, size=EXAMPLES)]
-df = pd.DataFrame({"movie_id": movies, "user_id": users})
-ds = tf.data.Dataset.from_tensor_slices(
-    (df.movie_id.values.tolist(), df.user_id.values.tolist())).batch(7).cache()
+genders = np.random.randint(3, size=EXAMPLES, dtype=np.int16)
+ages = np.random.randint(100, size=EXAMPLES, dtype=np.int16)
+text_split = "the quick brown fox jumps over the lazy dog".split(" ")
+titles = [
+    " ".join(random.choices(text_split, k=random.randint(3, 10)))
+    for _ in range(EXAMPLES)
+]
 
-movie_model = embedding_layer(movie_ids := df.movie_id.unique())
-user_model = embedding_layer(user_ids := df.user_id.unique())
+df = pd.DataFrame({
+    "movie_id": movies,
+    "user_id": users,
+    "gender_id": genders,
+    "age": ages,
+    "title": titles
+})
+ds = tf.data.Dataset.from_tensor_slices((
+    df.movie_id.values.tolist(), df.user_id.values.tolist(),  #
+    df.gender_id.values.tolist(), df.age.values.tolist(),
+    df.title.values.tolist())).batch(7).cache()
+
+movie_id = embedding_layer(movie_ids := df.movie_id.unique(), MODEL_DIM)
+user_id = embedding_layer(user_ids := df.user_id.unique(), MODEL_DIM)
+text_vectorizer = layers.TextVectorization(output_mode="int")
+text_vectorizer.adapt(text_split)
+gender_id = layers.IntegerLookup(output_mode="one_hot")
+gender_id.adapt(genders)
+age_bucket = layers.Discretization(bin_boundaries=[0, 20, 40, 55])
+
 movie_input = keras.Input(shape=(), dtype=tf.string)
 user_input = keras.Input(shape=(), dtype=tf.string)
-movie_embeddings = movie_model(movie_input)
-user_embeddings = user_model(user_input)
-stacked = layers.Concatenate(axis=-2)([
-    layers.Reshape((1, 32))(movie_embeddings),
-    layers.Reshape((1, 32))(user_embeddings)
-])
-model = keras.Model(inputs=[movie_input, user_input], outputs=[stacked])
+gender_input = keras.Input(shape=(), dtype=tf.int16)
+age_input = keras.Input(shape=(), dtype=tf.int16)
+title_input = keras.Input(shape=(None,), dtype=tf.int64)
 
-adamw = keras.optimizers.AdamW(learning_rate=1/300, weight_decay=1/1000)
+m_title = layers.Embedding(
+    input_dim=text_vectorizer.vocabulary_size(), output_dim=7)(
+        title_input)
+m_title = layers.Dense(5, activation="relu")(layers.GRU(8)(m_title))
+m_model = movie_id(movie_input)
+m_model = feedforward([48, 24, MODEL_DIM], layers.Concatenate()([m_model, m_title]))
+
+m_gender = gender_id(gender_input)
+m_age = age_bucket(age_input)
+m_user = user_id(user_input)
+m_user = layers.Concatenate()([m_user, m_gender, layers.Reshape((1,))(m_age)])
+m_user = feedforward([48, 24, MODEL_DIM], m_user)
+stacked = layers.Concatenate(axis=-2)(
+    [layers.Reshape((1, MODEL_DIM))(m_model),
+     layers.Reshape((1, MODEL_DIM))(m_user)])
+model = keras.Model(
+    inputs=[movie_input, user_input, gender_input, age_input, title_input],
+    outputs=[stacked])
+
+adamw = keras.optimizers.AdamW(learning_rate=1 / 300, weight_decay=1 / 1000)
 model.compile(optimizer=adamw, loss=custom_loss_fn)
-model.fit(ds.map(lambda x, y: ((x, y), np.nan)), epochs=3)
+model.fit(ds.map(lambda *x: ((*x[:-1], text_vectorizer(x[-1])), np.nan)), epochs=2)
 ```
 
 ---
