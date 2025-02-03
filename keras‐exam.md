@@ -24,7 +24,7 @@ def embedding_layer(vocabulary, out_dim):
       layers.UnitNormalization(),
   ])
 
-def feedforward(layer_dims, x):  # Renamed for clarity
+def feedforward(layer_dims, x):
   for d in layer_dims[:-1]:
     x = layers.Dense(d, activation="relu")(x)
   return layers.Dense(layer_dims[-1])(x)
