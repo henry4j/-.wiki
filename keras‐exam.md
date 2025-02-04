@@ -130,7 +130,7 @@ logistic = lambda logits: 1 / (1 + np.exp(-logits))  # get a prob. from a logit.
 logit = lambda probs: np.log((p := np.clip(probs, 1e-9, 1-1e-9)) / (1-p))
 
 @keras.saving.register_keras_serializable()
-class WatchTimeLogisticHead(keras.layers.Layer):  # Copyright 2025 by lee1premium@
+class WatchTimeLogisticHead(keras.layers.Layer):  # Copyright lee1premium@
   def __init__(self, name=None):
     super().__init__(name=name)
     self.loss_fn = keras.losses.BinaryCrossentropy(from_logits=True)
