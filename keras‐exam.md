@@ -131,12 +131,12 @@ logit = lambda probs: np.log((p := np.clip(probs, 1e-9, 1-1e-9)) / (1-p))
 odds = lambda logits: np.exp(np.clip(logits, -709, 709))  # get odds from logits.
 
 @keras.saving.register_keras_serializable()
-class WatchTimeLogisticEndpoint(keras.layers.Layer):
+class WatchTimeLogisticEndpoint(keras.layers.Layer):  # returns approx. watch time.
   def __init__(self, name=None):
     super().__init__(name=name)
     self.loss_fn = keras.losses.BinaryCrossentropy(from_logits=True)
 
-  def call(self, targets, logits, watch_times=None, training=False):
+  def call(self, targets, logits, watch_times=None):
     loss = self.loss_fn(targets, logits, watch_times)
     self.add_loss(loss)
     return odds(logits)  # E(watch time), not tf.nn.softmax(logits).
