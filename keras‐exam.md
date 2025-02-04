@@ -113,15 +113,10 @@ https://www.tensorflow.org/guide/keras/preprocessing_layers
 * Precision(threshold=0.95), PrecisionAtRecall(recall=0.95)
 
 ```python
-model_10_classes = keras.Sequential([
-  base_model, layers.Dense(10, activation="softmax")
-])
-model_2_classes_sigmoid = keras.Sequential([
-  base_model, layers.Dense(1, activation="sigmoid")
-])
-model_2_classes_softmax = keras.Sequential([
-  base_model, layers.Dense(2, activation="softmax")
-])
-model_2_classes_softmax.compile(loss="categorical_crossentropy", metrics=["accuracy"])
-model_2_classes_sigmoid.compile(loss="binary_crossentropy", metrics=["accuracy"])
+model_9_class_softmax = k.Sequential([model_base, kl.Dense(9, activation="softmax")])
+model_2_class_softmax = k.Sequential([model_base, kl.Dense(2, activation="softmax")])
+model_2_class_softmax.compile(loss="categorical_crossentropy", metrics=["accuracy"])
+#
+model_2_class_sigmoid = k.Sequential([model_base, kl.Dense(1, activation="sigmoid")])
+model_2_class_sigmoid.compile(loss="binary_crossentropy", metrics=["accuracy"])
 ```
