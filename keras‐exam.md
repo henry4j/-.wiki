@@ -128,7 +128,6 @@ YouTube has had watch-time (WT) estimating log loss. Positive impressions (click
 ```python
 logistic = lambda logits: 1 / (1 + np.exp(-logits))  # get a prob. from a logit.
 logit = lambda probs: np.log((p := np.clip(probs, 1e-9, 1-1e-9)) / (1-p))
-odds = lambda logits: np.exp(np.clip(logits, -709, 709))  # get odds from a logit.
 
 @keras.saving.register_keras_serializable()
 class WatchTimeLogisticHead(keras.layers.Layer):  # Copyright 2025 by lee1premium@
