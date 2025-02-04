@@ -145,3 +145,15 @@ def log_loss(y_true, y_pred):
   y_pred = np.clip(y_pred, 1e-15, 1-1e-15)
   return -np.mean(y_true * np.log(y_pred) + (1-y_true) * np.log(1-y_pred))
 ```
+
+```python
+def sampled_softmax_loss(y_true, y_pred):
+  loss = tf.nn.sampled_softmax_loss(
+      weights,
+      biases,
+      labels=tf.reshape(y_true, [-1, 1]),
+      inputs=y_pred,
+      num_sampled=1_000,
+      num_classes=1_500_000)
+  return tf.reduce_mean(loss)
+```
