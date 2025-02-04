@@ -121,15 +121,25 @@ model_2_class_sigmoid = k.Sequential([model_base, kl.Dense(1, activation="sigmoi
 model_2_class_sigmoid.compile(loss="binary_crossentropy", metrics=["accuracy"])
 ```
 
-Weighted Log Loss: The model is trained with logistic regression under crossentropy loss. However, the positive (clicked) impressions are weighted by the observed watch time on the video. Negative (unclicked) impressions all receive unit weight. In this way, the odds learned by the logistic regression are SUM(T_i)/(n-k) where n is the number of training examples, k is the number of positive impressions, and T_i is the watch time of the i-th impression. 
+YouTube has watch time weighted log loss: The model is trained under log loss. However, the positive (clicked) impressions are weighted by the observed watch time on the video. Negative (unclicked) impressions all receive unit weight. In this way, the odds learned by the logistic regression are SUM(T_i)/(n-k) where n is the number of training examples, k is the number of positive impressions, and T_i is the watch time of the i-th impression. 
 
 Assuming the fraction of positive impressions is small (which is true in our case), the learned odds are approximately E[T](1 + P), where P is the click probability and E[T] is the expected watch time of the impression. Since P is small, this product is close to E[T].
 
 ```python
-def weighted_log_loss(y_true, y_pred, weights):
-  y_pred = np.clip(y_pred, 1e-15, 1-1e-15)
-  weighted_sum = -np.sum(weights * (y_true * np.log(y_pred) + (1-y_true) * np.log(1-y_pred)))
-  return weighted_sum / np.sum(weights)
+logistic = lambda logit: 1 / (1 + np.exp(-logit))  # get a prob. from a logit.
+logit = lambda prob: np.log((p := np.clip(prob, 1e-9, 1-1e-9)) / (1-p))
+odds = lambda logit: np.exp(np.clip(logit, -709, 709))  # get odds from a logit.
+
+@keras.saving.register_keras_serializable()
+class WatchTimeLogisticEndpoint(keras.layers.Layer):
+  def __init__(self, name=None):
+    super().__init__(name=name)
+    self.loss_fn = keras.losses.BinaryCrossentropy(from_logits=True)
+
+  def call(self, targets, logits, watch_times=None, training=False):
+    loss = self.loss_fn(targets, logits, watch_times)
+    self.add_loss(loss)
+    return tf.nn.softmax(logits) if training else odds(logits)
 
 def log_loss(y_true, y_pred):
   y_pred = np.clip(y_pred, 1e-15, 1-1e-15)
