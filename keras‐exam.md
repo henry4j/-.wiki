@@ -120,3 +120,16 @@ model_2_class_softmax.compile(loss="categorical_crossentropy", metrics=["accurac
 model_2_class_sigmoid = k.Sequential([model_base, kl.Dense(1, activation="sigmoid")])
 model_2_class_sigmoid.compile(loss="binary_crossentropy", metrics=["accuracy"])
 ```
+
+Weighted Log Loss
+
+```python
+def weighted_log_loss(y_true, y_pred, weights):
+  y_pred = np.clip(y_pred, 1e-15, 1-1e-15)
+  weighted_sum = -np.sum(weights * (y_true * np.log(y_pred) + (1-y_true) * np.log(1-y_pred)))
+  return weighted_sum / np.sum(weights)
+
+def log_loss(y_true, y_pred):
+  y_pred = np.clip(y_pred, 1e-15, 1-1e-15)
+  return -np.mean(y_true * np.log(y_pred) + (1-y_true) * np.log(1-y_pred))
+```
