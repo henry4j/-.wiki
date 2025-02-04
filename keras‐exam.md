@@ -126,9 +126,9 @@ YouTube has watch time weighted log loss: The model is trained under log loss. H
 Assuming the fraction of positive impressions is small (which is true in our case), the learned odds are approximately E[T](1 + P), where P is the click probability and E[T] is the expected watch time of the impression. Since P is small, this product is close to E[T].
 
 ```python
-logistic = lambda logit: 1 / (1 + np.exp(-logit))  # get a prob. from a logit.
-logit = lambda prob: np.log((p := np.clip(prob, 1e-9, 1-1e-9)) / (1-p))
-odds = lambda logit: np.exp(np.clip(logit, -709, 709))  # get odds from a logit.
+logistic = lambda logits: 1 / (1 + np.exp(-logits))  # get probs. from logits.
+logit = lambda probs: np.log((p := np.clip(probs, 1e-9, 1-1e-9)) / (1-p))
+odds = lambda logits: np.exp(np.clip(logits, -709, 709))  # get odds from logits.
 
 @keras.saving.register_keras_serializable()
 class WatchTimeLogisticEndpoint(keras.layers.Layer):
@@ -139,7 +139,7 @@ class WatchTimeLogisticEndpoint(keras.layers.Layer):
   def call(self, targets, logits, watch_times=None, training=False):
     loss = self.loss_fn(targets, logits, watch_times)
     self.add_loss(loss)
-    return tf.nn.softmax(logits) if training else odds(logits)
+    return odds(logits)  # E(watch time), not tf.nn.softmax(logits).
 
 def log_loss(y_true, y_pred):
   y_pred = np.clip(y_pred, 1e-15, 1-1e-15)
