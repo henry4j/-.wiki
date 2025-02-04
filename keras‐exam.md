@@ -121,7 +121,7 @@ model_2_class_sigmoid = k.Sequential([model_base, kl.Dense(1, activation="sigmoi
 model_2_class_sigmoid.compile(loss="binary_crossentropy", metrics=["accuracy"])
 ```
 
-Weighted Log Loss
+Weighted Log Loss: The model is trained with logistic regression under crossentropy loss. However, the positive (clicked) impressions are weighted by the observed watch time on the video. Negative (unclicked) impressions all receive unit weight. In this way, the odds learned by the logistic regression are SUM(T_i)/(n-k) where N is the number of training examples, k is the number of positive impressions, and T_i is the watch time of the i-th impression.
 
 ```python
 def weighted_log_loss(y_true, y_pred, weights):
