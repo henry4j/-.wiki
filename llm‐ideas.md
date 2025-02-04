@@ -28,20 +28,3 @@ MiniLM (Microsoft) | 33M | 120Mi
 * 2024-10: LLM Engineer's Handbook: Master the art of engineering large language models from concept to production
 * ~~2024-10: Build a Large Language Model (From Scratch)~~
 * ~~2024-05: Building LLMs for Production: Enhancing LLM Abilities and Reliability with Prompting, Fine-Tuning, and RAG~~
-
----
-
-Evaluating Generative Models:
-* Word-level metrics: perplexity, ROUGE, BLEU, ...
-* Benchmarks: GLUE (general language understanding evaluation), **HumanEval** (for evaluating code on 164 programming problems).
-* Automated evaluation: **LLM-as-a-judge** asked to evaluate the quality of the text from another LLM. A third LLM is asked for a pairwise comparison of two other LLMs.
-* Human evaluation, e.g., Chatbot arena on crowdsourced votes. But most importantly, we believe that you are the best evaluator.
-
----
-
-* Human feedback, preference-driven alignment
-* Reward?
-
----
-
-* Vertex AI uses contrastive learning with document-query pairs to fine-tune embeddings. This approach is more aligned with instruction tuning (using conservative pairs) rather than preference tuning (like PPO or DPO). This method is efficient and effective for improving the quality of embeddings in tasks like retrieval, clustering, or semantic search.
