@@ -137,7 +137,7 @@ class WatchTimeLogisticHead(keras.layers.Layer):
     self.loss_fn = keras.losses.BinaryCrossentropy(from_logits=True)
 
   def call(self, targets, logits, watch_times=None):
-    loss = self.loss_fn(targets, logits, watch_times)
+    loss = self.loss_fn(targets, logits, np.maximum(watch_times, 1))
     self.add_loss(loss)
     odds = lambda logits: np.exp(np.clip(logits, -709, 709))
     return odds(logits)  # E(watch time), not tf.nn.softmax(logits).
