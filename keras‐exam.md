@@ -4,29 +4,29 @@ Resource: [Colab](https://t.ly/rRlX0), [Deep Retrieval on Spotify](https://cloud
 * BinaryCrossentropy, CategoricalCrossentropy (1-hot), SparseCategoricalCrossentropy (y_true: integer), Accuracy, BinaryAccuracy, CategoricalAccuracy
 
 ```python
-# @title Put together Two Towers
-import keras
+# @title Put Together Two Towers
+import keras as k
+import keras.layers as kl
 import tensorflow as tf
-from keras import layers
 
-MODEL_DIM = 9  # @param {type:"raw"}
+MODEL_DIM = 9  # -- @param {type:"raw"}
 
-def custom_loss_fn(y_true, y_pred):
+def custom_loss_fn(_unused_y_true, y_pred):  # in-batch implicit negatives.
   item_user_embeddings = tf.unstack(y_pred, axis=1)
   logits = tf.matmul(*item_user_embeddings, transpose_b=True)
   labels = tf.eye(batch_size := tf.shape(y_pred)[0])
   return tf.reduce_mean(tf.nn.softmax_cross_entropy_with_logits(labels, logits))
 
 def embedding_layer(vocabulary, out_dim):
-  return tf.keras.Sequential([
-      layers.StringLookup(vocabulary=vocabulary),
-      layers.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim),
+  return k.Sequential([
+      kl.StringLookup(vocabulary=vocabulary),
+      kl.Embedding(input_dim=len(vocabulary)+1, output_dim=out_dim),
   ])
 
 def feedforward(x, *layer_dims):
   for d in layer_dims[:-1]:
-    x = layers.Dense(d, activation="relu")(x)
-  return layers.Dense(layer_dims[-1])(x)
+    x = kl.Dense(d, activation="relu")(x)
+  return kl.Dense(layer_dims[-1])(x)
 
 ds = tf.data.Dataset.from_tensor_slices((
     df.item_id.values.tolist(), df.user_id.values.tolist(),  #
@@ -35,38 +35,38 @@ ds = tf.data.Dataset.from_tensor_slices((
 
 item_id = embedding_layer(item_ids := df.item_id.unique(), MODEL_DIM)
 user_id = embedding_layer(user_ids := df.user_id.unique(), MODEL_DIM)
-text_vectorizer = layers.TextVectorization(output_mode="int")
+text_vectorizer = kl.TextVectorization(output_mode="int")
 text_vectorizer.adapt(text_split)
-gender_id = layers.IntegerLookup(output_mode="one_hot", num_oov_indices=0)
+gender_id = kl.IntegerLookup(output_mode="one_hot", num_oov_indices=0)
 gender_id.adapt(genders)
-age_bucket = layers.Discretization(bin_boundaries=[0, 18, 31, 53])
+age_bucket = kl.Discretization(bin_boundaries=[0, 18, 31, 53])
 
-item_input = keras.Input(shape=(), dtype=tf.string)
-user_input = keras.Input(shape=(), dtype=tf.string)
-gender_input = keras.Input(shape=(), dtype=tf.int16)
-age_input = keras.Input(shape=(), dtype=tf.int16)
-title_input = keras.Input(shape=(None,), dtype=tf.int64)
+item_input = k.Input(shape=(), dtype=tf.string)
+user_input = k.Input(shape=(), dtype=tf.string)
+gender_input = k.Input(shape=(), dtype=tf.int16)
+age_input = k.Input(shape=(), dtype=tf.int16)
+title_input = k.Input(shape=(None,), dtype=tf.int64)
 
 vocab_size = text_vectorizer.vocabulary_size()
-m_title = layers.Embedding(input_dim=vocab_size, output_dim=7)(title_input)
-m_title = layers.GlobalAveragePooling1D()(m_title)  # not Dense(1)(GRU(7)(x))?
+m_title = kl.Embedding(input_dim=vocab_size, output_dim=7)(title_input)
+m_title = kl.GlobalAveragePooling1D()(m_title)  # not Dense(1)(GRU(7)(x))?
 m_item_id = item_id(item_input)
-m_item = feedforward(layers.Concatenate()([m_item_id, m_title]), 48, 24, MODEL_DIM)
+m_item = feedforward(kl.Concatenate()([m_item_id, m_title]), 48, 24, MODEL_DIM)
 
 m_gender = gender_id(gender_input)
 m_age = age_bucket(age_input)
 m_user_id = user_id(user_input)
-m_user = layers.Concatenate()([m_user_id, m_gender, layers.Reshape([1])(m_age)])
+m_user = kl.Concatenate()([m_user_id, m_gender, kl.Reshape([1])(m_age)])
 m_user = feedforward(m_user, 48, 24, MODEL_DIM)
-m_towers = layers.Concatenate(axis=-2)([
-    layers.Reshape([1, MODEL_DIM])(layers.UnitNormalization()(m_item)),
-    layers.Reshape([1, MODEL_DIM])(layers.UnitNormalization()(m_user))
+m_towers = kl.Concatenate(axis=-2)([
+    kl.Reshape([1, MODEL_DIM])(kl.UnitNormalization()(m_item)),
+    kl.Reshape([1, MODEL_DIM])(kl.UnitNormalization()(m_user))
 ])
-model = keras.Model(
+model = k.Model(
     inputs=[item_input, user_input, gender_input, age_input, title_input],
     outputs=[m_towers])
 
-adamw = keras.optimizers.AdamW(learning_rate=1 / 300, weight_decay=1 / 1000)
+adamw = k.optimizers.AdamW(learning_rate=1 / 300, weight_decay=1 / 1000)
 model.compile(optimizer=adamw, loss=custom_loss_fn)
 model.fit(ds.map(lambda *x: ((*x[:-1], text_vectorizer(x[-1])), np.nan)), epochs=2)
 ```
