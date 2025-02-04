@@ -131,7 +131,7 @@ logit = lambda probs: np.log((p := np.clip(probs, 1e-9, 1-1e-9)) / (1-p))
 odds = lambda logits: np.exp(np.clip(logits, -709, 709))  # get odds from a logit.
 
 @keras.saving.register_keras_serializable()
-class WatchTimeLogisticHead(keras.layers.Layer):
+class WatchTimeLogisticHead(keras.layers.Layer):  # Copyright 2025 by lee1premium@
   def __init__(self, name=None):
     super().__init__(name=name)
     self.loss_fn = keras.losses.BinaryCrossentropy(from_logits=True)
