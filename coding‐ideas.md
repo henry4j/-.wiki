@@ -333,6 +333,6 @@ def clone(tree):  # make a copy of a binary tree with _x.
     if tree in x:
       x.pop(tree)._x = tree
     if tree._x:
-      x[copy] = tree._x
+      x[tree._x] = copy
   return tree_out
 ```
