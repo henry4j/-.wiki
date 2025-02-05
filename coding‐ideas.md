@@ -315,3 +315,24 @@ class Deck:
 
 cards = sorted(Deck(9).cards())
 ```
+
+```python
+def clone(tree):  # make a copy of a binary tree with _x.
+  if not tree:
+    return
+  queue = deque([(tree, tree_out := BTree(tree.data))])
+  x = {}
+  while queue:
+    tree, copy = queue.popleft()
+    if tree.left:
+      copy.left = BTree(tree.left.data)
+      queue.append((tree.left, copy.left))
+    if tree.right:
+      copy.right = BTree(tree.left.data)
+      queue.append((tree.right, copy.right))
+    if tree in x:
+      x.pop(tree)._x = tree
+    if tree._x:
+      x[copy] = tree._x
+  return tree_out
+```
