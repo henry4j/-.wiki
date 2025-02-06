@@ -98,7 +98,7 @@ class BTree:  # Design and implement a seekable binary search tree.
   def __init__(self, data=None, left=None, right=None, key=None):
     self.data, self.left, self.right = data, left, right
     self.key = data if key is None else key
-    self._size = sum(bool(c) and c._size for c in (self.left, self.right))+1
+    self._size = 1 + sum(c._size for c in (left, right) if c)
   #
   def bisect(self, key):
     if key < self.key and self.left:
@@ -112,7 +112,8 @@ class BTree:  # Design and implement a seekable binary search tree.
       return tree
   #
   def __setitem__(self, key, data):
-    if key == (peeked := next(it := self.bisect(key))).key:
+    peeked = next(it := self.bisect(key))
+    if key == peeked.key:
       peeked.data = data
     else:
       if key < peeked.key:
