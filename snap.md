@@ -10,6 +10,6 @@
   * Pinterest uses a two-tower model for item retrieval, framing the problem as extreme multi-class classification and employing sampled softmax for efficient training.  This system optimizes user engagement by learning user and item embeddings, addressing the computational challenges of a massive item corpus.
 * [How we built Text-to-SQL at Pinterest](https://medium.com/pinterest-engineering/how-we-built-text-to-sql-at-pinterest-30bad30dabff)
 * [Training Foundation Improvements for Closeup Recommendation Ranker](https://medium.com/pinterest-engineering/training-foundation-improvements-for-closeup-recommendation-ranker-67d90603426e)
-* 
+* [Deep Multi-task Learning and Real-time Personalization for Closeup Recommendations](https://medium.com/pinterest-engineering/deep-multi-task-learning-and-real-time-personalization-for-closeup-recommendations-1030edfe445f)
 
 ---
