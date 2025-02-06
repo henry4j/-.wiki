@@ -1,5 +1,5 @@
 * https://eng.snap.com/machine-learning-snap-ad-ranking
-* https://medium.com/pinterest-engineering/advancements-in-embedding-based-retrieval-at-pinterest-homefeed-d7d7971a409e
+* [Advancements in Embedding-Based Retrieval at Pinterest Homefeed](https://medium.com/pinterest-engineering/advancements-in-embedding-based-retrieval-at-pinterest-homefeed-d7d7971a409e)
   * PInterest has pre-trained ID embeddings and two-tower models on a rich set of features.
   * PInterest leverages enhanced feature interactions in deep, serial and parallel ways.
   * Pinterest makes a serving corpus (a vocabulary) by a time-decayed sum of user engagements.
