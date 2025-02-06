@@ -26,9 +26,9 @@ def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
       if (n_stops := n_stops+1) <= n:
         for v, c in G[v0].items():
           cost = cost0 + c
-          if cost < costs.get((v0, n_stops), INF):
-            heappush(heap, (cost, v, n_stops))
+          if cost < costs.get((v, n_stops), INF):
             costs[(v, n_stops)] = cost
+            heappush(heap, (cost, v, n_stops))
   return -1
 ```
 
