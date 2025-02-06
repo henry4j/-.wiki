@@ -43,6 +43,21 @@ def riterate(tree):
       tree = tree.left
 ```
 
+```python
+def bfs(tree_in, fill_tree=BTree(-1)):
+  def proc():
+    q = deque([(0, tree_in)])
+    while q:
+      d, tree = q.popleft()
+      if tree:
+        yield (d, tree)
+        q.extend([(d+1, tree.left), (d+1, tree.right)])
+      elif fill_tree:
+        yield (d, fill_tree)
+  it2 = tee(proc())
+  max_d = max(d for d, t in it2[1]) if fill_tree else -1
+  yield from (t for d, t in it2[0] if d != max_d)
+```
 
 ```python
 def btree_from_bfs_data(iterable, fill_data=-1):
