@@ -11,5 +11,7 @@
 * [How we built Text-to-SQL at Pinterest](https://medium.com/pinterest-engineering/how-we-built-text-to-sql-at-pinterest-30bad30dabff)
 * [Training Foundation Improvements for Closeup Recommendation Ranker](https://medium.com/pinterest-engineering/training-foundation-improvements-for-closeup-recommendation-ranker-67d90603426e)
 * [Deep Multi-task Learning and Real-time Personalization for Closeup Recommendations](https://medium.com/pinterest-engineering/deep-multi-task-learning-and-real-time-personalization-for-closeup-recommendations-1030edfe445f)
+* [Representation online matters: practical end-to-end diversification in search and recommender systems
+](https://medium.com/pinterest-engineering/representation-online-matters-practical-end-to-end-diversification-in-search-and-recommender-cb60b547f2e0)
 
 ---
