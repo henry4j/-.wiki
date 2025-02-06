@@ -43,6 +43,7 @@ def riterate(tree):
       tree = tree.left
 ```
 
+
 ```python
 def btree_from_bfs_data(iterable, fill_data=-1):
   q = deque([tree_out := BTree(next(it := iter(iterable), fill_data))])
@@ -55,6 +56,26 @@ def btree_from_bfs_data(iterable, fill_data=-1):
       q[0].right = tree
       q.popleft()
   return tree_out
+```
+
+```
+def clone_bfs(tree):  # make a copy of a binary tree with _x.
+  if tree:
+    queue = deque([(tree, tree_out := BTree(tree.data))])
+    x = {}
+    while queue:
+      tree, copy = queue.popleft()
+      if tree.left:
+        copy.left = BTree(tree.left.data)
+        queue.append((tree.left, copy.left))
+      if tree.right:
+        copy.right = BTree(tree.left.data)
+        queue.append((tree.right, copy.right))
+      if tree in x:
+        x.pop(tree)._x = tree
+      if tree._x:
+        x[tree._x] = copy
+    return tree_out
 ```
 
 ```python
