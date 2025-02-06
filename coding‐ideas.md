@@ -153,12 +153,12 @@ class peekable:  # just like more_itertools.peekable
   @classmethod
   def flatten(cls, iterable):
     def iterate():
-      s = [iter(iterable)]
-      while s:
-        it = s.pop()
+      stack = [iter(iterable)]
+      while stack:
+        it = stack.pop()
         while (e := next(it, None)) is not None:
           if isinstance(e, (list, tuple)):
-            s.append(it)
+            stack.append(it)
             it = iter(e)
           else:
             yield e
