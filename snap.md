@@ -18,3 +18,10 @@
 ](https://medium.com/pinterest-engineering/representation-online-matters-practical-end-to-end-diversification-in-search-and-recommender-cb60b547f2e0)
 
 ---
+
+* https://www.analyticsvidhya.com/blog/2024/02/sql-generation-in-text2sql-with-tinyllamas-llm-fine-tuning/
+* https://www.promethium.ai/post/how-to-simplify-sql-with-text-to-sql-technology?utm_source=chatgpt.com
+* https://jetsoftpro.com/blog/text-to-sql-how-this-trending-technology-works/?utm_source=chatgpt.com
+* https://www.eckerson.com/articles/how-to-simplify-sql-with-text-to-sql-technology?utm_source=chatgpt.com
+* https://aws.amazon.com/blogs/machine-learning/generating-value-from-enterprise-data-best-practices-for-text2sql-and-generative-ai/?utm_source=chatgpt.com
+* https://aws.amazon.com/blogs/machine-learning/build-a-robust-text-to-sql-solution-generating-complex-queries-self-correcting-and-querying-diverse-data-sources/?utm_source=chatgpt.com
