@@ -58,7 +58,7 @@ def btree_from_bfs_data(iterable, fill_data=-1):
   return tree_out
 ```
 
-```
+```python
 def clone_bfs(tree):  # make a copy of a binary tree with _x.
   if tree:
     queue = deque([(tree, tree_out := BTree(tree.data))])
@@ -69,11 +69,11 @@ def clone_bfs(tree):  # make a copy of a binary tree with _x.
         copy.left = BTree(tree.left.data)
         queue.append((tree.left, copy.left))
       if tree.right:
-        copy.right = BTree(tree.left.data)
+        copy.right = BTree(tree.right.data)
         queue.append((tree.right, copy.right))
       if tree in x:
         x.pop(tree)._x = tree
-      if tree._x:
+      if getattr(tree, "_x", None):
         x[tree._x] = copy
     return tree_out
 ```
