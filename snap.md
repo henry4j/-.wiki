@@ -25,3 +25,4 @@
 * https://www.eckerson.com/articles/how-to-simplify-sql-with-text-to-sql-technology?utm_source=chatgpt.com
 * https://aws.amazon.com/blogs/machine-learning/generating-value-from-enterprise-data-best-practices-for-text2sql-and-generative-ai/?utm_source=chatgpt.com
 * https://aws.amazon.com/blogs/machine-learning/build-a-robust-text-to-sql-solution-generating-complex-queries-self-correcting-and-querying-diverse-data-sources/?utm_source=chatgpt.com
+* https://huggingface.co/defog/llama-3-sqlcoder-8b
