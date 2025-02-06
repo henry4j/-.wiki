@@ -30,6 +30,12 @@ def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
             costs[(v, n_stops)] = cost
             heappush(heap, (cost, v, n_stops))
   return -1
+
+def to_graph(flights):
+  G = defaultdict(dict)
+  for from_, to, cost in flights:
+    G[from_][to] = cost
+  return G
 ```
 
 ```python
