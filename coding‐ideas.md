@@ -135,17 +135,17 @@ class BTree:  # Design and implement a seekable binary search tree.
 ```python
 class peekable:  # just like more_itertools.peekable
   def __init__(self, iterable, peeked=None):
-    self.iterator, self.peeked = iter(iterable), peeked
+    self.it, self.peeked = iter(iterable), peeked
   def __iter__(self): return self
   def __next__(self):
     if self.peeked is None:
-      return next(self.iterator)
+      return next(self.it)
     peeked, self.peeked = self.peeked, None
     return peeked
   def peek(self, default=None):
     if self.peeked is None:
       try:
-        self.peeked = next(self.iterator)
+        self.peeked = next(self.it)
       except StopIteration:
         return default
     return self.peeked
