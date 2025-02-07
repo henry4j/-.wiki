@@ -11,6 +11,7 @@
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
 * smallest_superset_window
+* insert_interval(L, new_intvl)
 
 ```python
 def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
@@ -358,4 +359,19 @@ class Deck:
       self.n_cards -= 1
 
 cards = sorted(Deck(9).cards())
+```
+
+```python
+def insert_interval(L, new_intvl):
+  start = max(0, bisect.bisect_right(L, new_intvl.l_end, key=lambda i: i.l_end)-1)
+  while start < len(L) and L[start].r_end < new_intvl.l_end:
+    start += 1
+  stop = start
+  while stop < len(L) and L[stop].l_end <= new_intvl.r_end:
+    stop += 1
+  if stop > start:
+    new_intvl = Intvl(
+        min(new_intvl.l_end, L[start].l_end), max(new_intvl.r_end, L[stop-1].r_end))
+  L[start:stop] = [new_intvl]
+  return L
 ```
