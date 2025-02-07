@@ -5,3 +5,7 @@
 * flood-fill: for rd, rc in directions: stack.append((r +rd, c +cd))
 * search_kd: heappush(heap, (-sq_distance(tree.point, query), tree.data))
 * 
+
+def overlap(intvl, query):  # returns an overlapping interval [left-, right-end].
+  ol_intvl = max(intvl[0], query[0]), min(intvl[1], query[1])
+  return ol_intvl if ol_intvl[0] <= ol_intvl[1] else None
