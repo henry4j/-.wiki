@@ -372,6 +372,33 @@ class Deck:
 cards = sorted(Deck(9).cards())
 ```
 
+```
+class LRUCache:
+  def __init__(self, capacity=1):
+    self.capacity, self.dmap = capacity, {}
+    self.head = self.tail = None
+  def __setitem__(self, k, v):
+  def __getitem__(self, k):
+  def append(self, node):  # wires up 4 links.
+    node.next, node.prev = None, self.tail
+    if self.tail:
+      self.tail.next, self.tail = node, node
+    else:  # was empty.
+      self.head = self.tail = node
+  def pop(self, node) -> DNode:  # wires up 2, 3, or 4 links
+    if node.prev:
+      node.prev.next = node.next
+    else:  # was head.
+      self.head = self.head.next
+      self.head.prev = None
+    if node.next:
+      node.next.prev = node.prev
+    else:  # was tail.
+      self.tail = self.tail.prev
+      self.tail.next = None
+    return node
+```
+
 ```python
 def insert_interval(L, new_intvl):
   start = max(0, bisect.bisect_right(L, new_intvl.l_end, key=lambda i: i.l_end)-1)
