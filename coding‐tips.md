@@ -2,4 +2,5 @@
 * color_vertex: minimal # of meeting time slots.
 * find_cycles: directed: w not in exited, un-directed: w != parent
 * topological_sort: yield EXIT, v0 makes a stack of dependencies.
+* flood-fill: q = deque([(r, c)]); for c in range(west, east+1): ...
 * 
