@@ -372,13 +372,13 @@ class Deck:
 cards = sorted(Deck(9).cards())
 ```
 
-```
+```python
 class LRUCache:
   def __init__(self, capacity=1):
     self.capacity, self.dmap = capacity, {}
     self.head = self.tail = None
-  def __setitem__(self, k, v):
-  def __getitem__(self, k):
+  def __setitem__(self, k, v): ...
+  def __getitem__(self, k): ...
   def append(self, node):  # wires up 4 links.
     node.next, node.prev = None, self.tail
     if self.tail:
