@@ -7,6 +7,7 @@
 * topological_sort: yield EXIT, v0 makes a stack of dependencies.
 * flood-fill: for rd, rc in directions: stack.append((r +rd, c +cd))
 * search_kd: heappush(heap, (-sq_distance(tree.point, query), tree.data))
+* LRU cache: `def pop(self, node) -> DNode`, `def append(self, node)`.
 
 ---
 
