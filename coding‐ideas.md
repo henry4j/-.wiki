@@ -6,6 +6,7 @@
 * find_cycles: directed: w not in exited, un-directed: w != parent
 * topological_sort: yield EXIT, v0 makes a stack of dependencies.
 * flood-fill: for rd, rc in directions: stack.append((r +rd, c +cd))
+* search_btree(tree, query, fill_value=BTree(-1))  # uses preorder(tree)
 * search_kd: heappush(heap, (-sq_distance(tree.point, query), tree.data))
 * LRU cache: `def pop(self, node) -> DNode` (was head, was tail), `def append(self, node)` (was empty).
 
@@ -76,6 +77,16 @@ def bfs(tree_in, fill_tree=BTree(-1)):
   it2 = tee(proc())
   max_d = max(d for d, t in it2[1]) if fill_tree else -1
   yield from (t for d, t in it2[0] if d != max_d)
+```
+
+```python
+def preorder(tree, fill_tree=None):
+  if tree:
+    yield tree
+    yield from preorder(tree.left, fill_tree)
+    yield from preorder(tree.right, fill_tree)
+  elif fill_tree:
+    yield fill_tree
 ```
 
 ```python
