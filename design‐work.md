@@ -35,4 +35,8 @@ Rate Limiter Service Design
 * Data store with redundancy, primary, and replicas: us-central1, europe-west4 (NL), asia-east1 (TW).
   * Weak, eventual consistency sounds good; Asynchronous replication sounds good.
 * Prometheus (logs, metrics), Grafana (visualize), OpenTelemetry (profiling), Monitor, Alerts, PagerDuty.
+
+Auto-scale & Health checks: from control plane
+* Liveness to restart unhealthy instances.
+* Readiness to direct traffic to healthy ones.
 ```
