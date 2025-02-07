@@ -396,4 +396,12 @@ class ITree:  # an itree has _max, besides an interval, and data.
   def __init__(self, intvl, left=None, right=None, data=None):
     self._max = max(chain([intvl[1]], (c._max for c in (left, right) if c)))
     self.intvl, self.left, self.right, self.data = intvl, left, right, data
+
+  def __getitem__(self, intvl):
+    if overlap(self.intvl, intvl):
+      yield self
+    if self.left and intvl[0] <= self.left._max:
+      yield from self.left[intvl]
+    if self.right and intvl[1] >= self.right.intvl[0]:
+      yield from self.right[intvl]
 ```
