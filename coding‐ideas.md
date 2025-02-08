@@ -286,17 +286,31 @@ def evaluate_postfix(q):  # consumes a rpn Q: reverse polish notation.
 ```
 
 ```python
+def fnmatch(t, p):  # LC 44: Match a wildcard pattern with "?", and "*".
+  if not p:  # base cases
+    return not t
+  if p[0] == "*":  # recursive cases
+    cases = fnmatch(t, p[1:]), t and fnmatch(t[1:], p),
+    return any(cases)
+  return match1(t, p, "?") and fnmatch(t[1:], p[1:])
+
 def rematch(t, p):  # LC 10: Match a regular expression with ".", "*", "?", "+".
   if not p:  # base cases
     return not t
   if len(p)>1 and p[1] == "+":  # recursive cases
     return match1(t, p) and rematch(t, p[:1] + "*" + p[2:])
   if len(p)>1 and p[1] in {"*", "?"}:
-    p_matched = p if p[1] == "*" else p[2:]
-    cases = rematch(t, p[2:]), match1(t, p, ".") and rematch(t[1:], p_matched),
+    cases = rematch(t, p[2:]), \
+            match1(t, p, ".") and rematch(t[1:], p if p[1] == "*" else p[2:]),
     return any(cases)
   return match1(t, p, ".") and rematch(t[1:], p[1:])
 
+def match1(t, p, any_char="."):
+  return p and t and p[0] in {t[0], any_char}
+
+assert rematch("bccd;wx_y__z", "a*b*c*d;w.*x.*y.*z")
+assert rematch("bccd;wx_y__z", "a?b+c+d;w.?x.?y.?.?z")
+assert all(fnmatch("xyz", p) for p in ("x*", "x*z", "*z"))
 def fnmatch(t, p):  # LC 44: Match a wildcard pattern with "?", and "*".
   if not p:  # base cases
     return not t
