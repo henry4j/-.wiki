@@ -307,22 +307,6 @@ def rematch(t, p):  # LC 10: Match a regular expression with ".", "*", "?", "+".
 
 def match1(t, p, any_char="."):
   return p and t and p[0] in {t[0], any_char}
-
-assert rematch("bccd;wx_y__z", "a*b*c*d;w.*x.*y.*z")
-assert rematch("bccd;wx_y__z", "a?b+c+d;w.?x.?y.?.?z")
-assert all(fnmatch("xyz", p) for p in ("x*", "x*z", "*z"))
-def fnmatch(t, p):  # LC 44: Match a wildcard pattern with "?", and "*".
-  if not p:  # base cases
-    return not t
-  if p[0] == "*":  # recursive cases
-    return t and fnmatch(t[1:], p) or fnmatch(t, p[1:])
-  return t and match1(t, p, "?") and fnmatch(t[1:], p[1:])
-
-def match1(t, p, any_char="."):
-  return p and t and p[0] in {t[0], any_char}
-
-assert rematch("bccdwxpyqqz", "a*b*c*dw.*x.*y.*z")
-assert all(fnmatch("xyz", p) for p in ("x*", "x*z", "*z"))
 ```
 
 ```python
