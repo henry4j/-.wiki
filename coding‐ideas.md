@@ -253,27 +253,27 @@ assert alien(["w", "x", "w"]) is None
 op_prec = {"*": 1, "/": 1, "+": 2, "-": 2, "(": 3}  # precedence
 
 def produce_postfix(infix):  # produces a postfix, rpn, reverse polish notation.
-  q, op_stack, digits = [], [], deque()
-  flush_q = lambda d: (n := len(d)) and q.append("".join(d.popleft() for _ in range(n)))
+  q, op_stack, digits = [], [], []
   for e in infix:
+    if not e.isdigit() and digits:
+      yield "".join(digits)
+      digits.clear()
     if e.isdigit():
       digits.append(e)
-    else:
-      flush_q(digits)
-      match e:
-        case "(":
-          op_stack.append(e)
-        case ")":
-          while (op := op_stack.pop()) != "(":
-            q.append(op)
-        case _ if e in op_prec:
-          while op_stack and op_prec[op_stack[-1]] <= op_prec[e]:
-            q.append(op_stack.pop())
-          op_stack.append(e)
-  flush_q(digits)
-  while op_stack:
-    q.append(op_stack.pop())
-  return q
+    elif e == "(":
+      op_stack.append(e)
+    elif e == ")":
+      while op_stack and op_stack[-1] != "(":
+        yield op_stack.pop()
+      op_stack.pop()  # Remove "("
+    elif e in op_prec:
+      while op_stack and op_prec.get(op_stack[-1], float('-inf')) <= op_prec[e]:
+        yield op_stack.pop()
+      op_stack.append(e)
+
+  if digits:
+    yield "".join(digits)
+  yield from reversed(op_stack)
 
 def evaluate_postfix(q):  # consumes a rpn Q: reverse polish notation.
   op_stack = []
