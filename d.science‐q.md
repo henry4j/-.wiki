@@ -1,8 +1,12 @@
 [Data Scientist Interview Guide](https://datalemur.com/blog/microsoft-data-science-interview), [100 Qs](https://g.co/gemini/share/21cc11aef09b) for Frequentist and Bayesian
 
+---
+
 Think of cross-entropy as the "cost" of the model's mistakes, and perplexity as the "effective number of choices" the model is struggling with. For example:
 * If perplexity is 2, the model is as confused as if it were choosing between 2 equally likely options.
 * If perplexity is 1, the model is perfectly confident and always correct.
+
+---
 
 * Model debugging process? missing values, outliers, scaling, encoding, embedding, feature importance, learning curve, cross-validation, wins & losses.
   * Missing values: reasonable default, delete rows/columns, impute (statistical measure, machine-learned measure), add presence flags. 
