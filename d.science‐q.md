@@ -2,7 +2,7 @@
 
 ---
 
-Think of cross-entropy as the "cost" of the model's mistakes, and perplexity as the "effective number of choices" the model is struggling with. perplexity = 2<super>cross-entropy</super> For example:
+Think of cross-entropy as the "cost" of the model's mistakes, and perplexity as the "effective number of choices" the model is struggling with. perplexity = 2<sup>cross-entropy</sup> For example:
 * If perplexity is 2, the model is as confused as if it were choosing between 2 equally likely options.
 * If perplexity is 1, the model is perfectly confident and always correct.
 
