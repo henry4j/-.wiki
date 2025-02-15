@@ -1,3 +1,4 @@
+* https://g.co/gemini/share/a5136bba5351
 * https://datasciencedojo.com/blog/transformer-models-types-their-uses/
 * https://vitalflux.com/transformer-architecture-types-explained-with-examples/
 * https://towardsdatascience.com/bert-3d1bf880386a/
