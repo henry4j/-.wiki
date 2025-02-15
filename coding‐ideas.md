@@ -286,27 +286,25 @@ def evaluate_postfix(q):  # consumes a rpn Q: reverse polish notation.
 ```
 
 ```python
-def fnmatch(t, p):  # LC 44: Match a wildcard pattern with "?", and "*".
+def fnmatch(p, t):  # LC 44: Match a wildcard pattern with "?", and "*".
   if not p:  # base cases
     return not t
+  match1 = bool(t) and p[0] in {t[0], "?"}
   if p[0] == "*":  # recursive cases
-    cases = fnmatch(t, p[1:]), t and fnmatch(t[1:], p),
-    return any(cases)
-  return match1(t, p, "?") and fnmatch(t[1:], p[1:])
+    return fnmatch(p[1:], t) or t and fnmatch(p, t[1:]),
+  return match1 and fnmatch(p[1:], t[1:])
 
-def rematch(t, p):  # LC 10: Match a regular expression with ".", "*", "?", "+".
-  if not p:  # base cases
+def rematch(p, t):
+  if not p:
     return not t
-  if len(p)>1 and p[1] == "+":  # recursive cases
-    return match1(t, p) and rematch(t, p[:1] + "*" + p[2:])
+  match1 = bool(t) and p[0] in {t[0], "."}
+  if len(p)>1 and p[1] == "+":
+    return match1 and rematch(p[0] + "*" + p[2:], t)
   if len(p)>1 and p[1] in {"*", "?"}:
-    cases = rematch(t, p[2:]), \
-            match1(t, p, ".") and rematch(t[1:], p if p[1] == "*" else p[2:]),
-    return any(cases)
-  return match1(t, p, ".") and rematch(t[1:], p[1:])
-
-def match1(t, p, any_char="."):
-  return p and t and p[0] in {t[0], any_char}
+    p_after_match = p if p[1] == "*" else p[2:]
+    return rematch(p[2:], t) or \
+           (match1 and rematch(p_after_match, t[1:]))
+  return match1 and rematch(p[1:], t[1:])
 ```
 
 ```python
