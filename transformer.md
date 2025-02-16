@@ -1,5 +1,7 @@
 * https://g.co/gemini/share/a5136bba5351
 
+---
+
 * https://datasciencedojo.com/blog/transformer-models-types-their-uses/
 
 Transformer | Usecase
