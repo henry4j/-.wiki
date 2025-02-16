@@ -2,7 +2,7 @@
 
 * https://datasciencedojo.com/blog/transformer-models-types-their-uses/
 
-Transformers | Usecase
+Transformer | Usecase
 --- | ---
 Encoder-only | encode input sequence for classification and analysis tasks, e.g., extractive question answering.
 Decoder-only | generate text iteratively using self-attention, e.g., extractive summarization
