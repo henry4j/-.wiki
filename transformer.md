@@ -15,5 +15,5 @@ Decoder-only | generate text iteratively using self-attention, e.g., extractive 
 Encoder-decoder | convert input sequences to meaningful output sequences, e.g., abstractive summarization, generative question answering
 
 * [How BERT constructs state-of-the-art embeddings](https://towardsdatascience.com/bert-3d1bf880386a/)
-* https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html
+* [Pretraining with Transformers](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html)
 * https://aman.ai/primers/ai/encoder-vs-decoder-models/
