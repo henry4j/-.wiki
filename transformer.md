@@ -2,6 +2,10 @@
 
 ---
 
+* GPT in 60 Lines of NumPy](https://jaykmody.com/blog/gpt-from-scratch)
+
+---
+
 * [Large-Scale Pretraining with Transformers](https://d2l.ai/chapter_attention-mechanisms-and-transformers/large-pretraining-transformers.html)
   * BERT has a bidirectional self-attention.
   * GPT has a unidirectional self-attention (causal, masked SA).
