@@ -1,4 +1,4 @@
-* [Distilled AI](https://aman.ai/primers/ai/), [Transformer](https://aman.ai/primers/ai/transformers/), [Encoder-Decoder Models](https://aman.ai/primers/ai/encoder-vs-decoder-models/), [GPT in 60 Lines of NumPy](https://jaykmody.com/blog/gpt-from-scratch)
+* [Distilled AI](https://aman.ai/primers/ai/), [Transformer](https://aman.ai/primers/ai/transformers/), [Encoder-Decoder](https://aman.ai/primers/ai/encoder-vs-decoder-models/), [GPT in 60 Lines of NumPy](https://jaykmody.com/blog/gpt-from-scratch)
 
 ---
 
