@@ -1,5 +1,6 @@
 * https://g.co/gemini/share/a5136bba5351
 * https://amatria.in/blog/transformer-models-an-introduction-and-catalog-2d1e9039f376/
+* https://www.marktechpost.com/2023/01/24/what-are-transformers-concept-and-applications-explained/
 
 ---
 
