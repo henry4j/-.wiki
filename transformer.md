@@ -2,6 +2,16 @@
   * BERT has a bidirectional self-attention.
   * GPT has a unidirectional self-attention (causal, masked SA).
 
+| Model         | Parameters | Bytes (FP32) |
+| ------------- | ----------:| ------------:|
+| BERT-Base     | 110M       | ~440 MB      |
+| BERT-Large    | 340M       | ~1.36 GB     |
+| DistilBERT    | 66M        | ~264 MB      |
+| RoBERTa-Base  | 125M       | ~500 MB      |
+| RoBERTa-Large | 355M       | ~1.42 GB     |
+| ALBERT-Base   | 12M        | ~48 MB       |
+| ALBERT-Large  | 18M        | ~72 MB       |
+
 ---
 
 * https://g.co/gemini/share/a5136bba5351
