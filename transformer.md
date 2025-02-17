@@ -1,4 +1,4 @@
-* https://aman.ai/primers/ai/, [Transformer](https://aman.ai/primers/ai/transformers/), https://aman.ai/primers/ai/encoder-vs-decoder-models/
+* https://aman.ai/primers/ai/, [Transformer](https://aman.ai/primers/ai/transformers/), [Encoder-Decoder Models](https://aman.ai/primers/ai/encoder-vs-decoder-models/)
 
 ---
 
