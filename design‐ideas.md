@@ -21,7 +21,7 @@ Rate Limiter Service Design -- are i missing crucial design points?
 * LT: p99 1,000ms, 99.9% availability.
 * BE: p99 3,000ms, 99% availability.
 
-1c) Capacity, scale estimate
+1c) Capacity, scale estimate, DAU, RPS, ...
 * Rules of thumb:
   * Redis: 1M RPS, p50: 1ms, p99 10ms, 500M RPS/cluster.
   * Amazon RDS. p50: 10ms, p99 100ms.
