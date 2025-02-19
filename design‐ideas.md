@@ -7,9 +7,9 @@
 
 ---
 
-Rate Limiter Service Design
+Rate Limiter Service Design -- are i missing crucial design points?
 
-1a) Core features and non-functional requirements
+1a) Core features (in priority order) and non-functional requirements
 * BE CRUDL rate limit resources: API calls, user actions, resources, ...
 * LT CRUDL rate limit policies: 
   * token bucket (burst-friendly), leaky bucket (smooth control), sliding window (precise, fair control), or fixed windows.
