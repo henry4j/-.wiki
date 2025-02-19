@@ -39,7 +39,8 @@ Rate Limiter Service Design -- are i missing crucial design points?
 
 3a) Design Deep Dives
 * Scaling and HA options (bottlenecks, fault-tolerance)
-  * Should handle increased demand without a steep rise in latency or response time.
+  * Should handle increased demand without a steep rise in response time.
+  * Bottlenecks? high-latency operations, or centralized components. 
   * shard-ing, redundancy, regional partitions, paginate?
 * Flows: RL flow questions, ...
 
