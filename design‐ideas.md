@@ -41,6 +41,7 @@ Rate Limiter Service Design -- are i missing crucial design points?
 * Scaling and HA options (bottlenecks, fault-tolerance)
   * shard-ing, redundancy, regional partitions, paginate?
 * Flows: RL flow questions, ...
+* A scalable system handles increased demand without a steep rise in latency.
 
 4a) Cross-cutting Concerns: Privacy, Security
 * Data store with redundancy, primary, and replicas: us-central1, europe-west4 (NL), asia-east1 (TW).
