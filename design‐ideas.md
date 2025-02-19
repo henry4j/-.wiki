@@ -1,4 +1,4 @@
-[Design Steps](http://youtu.be/i7twT3x5yv8)
+[Design Steps](http://youtu.be/i7twT3x5yv8) | 
 
 ---
 
@@ -42,7 +42,7 @@ Rate Limiter Service Design -- are i missing crucial design points?
   * shard-ing, redundancy, regional partitions, paginate?
 * Flows: RL flow questions, ...
 
-4a) Cross-cutting Concerns
+4a) Cross-cutting Concerns: Privacy, Security
 * Data store with redundancy, primary, and replicas: us-central1, europe-west4 (NL), asia-east1 (TW).
   * Weak, eventual consistency sounds good; Asynchronous replication sounds good.
 * Prometheus (logs, metrics), Grafana (visualize), OpenTelemetry (profiling), Monitor, Alerts, PagerDuty.
