@@ -26,7 +26,7 @@ Rate Limiter Service Design -- are i missing crucial design points?
   * Redis: 1M RPS, p50: 1ms, p99 10ms, 500M RPS/cluster.
   * Amazon RDS. p50: 10ms, p99 100ms.
 
-2a) High-level Design
+2a) High-level Design -- not gRPC, not websocket.
 * REST api: /v1/rl-policies/1, /v1/rl-resources/1, /v1/r1-control:enforce.
 * Diagram: ELB - API G/W - ILB - RL service - RDB & Redis data stores.
 * Data models
