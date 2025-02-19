@@ -1,4 +1,4 @@
-[Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](youtu.be/EWS_CIxttVw) | 
+[Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | 
 
 ---
 
