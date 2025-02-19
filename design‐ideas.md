@@ -29,7 +29,7 @@ Rate Limiter Service Design -- are i missing crucial design points?
 2a) High-level Design -- not gRPC, not websocket.
 * REST api: /v1/rl-policies/1, /v1/rl-resources/1, /v1/r1-control:enforce.
 * Diagram: ELB - API G/W - ILB - RL service - RDB & Redis data stores.
-* Data models
+* Data models: SQL, noSQL, and indices
   * Policies: {id, name, resource_id, algorithm, limit, period}
   * Resources: {id, name, resource_uri}
   * Rate limit counters: redis key value store, ...
