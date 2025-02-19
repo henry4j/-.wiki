@@ -43,6 +43,7 @@ Rate Limiter Service Design -- are i missing crucial design points?
   * Bottlenecks? centralized components (a single DB)? long-running, high-latency operations?
   * shard-ing, redundancy, regional partitions, paginate,
   * stateless (to say, externalize states to Redis), loose-coupling (over dependencies), asynchronous proc (complexity cost: exception handling, debugging).
+   * LB, cache, CDN, shard-ing, 
 * Flows: RL flow questions, ...
 
 4a) Cross-cutting Concerns: Privacy, Security
