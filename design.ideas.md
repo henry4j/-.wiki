@@ -94,17 +94,6 @@ Redis leaderboard on 1.5TiB RAM; p50, and p99
 
 ---
 
-[Payment service](https://newsletter.pragmaticengineer.com/p/designing-a-payment-system) on top of compliance checks such as anti-money laundering, combating financing terrorism (AML/CFT)
-
-/v1/payments, payment: {checkout_id, buyer_id, PSP-specific token, payment_order_id..., done}, a payment order each seller.
-* payment order: {payment_order_id, checkout_id, seller_id, amount, currency, status, wallet_done, ledger_done}
-  * payment order has a global id (idempotency key) helps dedupe requests, has status {undone, in-flight, success, failed}. 
-* Reconciliation: machine or human corrects discrepancies -- internal ledger and wallet, and PSP's settlement file.
-* PSP tracks payment delays and status updates on its own, and calls the webhooks when the payment process is completed. 
-* For greater reliability, let **retry** and **dead letter** queues keep transient, retryable errors and repeated errors.
-
----
-
 Proximity Service https://www.youtube.com/watch?v=M4lR_Va97cQ
 
 1. Core-features and non-functional requirements
@@ -221,6 +210,17 @@ Payment flow
 * Failed, mark it canceled. Get available_qty reverted.
 * Redis key expired, (same as failed).
 * Successful, and redis key expired, racy conditions. a) or b). 
+
+---
+
+[Payment service](https://newsletter.pragmaticengineer.com/p/designing-a-payment-system) on top of compliance checks such as anti-money laundering, combating financing terrorism (AML/CFT)
+
+/v1/payments, payment: {checkout_id, buyer_id, PSP-specific token, payment_order_id..., done}, a payment order each seller.
+* payment order: {payment_order_id, checkout_id, seller_id, amount, currency, status, wallet_done, ledger_done}
+  * payment order has a global id (idempotency key) helps dedupe requests, has status {undone, in-flight, success, failed}. 
+* Reconciliation: machine or human corrects discrepancies -- internal ledger and wallet, and PSP's settlement file.
+* PSP tracks payment delays and status updates on its own, and calls the webhooks when the payment process is completed. 
+* For greater reliability, let **retry** and **dead letter** queues keep transient, retryable errors and repeated errors.
 
 ---
 
