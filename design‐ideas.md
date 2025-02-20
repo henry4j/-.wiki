@@ -5,10 +5,9 @@
 How to work around 3rd party dependencies
 * Retries with Exponential Backoff.
 * Circuit breaker: the circuit trips after a certain number of failures; the circuit half-opens after a time period allowing a limited number of requests, the circuit closes, when successful.
-* Secondary 3rd party service
-* Serving locally with degraded experience.
+* Fallback: a. Secondary 3rd party service. b. Serving locally with degraded experience.
 * Monitors and alerts: p99 latency and 99.99% availability (500 status code ratio).
-  * Utility score? Word error rate (WER: substitutions + deletions + insertions divided by number of words)?
+* Quality metrics: Utility score? Word error rate (WER: substitutions + deletions + insertions divided by number of words)?
 
 ---
 
