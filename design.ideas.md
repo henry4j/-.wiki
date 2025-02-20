@@ -189,7 +189,7 @@ Capacity / Scale estimate / Request rate: 50M rooms, 0.5M properties, 100M guest
 
 ---
 
-###### http://youtu.be/m67Mjbx6DMY
+#### Booking.com System Design http://youtu.be/m67Mjbx6DMY
 
 Design in scope: Core features / functional requirements
 * CRUDL properties, rooms of a type in availability and rates.
@@ -199,8 +199,6 @@ Design in scope: Core features / functional requirements
 
 Non-functional: Latency, Availability, Consistency, Freshness.
 * Capacity, scale estimate: nn DAU, nn bookings, nn properties/rooms.
-
----
 
 High-level Design Diagram
 * REST api: /v1/hotels, /v1/hotels/1/room_types, /v1/hotels/1/rooms, /v1/search, /v1/bookings
