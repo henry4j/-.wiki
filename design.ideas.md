@@ -151,44 +151,17 @@ Behind LB - envoy g/w
 
 ---
 
-1. Core features and non-functional requirements (latency-sensitive, -tolerant, best-effort).
-
-* BE CRUDL properties, rooms, and optional facilities (P2).
-* LS CRUDL hosts and guests.
-* LS CRUDL bookings.
-* LT Search with filters (location, price, # guests, # beds) -- pagination (offset, cursor, token)
-
-SLO (service-level objective)
-* LS:   300ms p99 latency, 99.99% availability.
-* LT: 1,000ms p99 latency, 99.9% availability.
-* BE: 3,000ms p99 latency, 99% availability.
-
-Capacity / Scale estimate / Request rate: 50M rooms, 0.5M properties, 100M guests.
-
-2. High-level Design: REST api, RPC api, data models, diagram.
-
-* Create a property: API g/w (authn, authz, log) | Property svc | Property storage {block/SQL, object/S3} -- CDN {edges in PoPs}.
-* Search a property: ...
-
-3. Deep Details
-
-* Write-heavy property svc: Async. processing / Karfa vs. LSTM tree-based DB / Cassandra.
-* Read-heavy booking svc: Redis, or memcached.
-* Read-heavy booking mgnt svc: Redis, or memcached.
-* Redundancy/failover: multi-primary and replicas in regions, us-central1, europe-west4 (NL), asia-east1 (TW).
-* Database tune-up: (composite) indices. range- and hash-based sharding.
-* Fault-tolerant inventory: ...
-* Stateless, or stateful? Should you externalize a state to a session in distributed Redis?
-
----
-
 #### Booking.com System Design http://youtu.be/m67Mjbx6DMY
 
 Design in scope: Core features / functional requirements
-* CRUDL properties, rooms of a type in availability and rates.
-* Search hotels and rooms of filters (location, beds, rates, dates).
-* CRUDL, or cancel bookings (upcoming, and inactive, past bookings).
-* Notifications of important events: reserved, confirmed, cancelled.
+
+1. Core features and non-functional requirements (latency-sensitive, -tolerant, best-effort).
+
+* BE CRUDL properties with rooms (availability, rates), and optional facilities (P2).
+* LS CRUDL hosts and guests.
+* LS CRUDL bookings -- upcoming, inactive, past bookings.
+* LT Search with filters (location, dates, rates, # guests, # beds) -- pagination (offset, cursor, token)
+* LT Notifications of important events: reserved, confirmed, cancelled.
 
 Non-functional: Latency, Availability, Consistency, Freshness.
 * Capacity, scale estimate: nn DAU, nn bookings, nn properties/rooms.
