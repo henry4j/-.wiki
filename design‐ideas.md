@@ -25,7 +25,6 @@ Design? Are you missing any crucial design points?
 1c) Scale/capacity/peak RPS estimates: DAU, ...
 
 2. High level Design
-
 * APIs: R. oriented REST, F. oriented RPC, ...
   * /v1/re-items/1, /v1/re-policies/1, /v1/re-control:check.
 * High-level System diagram: RDB & Redis data stores.
@@ -35,13 +34,11 @@ Design? Are you missing any crucial design points?
   * Rates: Redis to tokens, buckets, windows, ...
 
 3. Detailed Design -- bottlenecks? fault-tolerance?
-
 * Scaling & HA options: redundancy? regional partition? shards? paginate? centralized DB?  
   high-latency ops? stateless (can externalize states)? loose-coupled (for dependencies)?  
   async. ops (complexity cost: exception handling, debugging)? cache (cdn)?
 
 4. Cross-cutting Concerns? privacy, security
-
 * System metrics: Prometheus, Grafana, O. Telemetry
 * Real-time events: Flink, alerts & monitors
 * Spark data and ML pipelines
