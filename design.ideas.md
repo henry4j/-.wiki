@@ -220,7 +220,7 @@ High-level Design Diagram
 
 ---
 
-###### [Booking.com System Design](http://youtu.be/YyOXt2MEkv4) 
+##### [Booking.com System Design](http://youtu.be/YyOXt2MEkv4) 
 
 Functional requirements for a rental property booking system
 * List a property, edit property details (room, price, images), and manage bookings.
