@@ -47,13 +47,15 @@ Design? Are you missing any crucial design points?
 
 3. Detailed Design -- bottlenecks? fault-tolerance?
 
-* Scaling & HA options: redundancy? regional partition? shards? paginate? centralized DB? high-latency ops? stateless (externalize states to Redis)? loose-coupling (over dependencies)? async. ops (complexity cost: exception handling, debugging)? CDN? cache?
+* Scaling & HA options: redundancy? regional partition? shards? paginate? centralized DB?  
+  high-latency ops? stateless (can externalize states)? loose-coupled (for dependencies)?  
+  async. ops (complexity cost: exception handling, debugging)? cache (cdn)?
 
 4. Cross-cutting Concerns? privacy, security
 
 * System metrics: Prometheus, Grafana, O. Telemetry
 * Real-time events: Flink, alerts & monitors
-* Data and ML pipelines
+* Spark data and ML pipelines
 
 ----------------------------------------------------
 Rules of thumb
