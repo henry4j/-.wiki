@@ -1,4 +1,10 @@
-[Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | [Scale Probs.](http://youtu.be/BTjxUS_PylA) | [LSTM](http://youtu.be/I6jB0nM9SKU) | [Pagination](http://youtu.be/14K_a2kKTxU) | [API styles](http://youtu.be/4vLxWqE94l4) | [noSQL?](http://youtu.be/kkeFE6iRfMM) | [Proximity S.](http://youtu.be/M4lR_Va97cQ) | [Webhooks](http://youtu.be/x_jjhcDrISk) | [Kafka](http://youtu.be/-RDyEFvnTXI) -- Design questions: [AirBnb](https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview), [msft](https://www.reddit.com/r/leetcode/comments/1e3ca3q/microsoft_senior_swe_interview_experience_with/)
+[Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | [Scale Probs.](http://youtu.be/BTjxUS_PylA) | [LSTM](http://youtu.be/I6jB0nM9SKU) | [Pagination](http://youtu.be/14K_a2kKTxU) | [API styles](http://youtu.be/4vLxWqE94l4) | [noSQL?](http://youtu.be/kkeFE6iRfMM) | [Proximity S.](http://youtu.be/M4lR_Va97cQ) | [Webhooks](http://youtu.be/x_jjhcDrISk) | [Kafka](http://youtu.be/-RDyEFvnTXI) -- Design questions: [AirBnb](https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview), [Msft](https://www.geeksforgeeks.org/microsoft-system-design-interview-questions/)
+
+---
+
+* [Netflix](https://youtu.be/Uu32ggF-DWg): ELB, ILB, CDN, storage (block, object, file system), ABR streaming, p13n, container orchestration, autoscale, monitoring, alerting, authentication, authorization, cache & session management, event streaming, A/B test & experiment framework, resilience & fault-toleranace, analysis & reporting, geo-replication, dev-ops.
+* [Spark (driver, executor)](https://youtu.be/v_uodKAywXA): transformations (map, flatMap, filter), actions (reduce, collect, count, first, take),
+* [Kafka usecases](https://youtu.be/Ajz6dBp_EB4): Log analysis, ML pipelines, Monitoring/alerting, Change data capture, Migration.
 
 ---
 
@@ -8,14 +14,6 @@ How to work around 3rd party dependencies
 * Fallback: a. Secondary 3rd party service. b. Serving locally with degraded experience.
 * Monitors and alerts: p99 latency and 99.99% availability (500 status code ratio).
 * Quality metrics: Utility score? Word error rate (WER: substitutions + deletions + insertions divided by number of words)?
-
----
-
-* 
-* https://www.geeksforgeeks.org/microsoft-system-design-interview-questions/
-* [Netflix](https://youtu.be/Uu32ggF-DWg): ELB, ILB, CDN, storage (block, object, file system), ABR streaming, p13n, container orchestration, autoscale, monitoring, alerting, authentication, authorization, cache & session management, event streaming, A/B test & experiment framework, resilience & fault-toleranace, analysis & reporting, geo-replication, dev-ops.
-* [Spark (driver, executor)](https://youtu.be/v_uodKAywXA): transformations (map, flatMap, filter), actions (reduce, collect, count, first, take),
-* [Kafka usecases](https://youtu.be/Ajz6dBp_EB4): Log analysis, ML pipelines, Monitoring/alerting, Change data capture, Migration.
 
 ---
 
