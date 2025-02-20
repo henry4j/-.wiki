@@ -26,7 +26,7 @@ Proximity Service http://youtu.be/M4lR_Va97cQ
 Behind LB - envoy g/w 
 * search svc - db.
 * business svc - cache - db.
-* search svc - read-heavy, no-write requests, stateless, 20 QPS, ...
+* search svc - read-heavy, stateless, 20 QPS, ...
 * business svc - read-heavy, occassional writes, cache-friendly, 
 
 3. Deep Dive
