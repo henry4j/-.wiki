@@ -1,4 +1,4 @@
-[Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | [LSTM](http://youtu.be/I6jB0nM9SKU)
+[Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | [LSTM](http://youtu.be/I6jB0nM9SKU) | [Pagination](http://youtu.be/14K_a2kKTxU) | [Scale Problems](http://youtu.be/BTjxUS_PylA)
 
 ---
 
