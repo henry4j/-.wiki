@@ -218,24 +218,16 @@ High-level Design Diagram
 
 ---
 
-Design Deep Dive and Options
+###### [Booking.com System Design](http://youtu.be/YyOXt2MEkv4) 
 
----
-
-Wrap-up
-
-
-
-###### http://youtu.be/YyOXt2MEkv4
-
-Functional requrements for a rental property booking system
+Functional requirements for a rental property booking system
 * List a property, edit property details, and manage bookings.
   * Automated messaging (welcome, reminder, check-in/check-out).
   * Messaging between guests and property owners.
   * Payments, wallets, property reviews, **analytics**, etc.
 * Search and book a property given filters, and manage bookings.
 
-Non-functional requirements: Latency, Availability, Consistency.
+Non-functional requirements: Latency, Availability, Consistency, Freshness.
 
 Capacity: 500k hotels, 10m rooms, 20 rooms/hotel, and max 7.5k room/hotel.
 
