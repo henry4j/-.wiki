@@ -1,6 +1,6 @@
 [Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | [Scale Probs.](http://youtu.be/BTjxUS_PylA) | [LSTM](http://youtu.be/I6jB0nM9SKU) | [Pagination](http://youtu.be/14K_a2kKTxU) | [API styles](http://youtu.be/4vLxWqE94l4) | [noSQL?](http://youtu.be/kkeFE6iRfMM) | [Proximity S.](http://youtu.be/M4lR_Va97cQ) | [Webhooks](http://youtu.be/x_jjhcDrISk) | [Kafka](http://youtu.be/-RDyEFvnTXI) -- Design questions: [AirBnb](https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview), [Msft](https://www.geeksforgeeks.org/microsoft-system-design-interview-questions/)
 
-* [Kafka usecases](https://youtu.be/Ajz6dBp_EB4): Log analysis, ML pipelines, Monitoring/alerting, Change data capture, Migration.
+* [Kafka](http://youtu.be/Ajz6dBp_EB4): Consumer groups, Brokers, Log analysis, ML pipelines, Monitoring/alerting, Change data capture, Migration.
 * [Spark (driver, executor)](https://youtu.be/v_uodKAywXA): transformations (map, flatMap, filter), actions (reduce, collect, count, first, take).
 * [CDN](http://youtu.be/RI9np1LWzqw) – edge servers at PoP (point of presence); DNS-based routing or anycast (same ip); transform JS and images.
 
