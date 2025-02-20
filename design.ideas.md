@@ -269,8 +269,9 @@ Payment
 
 ---
 
-* https://leetcode.com/discuss/interview-question/1352118/airbnb-system-design-round-airbnb-wallet
-* https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview
+Misc.
+
+* [AirBnB design questions](https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview)
 
 ---
 
