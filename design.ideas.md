@@ -8,7 +8,7 @@ How to work around 3rd party dependencies
 * Secondary 3rd party service
 * Serving locally with degraded experience.
 * Monitors and alerts: p99 latency and 99.99% availability (500 status code ratio).
-  * Word error rate (WER) = (substitutions + deletions + insertions) / number of words.
+  * Utility score? Word error rate (WER: substitutions + deletions + insertions divided by number of words)?
 
 ---
 
