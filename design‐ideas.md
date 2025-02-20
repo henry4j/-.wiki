@@ -5,15 +5,6 @@
 * [Spark (driver, executor)](https://youtu.be/v_uodKAywXA): transformations (map, flatMap, filter), actions (reduce, collect, count, first, take).
 * [CDN](http://youtu.be/RI9np1LWzqw) – edge servers at PoP (point of presence); **DNS-based routing** returns an IP, or **anycast network (same ip)** directs the requests to the closest PoP; transform JS and images.
 
----
-
-How to work around 3rd party dependencies
-* Retries with exponential backoff.
-* Circuit breaker: the circuit trips after a certain number of failures; the circuit half-opens after a time period allowing a limited number of requests, the circuit closes, when successful.
-* Fallback: a. secondary 3rd party service. b. serving locally with degraded experience.
-* System monitors & alerts: p99 latency and 99.99% availability (500 status code ratio).
-  * Quality metrics: Utility score? Word error rate (WER: substitutions + deletions + insertions divided by # words)?
-
 ```
 Design? Are you missing any crucial design points?
 
@@ -91,6 +82,15 @@ for i=2, num_windows*2, 2 do
     redis.call('EXPIRE', curr_key, window)
 end
 return 0
+```
+
+```
+How to work around 3rd party dependencies
+* Retries with exponential backoff.
+* Circuit breaker: the circuit trips after a certain number of failures; the circuit half-opens after a time period allowing a limited number of requests, the circuit closes, when successful.
+* Fallback: a. secondary 3rd party service. b. serving locally with degraded experience.
+* System monitors & alerts: p99 latency and 99.99% availability (500 status code ratio).
+  * Quality metrics: Utility score? Word error rate (WER: substitutions + deletions + insertions divided by # words)?
 ```
 
 ---
