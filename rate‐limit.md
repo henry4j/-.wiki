@@ -1,6 +1,6 @@
+```
 Design? Are you missing any crucial design points?
 
-```
 1a) Core features & non-functional requirements
 
 * LT CRUDL resource items (api calls, actions), ...
@@ -38,9 +38,8 @@ Design? Are you missing any crucial design points?
 * System metrics: Prometheus, Grafana, O. Telemetry
 * Real-time events: Flink, alerts & monitors
 * Data and ML pipelines
-```
 
-```
+----------------------------------------------------
 Rules of thumb
 * Redis p50 <1ms, p99 <10ms, 1M RPS, 500 RPS/cluster
 * RDS and DynamoDB p50 <10ms, p99 <100ms
