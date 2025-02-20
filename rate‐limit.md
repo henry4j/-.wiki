@@ -3,14 +3,13 @@ Design? Are you missing any crucial design points?
 ```
 1a) Core features & non-functional requirements
 
-LT CRUDL resource items, api calls, actions, ...
-LT CRUDL policies
-Token bucket (burst-friendly)
-Leaky bucket (smooth-control)
-Sliding window (precise, fairness)
-LS rate limit enforcement
- HTTP 429 too many requests.
-LS search entities, and view an entity
+* LT CRUDL resource items (api calls, actions), ...
+* LT CRUDL policies
+  * Token bucket (burst-friendly)
+  * Leaky bucket (smooth-control)
+  * Sliding window (precise, fairness)
+* LS rate limit enforcement: HTTP 429 too many requests.
+* LT search and view items and policies.
 
 1b) Non-functional: Consistency, Freshness, Async Proc./Repl.
 
