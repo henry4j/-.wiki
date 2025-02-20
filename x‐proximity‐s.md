@@ -19,7 +19,7 @@ Proximity Service http://youtu.be/M4lR_Va97cQ
 
 2. High-level design diagram with APIs, data models.
 
-* /v1/search latitude, longitude, radius (5km, 3miles). {"count": 100, "business": [{"KFC", ...}, ...]}
+* /v1/search latitude, longitude, radius (5km, 3miles). {"count": 100, "businesses": [{"name": "KFC"}]}
 * /v1/businesses/1/reviews/2
 * businesses {PK id, address, city, state, country, latitude, longitude}
 * geospatial_index {location, business_id}
