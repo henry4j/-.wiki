@@ -29,14 +29,14 @@ Behind LB - envoy g/w
 * search svc - read-heavy, stateless, 20 QPS, ...
 * business svc - read-heavy, occassional writes, cache-friendly, 
 
-3. Deep Dive -- * db with redudancy, primary and replicas, us-central1, europe-west4 (NL), asia-east1 (TW).
+3. Deep Dive
+* db with redundancy (primary, replicas), us-central1, europe-west4 (NL), asia-east1 (TW).
   * weak, eventual consistency sounds good, asynchronous replication sounds good.
 * geospatial indexing -- geohash or quadtree
   * to avoid a table scan `SELECT * FROM business WHERE latitude BETWEEN ... AND longitude BETWEEEN ...`
   * geohash evenly divide the world into smaller grids; further divide dense business areas.
-* Boundary and pagination options
-  * let it fetch the current grid and 8 adjacent grids.
+  * let's fetch the current grid and 8 adjacent grids for boundary issues.
 
-4. Cross-cutting concerns. Scaling bottlenecks/hotspots.
+4. Cross-cutting concerns (observability, privacy, security).
 * api g/w: authn, authz, logging, caching, ...
 ```
