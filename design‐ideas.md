@@ -2,7 +2,7 @@
 
 * [Kafka](http://youtu.be/Ajz6dBp_EB4): Consumer groups, Brokers, Log analysis, Monitoring/alerting, Change data capture (CDC), Migration.
 * [Spark (driver, executor)](https://youtu.be/v_uodKAywXA): transformations (map, flatMap, filter), actions (reduce, collect, count, first, take).
-* [CDN](http://youtu.be/RI9np1LWzqw) – edge servers at PoP (point of presence); DNS-based routing or anycast (same ip); transform JS and images.
+* [CDN](http://youtu.be/RI9np1LWzqw) – edge servers at PoP (point of presence); DNS-based routing (ips returned by DNS) or anycast (same ip); transform JS and images.
 
 ---
 
