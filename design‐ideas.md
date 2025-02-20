@@ -14,50 +14,57 @@ How to work around 3rd party dependencies
 * Monitors and alerts: p99 latency and 99.99% availability (500 status code ratio).
 * Quality metrics: Utility score? Word error rate (WER: substitutions + deletions + insertions divided by number of words)?
 
----
+```
+Design? Are you missing any crucial design points?
 
-Rate Limiter Service Design -- are i missing crucial design points?
+1a) Core features & non-functional requirements
 
-1a) Core features (in priority order) and non-functional requirements
-* BE CRUDL rate limit resources: API calls, user actions, resources, ...
-* LT CRUDL rate limit policies: 
-  * token bucket (burst-friendly), leaky bucket (smooth control), sliding window (precise, fair control), or fixed windows.
-* LS rate limit enforcement -- HTTP 429 Too Many Requests
+* LT CRUDL resource items (api calls, actions), ...
+* LT CRUDL policies
+  * Token bucket (burst-friendly)
+  * Leaky bucket (smooth-control)
+  * Sliding window (precise, fairness)
+* LS rate limit enforcement: HTTP 429 too many requests.
+* LT search and view items and policies.
 
-1b) Non-functional: Latency, Availability, Consistency, Freshness.
-* Weak, eventual consistency, freshness, and asynchronous replication sound all good.
-* LS: p99 300ms, 99.99% availability.
-* LT: p99 1,000ms, 99.9% availability.
-* BE: p99 3,000ms, 99% availability.
+1b) Non-functional: Consistency, Freshness, ...
 
-1c) Capacity, scale estimate, DAU, RPS, ...
-* Rules of thumb:
-  * Redis: 1M RPS, p50: 1ms, p99 10ms, 500M RPS/cluster.
-  * Amazon RDS. p50: 10ms, p99 100ms.
+* Latency-sensitive (LS): p99 300ms, 99.99% availability
+* Latency-tolerant (LT): p99 1s, 99.9% availability
+* Best-effort (BE): p99 3s, 99% availability
 
-2a) High-level Design -- not gRPC, not websocket.
-* REST api: /v1/rl-policies/1, /v1/rl-policies:search, /v1/rl-resources/1, /v1/r1-control:enforce.
-* Diagram: ELB - API G/W - ILB - RL service - RDB & Redis data stores.
-* Data models: read-write ratio, SQL, noSQL, and indices
+1c) Scale/capacity estimate: DAU, RPS, ...
+
+2. High level Design
+
+* APIs: R. oriented REST, F. oriented RPC, ...
+  * /v1/rl-items/1, /v1/rl-policies/1, /v1/r1-control:check.
+* High-level System diagram: RDB & Redis data stores.
+* Data models (schemas): R-W ratio, (no)SQL, and indices
   * Policies: {id, name, resource_id, algorithm, limit, period}
-  * Resources: {id, name, resource_uri}
-  * Rate limit counters: redis key value store, ...
+  * Items: {id, name, resource_uri}
+  * Rates: Redis to tokens, buckets, windows, ...
 
-3a) Design Deep Dives
-* Scaling and HA options (bottlenecks, fault-tolerance)
-  * Should handle increased demand without a steep rise in response time.
-  * Bottlenecks? centralized components (a single DB)? long-running, high-latency operations?
-  * shard-ing, redundancy, regional partitions, paginate,
-  * stateless (to say, externalize states to Redis), loose-coupling (over dependencies), asynchronous proc (complexity cost: exception handling, debugging).
-   * LB, cache, CDN, shard-ing, 
-* Flows: RL flow questions, ...
+3. Detailed Design -- bottlenecks? fault-tolerance?
 
-4a) Cross-cutting Concerns: Privacy, Security
-* Data store with redundancy, primary, and replicas: us-central1, europe-west4 (NL), asia-east1 (TW).
-  * Weak, eventual consistency sounds good; Asynchronous replication sounds good.
-* Prometheus (logs, metrics), Grafana (visualize), OpenTelemetry (profiling), Monitor, Alerts, PagerDuty.
+* Scaling & HA options: redundancy? regional partition? shards? paginate? centralized DB? high-latency ops? stateless (externalize states to Redis)? loose-coupling (over dependencies)? async. ops (complexity cost: exception handling, debugging)? CDN? cache?
 
----
+4. Cross-cutting Concerns? privacy, security
+
+* System metrics: Prometheus, Grafana, O. Telemetry
+* Real-time events: Flink, alerts & monitors
+* Data and ML pipelines
+
+----------------------------------------------------
+Rules of thumb
+* Redis p50 <1ms, p99 <10ms, 1M RPS, 500 RPS/cluster
+* RDS and DynamoDB p50 <10ms, p99 <100ms
+* Inference, & Recs: p50 <30ms, p99 <300ms
+
+Auto-scale & Health checks: from control plane
+* Liveness to restart unhealthy instances.
+* Readiness to direct traffic to healthy ones.
+```
 
 Rate Limiter by Redis ZREMRANGEBYSCORE, and ZADD -- score: seconds, name: a concat of seconds and micros:
 
