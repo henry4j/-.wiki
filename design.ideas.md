@@ -2,6 +2,13 @@
 
 ---
 
+* Retries with Exponential Backoff.
+* Circuit breaker: the circuit trips after a certain number of failures; the circuit half-opens after a time period allowing a limited number of requests, the circuit closes, when successful.
+* Secondary 3rd party service; Serving locally with degraded experience.
+* 
+
+---
+
 * https://www.reddit.com/r/leetcode/comments/1e3ca3q/microsoft_senior_swe_interview_experience_with/
 * https://www.geeksforgeeks.org/microsoft-system-design-interview-questions/
 * [Netflix](https://youtu.be/Uu32ggF-DWg): ELB, ILB, CDN, storage (block, object, file system), ABR streaming, p13n, container orchestration, autoscale, monitoring, alerting, authentication, authorization, cache & session management, event streaming, A/B test & experiment framework, resilience & fault-toleranace, analysis & reporting, geo-replication, dev-ops.
