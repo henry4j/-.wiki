@@ -271,3 +271,12 @@ Payment
 
 * https://leetcode.com/discuss/interview-question/1352118/airbnb-system-design-round-airbnb-wallet
 * https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview
+
+---
+
+Kubernetes https://prakashkumar0301.medium.com/kubernetes-key-component-and-concept-68c18e21cb95
+* Deployment (manages ReplicaSet for stateless app) - ReplicaSet (manages pod) - Pod (unit).
+* StatefulSet, DaemonSet, Job, CronJob, Service (access point), Volume, PersistentVolume, and PersistentVolumeClaim.
+* StatefulSet https://medium.com/@junxie2/kubernetes-statefulset-for-db-applications-7fd186c6ccb9
+* Postgres https://spacelift.io/blog/kubernetes-statefulset
+* ZK https://kubernetes.io/docs/tutorials/stateful-application/zookeeper/ - PodDisruptionBudgets, PodAntiAffinity.
