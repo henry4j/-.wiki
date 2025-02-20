@@ -33,14 +33,14 @@ Design? Are you missing any crucial design points?
 * Latency-tolerant (LT): p99 1s, 99.9% availability
 * Best-effort (BE): p99 3s, 99% availability
 
-1c) Scale/capacity estimate: DAU, RPS, ...
+1c) Scale/capacity estimate: DAU, peak RPS, ...
 
 2. High level Design
 
 * APIs: R. oriented REST, F. oriented RPC, ...
-  * /v1/rl-items/1, /v1/rl-policies/1, /v1/r1-control:check.
+  * /v1/re-items/1, /v1/re-policies/1, /v1/re-control:check.
 * High-level System diagram: RDB & Redis data stores.
-* Data models (schemas): R-W ratio, (no)SQL, and indices
+* Data models (schemas): access patterns, (no)SQL, indices.
   * Policies: {id, name, resource_id, algorithm, limit, period}
   * Items: {id, name, resource_uri}
   * Rates: Redis to tokens, buckets, windows, ...
