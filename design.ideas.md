@@ -222,14 +222,13 @@ High-level Design Diagram
 
 Functional requirements for a rental property booking system
 * List a property, edit property details (room, price, images), and manage bookings.
-  * Automated messaging (welcome, reminder, check-in/check-out).
   * Messaging between guests and property owners.
   * Payments, wallets, property reviews, **analytics**, etc.
+  * Automated messaging (welcome, reminder, check-in/check-out).
 * Search and book a property given filters (location, price range), and manage bookings.
 
 Non-functional requirements: Latency, Availability, Consistency, Freshness.
-
-Capacity: 500k hotels, 10m rooms, 20 rooms/hotel, and max 7.5k room/hotel.
+* Capacity: 500k hotels, 10m rooms, 20 rooms/hotel, and max 7.5k room/hotel.
 
 System Design (Components and Flow) -- best effort, latency tolerant, latency sensitive.
 * ELB - property mangement page - ILB - property svc - mySQL cluster (replicas, shards) -- publish to kafka.
