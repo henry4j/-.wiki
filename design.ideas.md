@@ -244,7 +244,7 @@ System Design (Components and Flow) -- best effort, latency tolerant, latency se
 * ELB - property booking page - ILB - booking mangement svc - redis, mySQL and Cassandra (past bookings).
 * Hadoop cluster behind Spark streaming consumer for analytics and reports.
 
-Schema
+Data Models (Schema)
 * hotels {id, name, locality id, display image, is_active}
 * rooms {id, hotel_id, display_name, is_active, quantity, prine_min, price_max}
   * hotel facilities, room facilities, facilities, etc.
@@ -252,9 +252,7 @@ Schema
 * bookings: {booking_id, room_id, user_id, start_date, end_date, no_rooms, status, invoice_id}
 * POST /book -- guest_id, start_date, end_date, {room_id, quanity}+}
 
----
-
-Payment
+Payment flow
 * Successful, mark it booked.
 * Failed, mark it canceled. Get available_qty reverted.
 * Redis key expired, (same as failed).
