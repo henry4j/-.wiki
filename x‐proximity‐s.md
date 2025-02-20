@@ -18,7 +18,6 @@ Proximity Service http://youtu.be/M4lR_Va97cQ
 * 200m businesses x geospatial indices (24B) = 5GiB.
 
 2. High-level design diagram with APIs, data models.
-
 * /v1/search latitude, longitude, radius (5km, 3miles). {"count": 100, "businesses": [{"name": "KFC"}]}
 * /v1/businesses/1/reviews/2
 * businesses {PK id, address, city, state, country, latitude, longitude}
@@ -31,7 +30,6 @@ Behind LB - envoy g/w
 * business svc - read-heavy, occassional writes, cache-friendly, 
 
 3. Deep Dive
-
 * db with redudancy, primary and replicas, us-central1, europe-west4 (NL), asia-east1 (TW).
   * weak, eventual consistency sounds good, asynchronous replication sounds good.
 * geospatial indexing -- geohash or quadtree
@@ -40,6 +38,5 @@ Behind LB - envoy g/w
 * Pagination options 
 
 4. Cross-cutting concerns. Scaling bottlenecks/hotspots.
-
 * api g/w: authn, authz, logging, caching, ...
 ```
