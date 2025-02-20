@@ -180,13 +180,6 @@ Capacity / Scale estimate / Request rate: 50M rooms, 0.5M properties, 100M guest
 * Fault-tolerant inventory: ...
 * Stateless, or stateful? Should you externalize a state to a session in distributed Redis?
 
-4. Cross-cutting Concerns
-* Load-Balancing algorithms: (Sticky, Weighted) Round-Robin, IP hash, Least Connection, Least Response Time.
-* Rate-limitting, Circuit-breaker.
-* Prometheus (logs, metrics), Grafana (visualize), OpenTelemetry (profiling), Monitor, Alerts, PagerDuty.
-* ~~Try noSQL for fail-over, re-sharding, net-partitions, benchmark {denormalized data, guarantees relaxed}.~~
-* Consistent hashing, Geohash/Quadtree, Leaky- Token- bucket/Sliding-window counter, BloomFilter, Consensus, Gossip?
-
 ---
 
 #### Booking.com System Design http://youtu.be/m67Mjbx6DMY
