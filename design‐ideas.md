@@ -17,14 +17,14 @@ How to work around 3rd party dependencies
 ```
 Design? Are you missing any crucial design points?
 
-1a) Core features & non-functional requirements
+1a) Core features (in priority order)
 
-* LT CRUDL resource items (api calls, actions), ...
+* LT CRUDL items (resources, api calls, actions), ...
 * LT CRUDL policies
   * Token bucket (burst-friendly)
   * Leaky bucket (smooth-control)
   * Sliding window (precise, fairness)
-* LS rate limit enforcement: HTTP 429 too many requests.
+* LS rate enforcement: HTTP 429 too many requests.
 * LT search and view items and policies.
 
 1b) Non-functional: Consistency, Freshness, ...
