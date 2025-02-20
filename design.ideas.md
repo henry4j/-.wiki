@@ -1,5 +1,7 @@
 [Design Steps](http://youtu.be/i7twT3x5yv8) | [Scalability](http://youtu.be/EWS_CIxttVw) | [Scale Probs.](http://youtu.be/BTjxUS_PylA) | [LSTM](http://youtu.be/I6jB0nM9SKU) | [Pagination](http://youtu.be/14K_a2kKTxU) | [API styles](http://youtu.be/4vLxWqE94l4) | [noSQL?](http://youtu.be/kkeFE6iRfMM) | [Proximity S.](http://youtu.be/M4lR_Va97cQ) | [Webhooks](http://youtu.be/x_jjhcDrISk)
 
+* [AirBnB design questions](https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview)
+
 ---
 
 * https://www.reddit.com/r/leetcode/comments/1e3ca3q/microsoft_senior_swe_interview_experience_with/
@@ -257,12 +259,6 @@ Payment
 * Failed, mark it canceled. Get available_qty reverted.
 * Redis key expired, (same as failed).
 * Successful, and redis key expired, racy conditions. a) or b). 
-
----
-
-Misc.
-
-* [AirBnB design questions](https://www.designgurus.io/answers/detail/what-are-the-top-system-design-interview-questions-for-airbnb-interview)
 
 ---
 
