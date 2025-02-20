@@ -239,7 +239,7 @@ System Design (Components and Flow) -- best effort, latency tolerant, latency se
 * ELB - property search page - ILB - search svc - elasticsearch cluster - search consumer -- subscribe to Kafka.
   * Let's fuzzy search with typos. similar keywords. tags: 5star ratings, beach front, etc.
 * ELB - property booking page - ILB - booking svc - mySQL cluster (replicas, shards) -- publish to kafka.
-  * payment svc, that marks a booking `booked`, when successful -- publish to kafka - notification svc (guests, properties).
+  * payment svc, that marks a booking `booked`, when successful -- publish to kafka - notification svc (guests, hosts).
   * archive svc - that archives canceled, completed bookings to Cassandra.
 * ELB - property booking page - ILB - booking mangement svc - redis, mySQL and Cassandra (past bookings).
 * Hadoop cluster behind Spark streaming consumer for analytics and reports.
