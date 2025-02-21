@@ -84,16 +84,6 @@ def bfs(tree_in, fill_tree=BTree(-1)):
 ```
 
 ```python
-def preorder(tree, fill_tree=None):
-  if tree:
-    yield tree
-    yield from preorder(tree.left, fill_tree)
-    yield from preorder(tree.right, fill_tree)
-  elif fill_tree:
-    yield fill_tree
-```
-
-```python
 def btree_from_bfs_data(iterable, fill_data=-1):
   q = deque([tree_out := BTree(next(it := iter(iterable), fill_data))])
   for i, d in enumerate(it, 1):
@@ -105,6 +95,16 @@ def btree_from_bfs_data(iterable, fill_data=-1):
       q[0].right = tree
       q.popleft()
   return tree_out
+```
+
+```python
+def preorder(tree, fill_tree=None):
+  if tree:
+    yield tree
+    yield from preorder(tree.left, fill_tree)
+    yield from preorder(tree.right, fill_tree)
+  elif fill_tree:
+    yield fill_tree
 ```
 
 ```python
