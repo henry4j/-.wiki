@@ -353,6 +353,14 @@ def reverse_in_n_batch(node, n=2):  # LC 25: Reverse nodes in size-n batches.
       head = prev
     tail = tail_save
   return head
+
+def reverse_linked_list(node):
+  prev = None
+  while node:
+    next_save = node.next
+    node.next = prev
+    prev, node = node, next_save
+  return prev
 ```
 
 ```python
