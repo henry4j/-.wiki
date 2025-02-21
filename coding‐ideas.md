@@ -22,6 +22,7 @@
 * insert_interval(L, new_intvl)
 * LRU cache: `def pop(self, node) -> DNode` (was head, was tail), `def append(self, node)` (was empty).
 * flood-fill: for rd, rc in directions: stack.append((r +rd, c +cd))
+* vertical- and zigzag-order traversals using a deque.
 
 ```python
 def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
@@ -522,4 +523,27 @@ def flood_fill(G, r, c, new):  # G: graph.
       for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
         stack.append((r + dr, c + dc))
   return G
+```
+
+```python
+def vertical_iterate_bfs(tree):  # LC 987: Vertical order traversal.
+  v = defaultdict(list)  # trees by column c.
+  q = deque([(0, tree)])  # at column 0.
+  while q:
+    c, e = q.popleft()  # at column c.
+    if e:
+      v[c].append(e)
+      q.append((c-1, e.left))
+      q.append((c+1, e.right))
+  yield from (tree for c, seq in sorted(v.items()) for tree in seq)
+
+def zigzag_iterate_bfs(tree):  # LC 103: Zigzag breadth-first traversal.
+  q, d = deque([tree]), 0  # at depth 0.
+  while q:
+    for _ in range(len(q)):  # Let's use a deque like two queues for Zigzag.
+      yield (tree := q.pop() if d % 2 else q.popleft())
+      for c in (tree.right, tree.left) if d % 2 else (tree.left, tree.right):
+        if c:
+          q.appendleft(c) if d % 2 else q.append(c)
+    d += 1
 ```
