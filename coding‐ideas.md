@@ -20,7 +20,7 @@
 * evaluate "11\*2+3+(1+2\*3)"
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
-* smallest_superset_window
+* smallest_superset_window; slice_shortest_superset_subarray
 * insert_interval(L, new_intvl)
 
 ```python
