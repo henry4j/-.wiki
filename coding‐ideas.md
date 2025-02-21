@@ -391,10 +391,20 @@ cards = sorted(Deck(9).cards())
 ```python
 class LRUCache:
   def __init__(self, capacity=1):
-    self.capacity, self.dmap = capacity, {}
+    self.capacity = capacity
+    self.dmap = {}
     self.head = self.tail = None
-  def __setitem__(self, k, v): ...
-  def __getitem__(self, k): ...
+  def __setitem__(self, k, v):
+    if k in self.dmap:
+      self.pop(self.dmap[k])
+    self.append(DNode((k, v)))
+    self.dmap[k] = self.tail
+    while len(self.dmap) > self.capacity:
+      del self.dmap[self.pop(self.head).data[0]]
+  def __getitem__(self, k):
+    if k in self.dmap:
+      self.append(self.pop(self.dmap[k]))
+      return self.tail.data[1]
   def append(self, node):  # wires up 4 links.
     node.next, node.prev = None, self.tail
     if self.tail:
