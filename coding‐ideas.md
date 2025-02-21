@@ -11,7 +11,7 @@
 ---
 
 * dijkstra for cheapest k-stop flights
-* riterate
+* riterate: yield from tree.right; yield tree; yield from tree.left.
 * deserialize binary tree from bfs data
 * seekable
 * peekable
