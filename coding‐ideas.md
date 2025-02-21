@@ -50,6 +50,12 @@ def to_graph(flights):
 ```
 
 ```python
+def iterate(tree):
+  if tree:
+    yield from iterate(tree.left)
+    yield tree
+    yield from iterate(tree.right)
+
 def riterate(tree):
   stack = []
   while tree or stack:
