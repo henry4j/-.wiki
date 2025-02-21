@@ -17,7 +17,6 @@
 * seekable
 * peekable
 * permutate_next
-* topological_sort
 * evaluate "11\*2+3+(1+2\*3)"
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
@@ -212,20 +211,21 @@ def permutate_next(seq):  # returns the next lexicographical permutation, or Non
 ```
 
 ```python
-def dfs(graph, v0, entered=None, exited=None):  # initial_edge, also called start_edge.
+def dfs(G, v0, entered, exited):  # LC 269 Alien Dictionary.
   if v0 not in entered:
     entered.add(v0)
-    for v in graph.get(v0, {}):
-      yield from dfs(graph, v, entered, exited)
+    for v in G.get(v0, {}):
+      yield from dfs(G, v, entered, exited)
     exited.add(v0)
     yield EXIT, v0
   elif v0 not in exited:
-    raise RuntimeError(f"Cycle detected at {v0}")
+    raise RuntimeError("Found a cycle at {v0=}")
 
-def topological_sort(graph):
+def topo_sort(G):
   entered, exited = set(), set()
-  for v in graph:
-    yield from (w for op, w in dfs(graph, v, entered, exited) if op == EXIT)
+  for v0 in G:
+    if v0 not in entered:
+      yield from (w for op, w in dfs(G, v0, entered, exited) if op == EXIT)
 
 def alien(vocabs):
   try:
