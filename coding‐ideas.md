@@ -443,3 +443,16 @@ class ITree:  # an itree has _max, besides an interval, and data.
     if self.right and intvl[1] >= self.right.intvl[0]:
       yield from self.right[intvl]
 ```
+
+```python
+def flood_fill(graph, r, c, new):
+  m, n, G, old = len(graph), len(graph[0]), graph, graph[r][c]  # m rows x n columns.
+  stack = [(r, c)]
+  while stack:
+    r, c = stack.pop()
+    if 0 <= r < m and 0 <= c < n and G[r][c] == old:
+      G[r][c] = new
+      for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
+        stack.append((r + dr, c + dc))
+  return G
+```
