@@ -445,8 +445,8 @@ class ITree:  # an itree has _max, besides an interval, and data.
 ```
 
 ```python
-def flood_fill(graph, r, c, new):
-  m, n, G, old = len(graph), len(graph[0]), graph, graph[r][c]  # m rows x n columns.
+def flood_fill(G, r, c, new):  # G: graph.
+  m, n, old = len(G), len(G[0]), G[r][c]  # m rows x n columns.
   stack = [(r, c)]
   while stack:
     r, c = stack.pop()
