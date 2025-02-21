@@ -3,7 +3,6 @@
 * test_primality: all(n % d for d in range(3, int(n**0.5)+1, 2))
 * color_vertex: minimal # of meeting time slots.
 * find_cycles: directed: w not in exited, un-directed: w != parent
-* topological_sort: yield EXIT, v0 makes a stack of dependencies.
 * flood-fill: for rd, rc in directions: stack.append((r +rd, c +cd))
 * search_btree(tree, query, fill_value=BTree(-1))  # uses preorder(tree)
 * search_kd: heappush(heap, (-sq_distance(tree.point, query), tree.data))
@@ -17,6 +16,7 @@
 * seekable
 * peekable
 * permutate_next
+* topological_sort: yield EXIT, v0 makes a stack of dependencies.
 * evaluate "11\*2+3+(1+2\*3)"
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
