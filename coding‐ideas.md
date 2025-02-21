@@ -2,11 +2,9 @@
 
 * test_primality: all(n % d for d in range(3, int(n**0.5)+1, 2))
 * color_vertex: minimal # of meeting time slots.
-* find_cycles: directed: w not in exited, un-directed: w != parent
 * flood-fill: for rd, rc in directions: stack.append((r +rd, c +cd))
 * search_btree(tree, query, fill_value=BTree(-1))  # uses preorder(tree)
 * search_kd: heappush(heap, (-sq_distance(tree.point, query), tree.data))
-* LRU cache: `def pop(self, node) -> DNode` (was head, was tail), `def append(self, node)` (was empty).
 
 ---
 
@@ -16,12 +14,14 @@
 * seekable
 * peekable
 * permutate_next
-* topological_sort: yield EXIT, v0 makes a stack of dependencies.
+* alien dictionary, topological_sort: yield EXIT, v0 makes a stack of dependencies.
+* find_cycles: **directed:** w not in exited, **undirected:** w != parent
 * evaluate "11\*2+3+(1+2\*3)"
 * match1, fnmatch, rematch for wildcard, regular expressions
 * reverse nodes in size-n batches
 * smallest_superset_window; slice_shortest_superset_subarray
 * insert_interval(L, new_intvl)
+* LRU cache: `def pop(self, node) -> DNode` (was head, was tail), `def append(self, node)` (was empty).
 
 ```python
 def dijkstra_n(G, source, sink, n=1):  # dijkstra in max n-stop flights.
@@ -252,6 +252,26 @@ def to_graph(vocabs):
 ENTER, CROSS, EXIT = range(1, 4)
 assert "wertf" == alien(["wrt", "wrf", "er", "ett", "rftt"])
 assert alien(["w", "x", "w"]) is None
+```
+
+```python
+def find_cycles(G, directed=False):  # G: graph either directed, or undirected.
+  def dfs(v, entered, exited, directed, parent):
+    if v not in entered:
+      entered.add(v)
+      for w in G[v]:
+        if w not in entered:
+          yield from dfs(w, entered, exited, directed, v)
+        elif directed and w not in exited:  # a back edge, unless w is exited.
+          yield (v, w)
+        elif not directed and parent != w:  # a back edge, unless w is a parent.
+          yield (v, w)
+      exited.add(v)
+
+  entered, exited = set(), set()
+  yield from (cycle  #
+              for v in G  #
+              for cycle in dfs(v, entered, exited, directed, parent=None))
 ```
 
 ```python
