@@ -440,14 +440,18 @@ class DNode:
 ```
 
 ```python
-def insert_interval(L, new_intvl):
-  start = bisect.bisect_left(L, new_intvl.l_end, key=lambda i: i.r_end)
-  stop = bisect.bisect_right(L, new_intvl.r_end, key=lambda i: i.l_end)
+Intvl = namedtuple("Intvl", "l_end, r_end")
+Intvl.__abs__ = lambda self: abs(self.r_end+1 - self.l_end)
+
+def insert_interval(seq, new_intvl):  # a sequence of intervals, a new interval.
+  start = bisect.bisect_left(seq, new_intvl.l_end, key=lambda i: i.r_end)
+  stop = bisect.bisect_right(seq, new_intvl.r_end, key=lambda i: i.l_end)
   if stop > start:
     new_intvl = Intvl(
-        min(new_intvl.l_end, L[start].l_end), max(new_intvl.r_end, L[stop-1].r_end))
-  L[start:stop] = [new_intvl]
-  return L
+        min(new_intvl.l_end, L[start].l_end),
+        max(new_intvl.r_end, L[stop-1].r_end))
+  seq[start:stop] = [new_intvl]
+  return seq
 ```
 
 ```python
