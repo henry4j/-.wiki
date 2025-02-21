@@ -1,6 +1,5 @@
 [meta](https://leetcode.com/problem-list/7p59281/), [msft](https://leetcode.com/problem-list/55vr69d7/)
 
-
 * test_primality: all(n % d for d in range(3, int(n**0.5)+1, 2))
 * color_vertex: minimal # of meeting time slots.
 * find_cycles: directed: w not in exited, un-directed: w != parent
@@ -408,6 +407,20 @@ class LRUCache:
       self.tail = self.tail.prev
       self.tail.next = None
     return node
+
+class DNode:
+  def __init__(self, data, prev=None, next_=None):
+    self.data, self.prev, self.next = data, prev, next_
+  def __iter__(self):
+    node = self
+    while node:
+      yield node
+      node = node.next
+  def __reversed__(self):
+    node = self
+    while node:
+      yield node
+      node = node.prev
 ```
 
 ```python
