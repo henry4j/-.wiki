@@ -530,20 +530,10 @@ def vertical_iterate_bfs(tree):  # LC 987: Vertical order traversal.
   v = defaultdict(list)  # trees by column c.
   q = deque([(0, tree)])  # at column 0.
   while q:
-    c, e = q.popleft()  # at column c.
-    if e:
-      v[c].append(e)
-      q.append((c-1, e.left))
-      q.append((c+1, e.right))
+    c, tree = q.popleft()  # at column c.
+    if tree:
+      v[c].append(tree)
+      q.append((c-1, tree.left))
+      q.append((c+1, tree.right))
   yield from (tree for c, seq in sorted(v.items()) for tree in seq)
-
-def zigzag_iterate_bfs(tree):  # LC 103: Zigzag breadth-first traversal.
-  q, d = deque([tree]), 0  # at depth 0.
-  while q:
-    for _ in range(len(q)):  # Let's use a deque like two queues for Zigzag.
-      yield (tree := q.pop() if d % 2 else q.popleft())
-      for c in (tree.right, tree.left) if d % 2 else (tree.left, tree.right):
-        if c:
-          q.appendleft(c) if d % 2 else q.append(c)
-    d += 1
 ```
