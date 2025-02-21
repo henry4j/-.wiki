@@ -441,12 +441,8 @@ class DNode:
 
 ```python
 def insert_interval(L, new_intvl):
-  start = max(0, bisect.bisect_right(L, new_intvl.l_end, key=lambda i: i.l_end)-1)
-  while start < len(L) and L[start].r_end < new_intvl.l_end:
-    start += 1
-  stop = start
-  while stop < len(L) and L[stop].l_end <= new_intvl.r_end:
-    stop += 1
+  start = bisect.bisect_left(L, new_intvl.l_end, key=lambda i: i.r_end)
+  stop = bisect.bisect_right(L, new_intvl.r_end, key=lambda i: i.l_end)
   if stop > start:
     new_intvl = Intvl(
         min(new_intvl.l_end, L[start].l_end), max(new_intvl.r_end, L[stop-1].r_end))
