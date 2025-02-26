@@ -561,7 +561,7 @@ def color_vertex(g):  # yield a tuple (chromatic index, color sequence).
   yield from ((chromatic(e), e) for e in backtrack([0]))
 ```
 
-```
+```python
 def within_bounds_n_limits(queen_seq, r, c):  # peaceful at row r, column c?
   return all([
       c0 != c and r - r0 != abs(c - c0)  # r > r0; it processes rows [0, n).
