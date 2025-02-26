@@ -568,7 +568,7 @@ def within_bounds_n_limits(queen_seq, r, c):  # peaceful at row r, column c?
       for r0, c0 in enumerate(queen_seq)
   ])
 
-def queens_in_peace(n, queen_seq):  # n: number of queens to place in qeens_seq.
+def queens_in_peace(n, queen_seq):  # n: number of queens to place in queen_seq.
   r = len(queen_seq)
   if r == n:
     yield tuple(queen_seq)
