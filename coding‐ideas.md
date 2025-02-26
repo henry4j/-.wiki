@@ -560,3 +560,26 @@ def color_vertex(g):  # yield a tuple (chromatic index, color sequence).
   chromatic = lambda color_seq: max(color_seq)+1
   yield from ((chromatic(e), e) for e in backtrack([0]))
 ```
+
+```
+def extendable(queen_seq, r, c):  # peaceful at row and column (r, c)?
+  return all([
+      c0 != c and r - r0 != abs(c - c0)  # r > r0; it processes rows [0, n).
+      for r0, c0 in enumerate(queen_seq)
+  ])
+
+def queens_in_peace(n, queen_seq):  # n: number of queens to place in qeens_seq.
+  r = len(queen_seq)
+  if r == n:
+    yield tuple(queen_seq)
+  else:
+    for c in range(n):
+      if extendable(queen_seq, r, c):
+        queen_seq.append(c)
+        yield from queens_in_peace(n, queen_seq)
+        queen_seq.pop()
+
+assert ((1, 3, 0, 2), (2, 0, 3, 1)) == tuple(queens_in_peace(4, []))
+expected = ((0,),), (), ()
+assert expected == tuple(tuple(queens_in_peace(n, [])) for n in range(1, 4))
+```
