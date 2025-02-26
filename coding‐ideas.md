@@ -537,3 +537,26 @@ def vertical_iterate_bfs(tree):  # LC 987: Vertical order traversal.
       q.append((c+1, tree.right))
   yield from (tree for c, seq in sorted(v.items()) for tree in seq)
 ```
+
+```python
+def color_vertex(g):  # yield a tuple (chromatic index, color sequence).
+  def backtrack(color_seq):
+    if len(color_seq) == len(g):
+      yield tuple(color_seq)
+    else:
+      for color in expand_out(color_seq):  # color c may be an old color, or a new one.
+        color_seq.append(color)
+        yield from backtrack(color_seq)
+        color_seq.pop()
+  def within_bounds_n_limits(color_seq, c):  # is color c within constraints?
+    v = len(color_seq)
+    return all([not g[v0][v] or c0 != c for v0, c0 in enumerate(color_seq)])
+  def expand_out(color_seq):  #
+    assert len(color_seq) < len(g)
+    yield from chain(
+        (c for c in set(color_seq) if within_bounds_n_limits(color_seq, c)),
+        [chromatic(color_seq)])
+
+  chromatic = lambda color_seq: max(color_seq)+1
+  yield from ((chromatic(e), e) for e in backtrack([0]))
+```
