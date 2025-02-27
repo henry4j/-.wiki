@@ -580,7 +580,7 @@ def queens_in_peace(n, queen_seq):  # n: number of queens to place in queen_seq.
         queen_seq.pop()
 ```
 
-```
+```python
 def preorder(tree, fill_tree=Tree("#")):
   if tree:
     yield tree
