@@ -622,7 +622,8 @@ def tree_from_preorder_data(iterable, fill_data="#"):  # e.g., fill_data: "#".
 # tree:   7
 #       /   \
 #     5       8
-#    2     9 10 11
+#     |     / | \
+#     2    9 10 11
 t5 = Tree(5, Tree(2))
 t8 = Tree(8, Tree(9), Tree(10), Tree(11))
 t7 = Tree(7, t5, t8)
