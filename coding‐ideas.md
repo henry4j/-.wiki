@@ -605,8 +605,7 @@ class Tree:
 
 def preorder(tree, fill_tree=Tree("#")):  # e.g., fill_tree: Tree("#").
   if tree:
-    yield tree
-    from itertools import chain
+    yield tree  # from itertools import chain    
     yield from chain.from_iterable(preorder(c, fill_tree) for c in tree.children)
     if fill_tree:
       yield fill_tree
