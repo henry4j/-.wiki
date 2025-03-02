@@ -581,43 +581,34 @@ def queens_in_peace(n, queen_seq):  # n: number of queens to place in queen_seq.
 ```
 
 ```python
-from itertools import chain
-
-class Tree:
-  def __init__(self, data):
-    self.data, self.children = data, []
-
-def preorder(tree, fill_tree=Tree("#")):
+def preorder(tree, fill_tree=None):
   if tree:
     yield tree
-    if tree.children:
-      yield from chain.from_iterable(preorder(c, fill_tree) for c in tree.children)
-    if fill_tree:
-      yield fill_tree
+    yield from preorder(tree.left, fill_tree)
+    yield from preorder(tree.right, fill_tree)
+  elif fill_tree:
+    yield fill_tree
 
-def tree_from_preorder_data(iterable, fill_data="#"):  # fill_data, e.g., -1
+def btree_from_preorder_data(iterable, fill_data=None):  # fill_data, e.g., -1
   def proc():
-    while (data := next(it, fill_data)) != fill_data:
-      tree = Tree(data)
-      while (child := proc()):
-        tree.children.append(child)
-      return tree
+    if (data := next(it, fill_data)) != fill_data:
+      return BTree(data, proc(), proc())
 
   it = iter(iterable)
   return proc()
 
-# tree
-#        7
-#     /     \
-#   5         9
-# 2 3 6
-t7 = Tree(7)
-t5 = Tree(5)
-t5.children.extend([Tree(2), Tree(3), Tree(6)])
-t7.children.extend([t5, Tree(9)])
+def preorder(tree, fill_tree=None):  # e.g., fill_tree: Tree("#").
+  if tree:
+    yield tree
+    yield from chain.from_iterable(preorder(c, fill_tree) for c in tree.children)
+    if fill_tree:
+      yield fill_tree
 
-pickled = "7,5,2,#,3,#,6,#,#,9,#,#"
-assert pickled == ",".join(str(e.data) for e in preorder(t7))
-t7_clone = tree_from_preorder_data(pickled.split(","))
-assert pickled == ",".join(str(e.data) for e in preorder(t7_clone))
+def tree_from_preorder_data(iterable, fill_data=):  # e.g., fill_data: "#".
+  def build():
+    if (data := next(it, fill_data)) != fill_data:
+      return Tree(data, [child for child in iter(build, None)])
+
+  it = iter(iterable)
+  return build()
 ```
