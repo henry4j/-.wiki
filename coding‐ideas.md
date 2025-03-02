@@ -590,12 +590,12 @@ def preorder(tree, fill_tree=None):
     yield fill_tree
 
 def btree_from_preorder_data(iterable, fill_data=None):  # fill_data, e.g., -1
-  def proc():
+  def build():
     if (data := next(it, fill_data)) != fill_data:
-      return BTree(data, proc(), proc())
+      return BTree(data, build(), build())
 
   it = iter(iterable)
-  return proc()
+  return build()
 ```
 
 ```python
