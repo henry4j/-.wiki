@@ -608,7 +608,7 @@ def preorder(tree, fill_tree=Tree("#")):  # e.g., fill_tree: Tree("#").
     yield tree  # from itertools import chain    
     yield from chain.from_iterable(preorder(c, fill_tree) for c in tree.children)
     if fill_tree:
-      yield fill_tree
+      yield fill_tree  # completes a sub-tree with a fill-tree.
 
 def tree_from_preorder_data(iterable, fill_data="#"):  # e.g., fill_data: "#".
   def build():
