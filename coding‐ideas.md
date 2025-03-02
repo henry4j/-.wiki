@@ -596,19 +596,39 @@ def btree_from_preorder_data(iterable, fill_data=None):  # fill_data, e.g., -1
 
   it = iter(iterable)
   return proc()
+```
 
-def preorder(tree, fill_tree=None):  # e.g., fill_tree: Tree("#").
+```python
+class Tree:
+  def __init__(self, data, *children):
+    self.data, self.children = data, children
+
+def preorder(tree, fill_tree=Tree("#")):  # e.g., fill_tree: Tree("#").
   if tree:
     yield tree
+    from itertools import chain
     yield from chain.from_iterable(preorder(c, fill_tree) for c in tree.children)
     if fill_tree:
       yield fill_tree
 
-def tree_from_preorder_data(iterable, fill_data=):  # e.g., fill_data: "#".
+def tree_from_preorder_data(iterable, fill_data="#"):  # e.g., fill_data: "#".
   def build():
     if (data := next(it, fill_data)) != fill_data:
-      return Tree(data, [child for child in iter(build, None)])
+      return Tree(data, *iter(build, None))
 
   it = iter(iterable)
   return build()
+
+# tree
+#        7
+#     /     \
+#   5        8
+# 2        9 10 11
+t5 = Tree(5, Tree(2))
+t8 = Tree(8, Tree(9), Tree(10), Tree(11))
+t7 = Tree(7, t5, t8)
+pickled = "7,5,2,#,#,8,9,#,10,#,11,#,#,#"
+assert pickled == ",".join(str(e.data) for e in preorder(t7))
+t7_clone = tree_from_preorder_data(pickled.split(","))
+assert pickled == ",".join(str(e.data) for e in preorder(t7_clone))
 ```
