@@ -54,7 +54,8 @@ Enable auto-scaling & health checks from control plane:
 * Readiness to direct traffic to healthy ones.
 ```
 
-Rate Limiter by Redis ZREMRANGEBYSCORE, and ZADD -- score: seconds, name: a concat of seconds and micros:
+Rate Limiter by Redis ZREMRANGEBYSCORE, and ZADD 
+* score: seconds, name: a concat of seconds and micros:
 
 ```
 local current_time = redis.call('TIME')
