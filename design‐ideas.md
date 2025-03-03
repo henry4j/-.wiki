@@ -68,7 +68,7 @@ How to work with 3rd party dependencies
 
 ---
 
-Rate Limiter by Redis ZREMRANGEBYSCORE, and ZADD 
+[Rate Limiting Middleware](https://redis.io/learn/develop/dotnet/aspnetcore/rate-limiting/middleware) by Redis ZREMRANGEBYSCORE, and ZADD 
 * score: seconds, name: a concat of seconds and micros:
 
 ```
