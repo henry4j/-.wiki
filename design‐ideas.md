@@ -22,7 +22,7 @@ Design? Are you missing any crucial design points?
 * Latency-tolerant (LT): p99 1s, 99.9% availability
 * Best-effort (BE): p99 3s, 99% availability
 
-1c) Scale/capacity/peak RPS estimates: DAU, ...
+1c) Scale/capacity/peak RPS estimates (86400s/day): DAU?
 
 2. High level Design
 * APIs: R. oriented REST, F. oriented RPC, ...
