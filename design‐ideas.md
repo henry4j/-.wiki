@@ -82,7 +82,9 @@ return 0
 ```
 How to work with 3rd party dependencies
 * Retries with exponential backoff.
-* Circuit breaker: the circuit trips after a certain number of failures; the circuit half-opens after a time period allowing a limited number of requests, the circuit closes, when successful.
+* Circuit breaker: the circuit trips after a certain number of failures;  
+  the circuit half-opens after a time period allowing a limited number of requests,  
+  the circuit closes, when successful.
 * Fallback: a. secondary 3rd party service. b. serving locally with degraded experience.
 * System monitors & alerts
   * reliability: p99 latency and 99.99% availability (500 status code ratio)
