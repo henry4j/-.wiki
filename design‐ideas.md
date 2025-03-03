@@ -33,23 +33,23 @@ Design? Are you missing any crucial design points?
   * Items: {id, name, resource_uri}
   * Rates: Redis to tokens, buckets, windows, ...
 
-3. Detailed Design -- bottlenecks? fault-tolerance?
-* Scaling & HA options: redundancy? regional partition? shards? paginate? centralized DB?  
-  high-latency ops? stateless (can externalize states)? loose-coupled (for dependencies)?  
-  async. ops (complexity cost: exception handling, debugging)? cache (cdn)?
+3. Detailed Design -- scaling bottlenecks? fault-tolerance?
+* Scaling & HA options: redundancy? regional partition? shards? pagination? centralized components?  
+  high-latency ops? can externalize states? loose-coupled (for dependencies)?  
+  async. ops (complexity cost: exception handling, debugging)? cache and cdn?
 
-4. Cross-cutting Concerns? privacy, security
+4. Cross-cutting Concerns? privacy, security, observability?
 * System metrics: Prometheus, Grafana, O. Telemetry
-* Real-time events: Flink, alerts & monitors
+* Real-time alerts and monitors: Flink
 * Spark data and ML pipelines
 
 ----------------------------------------------------
 Rules of thumb
 * Redis p50 <1ms, p99 <10ms, 1M RPS, 500 RPS/cluster
 * RDS and DynamoDB p50 <10ms, p99 <100ms
-* Inference, & Recs: p50 <30ms, p99 <300ms
+* ML inference: p50 <30ms, p99 <300ms
 
-Auto-scale & Health checks: from control plane
+Enable auto-scaling & health checks from control plane:
 * Liveness to restart unhealthy instances.
 * Readiness to direct traffic to healthy ones.
 ```
