@@ -38,7 +38,7 @@
 
 #### Python Cheats
 
-* [python quick reference@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
+* [python quick reference@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [python tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
 * https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet
 * https://perso.limsi.fr/pointal/_media/python:cours:mementopython3-english.pdf
 * https://www.codecademy.com/learn/learn-python-3/modules/learn-python3-dictionaries/cheatsheet
