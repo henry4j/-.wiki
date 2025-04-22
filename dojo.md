@@ -31,18 +31,19 @@
 
 #### Python Cheats (old)
 
-* [visualize@uwaterloo](http://cscircles.cemc.uwaterloo.ca/visualize), [visualize@pythontutor](http://pythontutor.com/visualize.html), [python cheatsheet@uwaterloo](http://cscircles.cemc.uwaterloo.ca/cheatsheet/), [python quick reference@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [python 4 stat. learning](http://www.datarobot.com/blog/introduction-to-python-for-statistical-learning/), [python 101](http://nbviewer.ipython.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/Python_101.ipynb), [python cookbook](http://chimera.labs.oreilly.com/books/1230000000393/ch01.html), [cs in python](http://interactivepython.org/runestone/static/thinkcspy/toc.html), [FP in python](http://www.cs.hmc.edu/csforall/FunctionalProgramming/functionalprogramming.html), [Py Style Guide](https://google-styleguide.googlecode.com/svn/trunk/pyguide.html#List_Comprehensions)
-* [dictionary](http://www.programiz.com/python-programming/dictionary), [data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html), [augmented-assignments](http://docs.python.org/3.4/reference/simple_stmts.html#augmented-assignment-statements), [tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
+* [visualize@uwaterloo](http://cscircles.cemc.uwaterloo.ca/visualize), [visualize@pythontutor](http://pythontutor.com/visualize.html), [python cheatsheet@uwaterloo](http://cscircles.cemc.uwaterloo.ca/cheatsheet/), [python 4 stat. learning](http://www.datarobot.com/blog/introduction-to-python-for-statistical-learning/), [python 101](http://nbviewer.ipython.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/Python_101.ipynb), [python cookbook](http://chimera.labs.oreilly.com/books/1230000000393/ch01.html), [cs in python](http://interactivepython.org/runestone/static/thinkcspy/toc.html), [FP in python](http://www.cs.hmc.edu/csforall/FunctionalProgramming/functionalprogramming.html), [Py Style Guide](https://google-styleguide.googlecode.com/svn/trunk/pyguide.html#List_Comprehensions)
 * [algorithms in python](http://www.astro.sunysb.edu/steinkirch/reviews/algorithms_in_python.pdf), [python algorithms](http://www.amazon.com/gp/product/148420056X/)
 
 ---
 
 #### Python Cheats
 
+* [python quick reference@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html)
 * https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet
 * https://perso.limsi.fr/pointal/_media/python:cours:mementopython3-english.pdf
 * https://www.codecademy.com/learn/learn-python-3/modules/learn-python3-dictionaries/cheatsheet
 * https://www.interviewbit.com/python-cheat-sheet/#comprehensions-in-python
+* [dictionary](http://www.programiz.com/python-programming/dictionary), [data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html), [augmented-assignments](http://docs.python.org/3.4/reference/simple_stmts.html#augmented-assignment-statements), [tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
 
 ---
 
