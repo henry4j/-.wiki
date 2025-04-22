@@ -1,7 +1,5 @@
 ### Python Dojo (道場)
 
-Reference: https://github.com/logkcal/-/tree/master/man
-
 ### 2023-08-07: Read along with Bard; Try https://colab.google
 
 * https://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html -- Read along 80%; Estimated time: 45m.
