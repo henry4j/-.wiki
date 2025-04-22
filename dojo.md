@@ -41,6 +41,8 @@
 
 * https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet
 * https://perso.limsi.fr/pointal/_media/python:cours:mementopython3-english.pdf
+* https://www.codecademy.com/learn/learn-python-3/modules/learn-python3-dictionaries/cheatsheet
+* https://www.interviewbit.com/python-cheat-sheet/#comprehensions-in-python
 
 ---
 
