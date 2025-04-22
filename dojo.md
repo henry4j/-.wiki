@@ -45,6 +45,8 @@
 * https://www.interviewbit.com/python-cheat-sheet/#comprehensions-in-python
 * [dictionary](http://www.programiz.com/python-programming/dictionary), [data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html), [augmented-assignments](http://docs.python.org/3/reference/simple_stmts.html#augmented-assignment-statements)
 
+https://www.pythoncheatsheet.org/cheatsheet/dictionaries
+
 ---
 
 [1]: https://bard.google.com
