@@ -1,6 +1,6 @@
 ### Python Dojo (道場)
 
-### 2023-08-07: Read along with Bard; Try https://colab.google
+#### 2023-08-07: Read along with Bard; Try https://colab.google
 
 * https://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html -- Read along 80%; Estimated time: 45m.
   * [Bard][1]: Read this Python code to me? `L[1:4] = [7,8]; del L[2]`
@@ -8,7 +8,7 @@
 
 ---
 
-### Python Bootcamp
+#### Python Bootcamp
 
 * https://cheatography.com/padma-it/cheat-sheets/programming-with-python/
 * https://docs.python.org/3/tutorial/
@@ -22,14 +22,14 @@
 
 > Queens in Peace http://goo.gl/pXYx79 
 
-### Python Complexity
+#### Python Complexity
 
 * https://dev.to/global_codess/time-complexities-of-python-data-structures-3bja
 * https://www.geeksforgeeks.org/complexity-cheat-sheet-for-python-operations/
 * https://blog.devgenius.io/python-time-complexities-1988ec5d16d9
 * https://wiki.python.org/moin/TimeComplexity
 
-### Python Cheats (old)
+#### Python Cheats (old)
 
 * [visualize@uwaterloo](http://cscircles.cemc.uwaterloo.ca/visualize), [visualize@pythontutor](http://pythontutor.com/visualize.html), [python cheatsheet@uwaterloo](http://cscircles.cemc.uwaterloo.ca/cheatsheet/), [python quick reference@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [python 4 stat. learning](http://www.datarobot.com/blog/introduction-to-python-for-statistical-learning/), [python 101](http://nbviewer.ipython.org/urls/bitbucket.org/hrojas/learn-pandas/raw/master/lessons/Python_101.ipynb), [python cookbook](http://chimera.labs.oreilly.com/books/1230000000393/ch01.html), [cs in python](http://interactivepython.org/runestone/static/thinkcspy/toc.html), [FP in python](http://www.cs.hmc.edu/csforall/FunctionalProgramming/functionalprogramming.html), [Py Style Guide](https://google-styleguide.googlecode.com/svn/trunk/pyguide.html#List_Comprehensions)
 * [dictionary](http://www.programiz.com/python-programming/dictionary), [data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](http://docs.python.org/3.4/library/stdtypes.html#string-methods), [format examples](https://docs.python.org/3/library/string.html#format-examples), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html), [augmented-assignments](http://docs.python.org/3.4/reference/simple_stmts.html#augmented-assignment-statements), [tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
@@ -37,7 +37,7 @@
 
 ---
 
-### Python Cheats
+#### Python Cheats
 
 * https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet
 * https://perso.limsi.fr/pointal/_media/python:cours:mementopython3-english.pdf
