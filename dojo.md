@@ -38,8 +38,7 @@
 
 #### Python Cheats
 
-* [Poznan quick ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [ZTM cheats](https://zerotomastery.io/cheatsheets/python-cheat-sheet/), [CI cheats](https://gustavocd.dev/posts/python-cheat-sheet/), [30 tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
-* https://medium.com/cheat-sheets/cheat-sheet-for-competitive-programming-with-python-3-0477b685d8cd
+* [Poznan quick ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [ZTM cheats](https://zerotomastery.io/cheatsheets/python-cheat-sheet/), [CI cheats](https://gustavocd.dev/posts/python-cheat-sheet/), [30 tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html), [CP cheats](https://medium.com/cheat-sheets/cheat-sheet-for-competitive-programming-with-python-3-0477b685d8cd)
 * https://www.pythoncheatsheet.org/cheatsheet/dictionaries, https://www.pythoncheatsheet.org/cheatsheet/sets
 * https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet
 * https://perso.limsi.fr/pointal/_media/python:cours:mementopython3-english.pdf
