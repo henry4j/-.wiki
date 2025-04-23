@@ -2,9 +2,9 @@
 
 #### Python Bootcamp
 
-* [Ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [ZTM cheats](https://zerotomastery.io/cheatsheets/python-cheat-sheet/), [x] [IB cheats](https://www.interviewbit.com/python-cheat-sheet/), [P idioms](https://www.programming-idioms.org/cheatsheet/Python), [Simple D.S.](https://realpython.com/python-data-structures/)
-* [data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html), [augmented-assignments](http://docs.python.org/3/reference/simple_stmts.html#augmented-assignment-statements)
-* [time complexity](https://www.pythonmorsels.com/time-complexities/)
+* [Ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [ZTM cheats](https://zerotomastery.io/cheatsheets/python-cheat-sheet/), **[IB cheats](https://www.interviewbit.com/python-cheat-sheet/)**, [P idioms](https://www.programming-idioms.org/cheatsheet/Python), **[Simple D.S.](https://realpython.com/python-data-structures/)**
+* **[data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html)**, [augmented-assignments](http://docs.python.org/3/reference/simple_stmts.html#augmented-assignment-statements)
+* **[time complexity](https://www.pythonmorsels.com/time-complexities/)**
 * See also: https://www.google.com/search?q=python.org+tutorial
 
 #### Read along with [Bard](https://bard.google.com); Try https://colab.google
