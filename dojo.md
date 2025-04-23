@@ -10,9 +10,7 @@
 
 #### Python Bootcamp
 
-* [Ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html)
-* [ZTM cheats](https://zerotomastery.io/cheatsheets/python-cheat-sheet/)
-* [P idioms](https://www.programming-idioms.org/cheatsheet/Python)
+* [Ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [ZTM cheats](https://zerotomastery.io/cheatsheets/python-cheat-sheet/), [IB cheats](https://www.interviewbit.com/python-cheat-sheet/), [P idioms](https://www.programming-idioms.org/cheatsheet/Python)
 * [data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html), [augmented-assignments](http://docs.python.org/3/reference/simple_stmts.html#augmented-assignment-statements)
 
 See also:
@@ -21,18 +19,13 @@ See also:
 
 > Queens in Peace http://goo.gl/pXYx79 
 
-#### Python Cheats
+#### More Python Cheats
 
-* [IB cheats](https://www.interviewbit.com/python-cheat-sheet/), [CI cheats](https://gustavocd.dev/posts/python-cheat-sheet/), [DC cheats](https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet),  [30 tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html), [CP cheats](https://medium.com/cheat-sheets/cheat-sheet-for-competitive-programming-with-python-3-0477b685d8cd), [CC cheats](https://www.codecademy.com/learn/learn-python-3/modules/learn-python3-dictionaries/cheatsheet)
-* [dictionaries](https://www.pythoncheatsheet.org/cheatsheet/dictionaries), [sets](https://www.pythoncheatsheet.org/cheatsheet/sets),
-* https://www.interviewbit.com/python-cheat-sheet/#comprehensions-in-python
-* [visualize@uwaterloo](http://cscircles.cemc.uwaterloo.ca/visualize), [visualize@pythontutor](http://pythontutor.com/visualize.html)
-* [algorithms in python](http://www.astro.sunysb.edu/steinkirch/reviews/algorithms_in_python.pdf), [python algorithms](http://www.amazon.com/gp/product/148420056X/)
+* [CI cheats](https://gustavocd.dev/posts/python-cheat-sheet/), [DC cheats](https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet),  [30 tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html), [CP cheats](https://medium.com/cheat-sheets/cheat-sheet-for-competitive-programming-with-python-3-0477b685d8cd), [CC cheats](https://www.codecademy.com/learn/learn-python-3/modules/learn-python3-dictionaries/cheatsheet), [dictionaries](https://www.pythoncheatsheet.org/cheatsheet/dictionaries), [sets](https://www.pythoncheatsheet.org/cheatsheet/sets),
+* [algorithms in python](http://www.astro.sunysb.edu/steinkirch/reviews/algorithms_in_python.pdf), [python algorithms](http://www.amazon.com/gp/product/148420056X/), [visualize@uwaterloo](http://cscircles.cemc.uwaterloo.ca/visualize), [visualize@pythontutor](http://pythontutor.com/visualize.html)
 
 #### Python Complexity
 
 * https://dev.to/global_codess/time-complexities-of-python-data-structures-3bja
 * https://www.geeksforgeeks.org/complexity-cheat-sheet-for-python-operations/
 * https://wiki.python.org/moin/TimeComplexity
-
-[1]: https://bard.google.com
