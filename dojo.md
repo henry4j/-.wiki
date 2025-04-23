@@ -26,7 +26,6 @@
 
 * https://dev.to/global_codess/time-complexities-of-python-data-structures-3bja
 * https://www.geeksforgeeks.org/complexity-cheat-sheet-for-python-operations/
-* https://blog.devgenius.io/python-time-complexities-1988ec5d16d9
 * https://wiki.python.org/moin/TimeComplexity
 
 #### Python Cheats
