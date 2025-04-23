@@ -16,8 +16,7 @@
 See also:
 * https://www.google.com/search?q=python.org+tutorial
 * https://realpython.com/python-data-structures/
-
-> Queens in Peace http://goo.gl/pXYx79 
+* Queens in Peace http://goo.gl/pXYx79 
 
 #### More Python Cheats
 
