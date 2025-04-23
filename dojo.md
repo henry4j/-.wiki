@@ -1,6 +1,6 @@
 ### Python Dojo (道場)
 
-#### Python Bootcamp
+#### Bootcamp
 
 * [Ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), **[IB cheats](https://www.interviewbit.com/python-cheat-sheet/)**, **[Simple D.S.](https://realpython.com/python-data-structures/)**, **[time complexity](https://www.pythonmorsels.com/time-complexities/)**
 * **[data structures](http://docs.python.org/3/tutorial/datastructures.html), [deque](http://docs.python.org/3/library/collections.html#deque-objects), [heapq](http://docs.python.org/3/library/heapq.html), [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods), [f-strings](https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals), [itertools](http://docs.python.org/3/library/itertools.html#itertools-recipes), [functools](http://docs.python.org/3/library/functools.html), [built-in functions](http://docs.python.org/3/library/functions.html)**
