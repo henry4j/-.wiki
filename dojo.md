@@ -38,6 +38,7 @@
 
 #### Python Cheats
 
+* https://gustavocd.dev/posts/python-cheat-sheet/
 * [python quick ref@poznan](http://www.cs.put.poznan.pl/csobaniec/software/python/py-qrc.html), [python tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html)
 * https://medium.com/cheat-sheets/cheat-sheet-for-competitive-programming-with-python-3-0477b685d8cd
 * https://zerotomastery.io/cheatsheets/python-cheat-sheet/
