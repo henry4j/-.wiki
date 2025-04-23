@@ -21,8 +21,7 @@ See also:
 * [CI cheats](https://gustavocd.dev/posts/python-cheat-sheet/), [DC cheats](https://www.datacamp.com/cheat-sheet/getting-started-with-python-cheat-sheet),  [30 tricks](http://sahandsaba.com/thirty-python-language-features-and-tricks-you-may-not-know.html), [CP cheats](https://medium.com/cheat-sheets/cheat-sheet-for-competitive-programming-with-python-3-0477b685d8cd), [CC cheats](https://www.codecademy.com/learn/learn-python-3/modules/learn-python3-dictionaries/cheatsheet), [dictionaries](https://www.pythoncheatsheet.org/cheatsheet/dictionaries), [sets](https://www.pythoncheatsheet.org/cheatsheet/sets),
 * [algorithms in python](http://www.astro.sunysb.edu/steinkirch/reviews/algorithms_in_python.pdf), [python algorithms](http://www.amazon.com/gp/product/148420056X/), [visualize@uwaterloo](http://cscircles.cemc.uwaterloo.ca/visualize), [visualize@pythontutor](http://pythontutor.com/visualize.html)
 
-#### Python Complexity
+#### Python Data Structure Complexity
 
-* https://dev.to/global_codess/time-complexities-of-python-data-structures-3bja
 * https://www.geeksforgeeks.org/complexity-cheat-sheet-for-python-operations/
 * https://wiki.python.org/moin/TimeComplexity
