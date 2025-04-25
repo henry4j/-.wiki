@@ -1,4 +1,4 @@
-### Python Dojo (道場)
+### Python Dojo (道場) Before [Challenges](https://colab.research.google.com/github/henry4j/-/blob/main/episode_1B.ipynb)
 
 #### Bootcamp
 
