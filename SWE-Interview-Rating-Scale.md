@@ -2,7 +2,7 @@ Focus areas for **SWE Coding interview**: **(SWE) Problem Solving**, **(SWE) Cod
 
 ---
 
-## 💻 (SWE) Problem Solving
+💻 (SWE) Problem Solving
 
 This area assesses the ability to analyze the problem, generate solutions, and evaluate their quality.
 
@@ -18,7 +18,7 @@ This area assesses the ability to analyze the problem, generate solutions, and e
 
 ---
 
-## ✍️ (SWE) Coding
+✍️ (SWE) Coding
 
 This area assesses the translation of solutions into working, readable, and fluent code.
 
@@ -34,7 +34,7 @@ This area assesses the translation of solutions into working, readable, and flue
 
 ---
 
-## ✅ (SWE) Verification
+✅ (SWE) Verification
 
 This area assesses the verification of the solution and implementation, including testing and debugging.
 
@@ -50,7 +50,7 @@ This area assesses the verification of the solution and implementation, includin
 
 ---
 
-## 🗣️ (SWE) Communication
+🗣️ (SWE) Communication
 
 This area assesses the ability to communicate technical information clearly and engage in active listening.
 
