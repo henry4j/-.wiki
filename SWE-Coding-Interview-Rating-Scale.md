@@ -1,4 +1,4 @@
-Focus areas for **SWE Coding interview**: **(SWE) Problem Solving**, **(SWE) Coding**, **(SWE) Verification**, and **(SWE) Communication**. 5 point rating scale: Insufficient (1), Moderate (2), Solid (3), Strong (4), and Exceptional (5).
+Focus areas for SWE Coding interview: **(SWE) Problem Solving**, **(SWE) Coding**, **(SWE) Verification**, and **(SWE) Communication**. 5 point rating scale: Insufficient (1), Moderate (2), Solid (3), Strong (4), and Exceptional (5).
 
 ---
 
